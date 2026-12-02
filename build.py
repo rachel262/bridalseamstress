@@ -210,6 +210,7 @@ h1.big{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;f
 .panel p{margin:0;font-size:15px;line-height:1.5}
 .panel ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45;color:var(--ink2)}
 .soft{background:var(--soft)}
+details.share summary{cursor:pointer}details.share[open]{display:flex;flex-direction:column;gap:10px}
 form.claim{display:flex;flex-direction:column;gap:12px}
 form.claim label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
 form.claim input,form.claim textarea,form.claim select{font:inherit;font-size:15px;padding:11px 12px;border:1px solid #C9BFC3;border-radius:8px;background:#fff;color:var(--ink)}
@@ -306,6 +307,23 @@ def stars(L):
     if not L['rating']:
         return ''
     return f' · <span class="num">★ {e(L["rating"])}</span> ({e(f"{int(float(L["reviews"] or 0)):,}")} Google reviews)'
+
+
+def share_box(L, c, path):
+    url = SITE + '/' + path
+    city_url = SITE + '/' + c['slug'] + '/'
+    code = f'<a href="{url}"><img src="{SITE}/badge.svg" alt="Listed on Bridal Seamstress" width="220" height="64"></a>'
+    copy = "var t=this.previousElementSibling;navigator.clipboard.writeText(t.value||t.textContent).then(()=>{this.textContent='Copied'});return false"
+    return f"""<details class="panel share">
+<summary><strong>Is this you? Share your page</strong></summary>
+<p style="font-size:14px">Send this link to brides who ask for your details. It works like a contact card.</p>
+<input readonly value="{e(url)}" style="width:100%;font-size:13px;padding:8px;border:1px solid #C9BFC3;border-radius:8px"><button class="btn btn-line btn-sm" onclick="{e(copy)}">Copy link</button>
+<p style="font-size:14px">Booked out or not the right job? Send brides to <a href="{e(city_url)}">{e(c['name'])} bridal seamstresses</a>.</p>
+<p style="font-size:14px">Add our badge to your website, linking to this page:</p>
+<p><img src="{rel(2, 'badge.svg')}" alt="Listed on Bridal Seamstress" width="220" height="64"></p>
+<textarea readonly rows="4" style="width:100%;font-size:12px;padding:8px;border:1px solid #C9BFC3;border-radius:8px">{e(code)}</textarea><button class="btn btn-line btn-sm" onclick="{e(copy)}">Copy badge code</button>
+<p style="font-size:14px">Tell us once it is up at <a href="mailto:hello@bridalseamstress.com.au">hello@bridalseamstress.com.au</a> and we will make your listing featured: top of your city page, with up to 6 photos.</p>
+</details>"""
 
 
 def claim_form(prefill_name='', prefill_city='', listing_url='', kind='claim'):
@@ -516,6 +534,7 @@ for L in listings:
 {(f'''<p><strong>Verified by owner.</strong> The owner of {e(L['name'])} has confirmed these details. Need a change? Email <a href="mailto:hello@bridalseamstress.com.au">hello@bridalseamstress.com.au</a></p>''') if L['verified'] else (f'''<p>Own this business?</p>
 <a class="btn btn-line btn-sm" href="{rel(2, 'claim/')}?{e(urlencode({'n': L['name'], 't': L['suburb'], 'l': path}))}" rel="nofollow">Claim this business</a>''')}
 </div>
+{share_box(L, c, path)}
 </aside>
 </main>"""
     ld = {'@type': 'LocalBusiness', 'name': L['name'], 'url': L['website'] or None, '@id': SITE + '/' + path,
@@ -792,7 +811,7 @@ open(os.path.join(OUT, 'favicon.svg'), 'w').write('<svg xmlns="http://www.w3.org
 open(os.path.join(OUT, 'badge.svg'), 'w').write('''<svg xmlns="http://www.w3.org/2000/svg" width="220" height="64" viewBox="0 0 220 64" role="img" aria-label="Listed on Bridal Seamstress">
 <rect x="1" y="1" width="218" height="62" rx="12" fill="#F7EEF0" stroke="#9C3F55"/>
 <g fill="none" stroke="#9C3F55" stroke-width="1.6" transform="translate(14 18)"><circle cx="14" cy="14" r="12"/><path d="M8 20 L20 8"/><circle cx="19" cy="9" r="1.6"/></g>
-<text x="52" y="27" font-family="Figtree,Arial,sans-serif" font-size="11" fill="#5A5E70">Hand-checked listing on</text>
+<text x="52" y="27" font-family="Figtree,Arial,sans-serif" font-size="11" fill="#5A5E70" textLength="128" lengthAdjust="spacingAndGlyphs">Hand-checked listing on</text>
 <text x="52" y="46" font-family="Cormorant Garamond,Georgia,serif" font-size="20" font-weight="600" fill="#1E2235" textLength="154" lengthAdjust="spacingAndGlyphs">Bridal Seamstress</text>
 </svg>
 ''')
