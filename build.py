@@ -279,7 +279,7 @@ def page(depth, path, title, desc, body, jsonld=None):
 <header class="top"><div class="wrap">
 <a class="brand" href="{r('')}">{LOGO}<span>Bridal Seamstress</span></a>
 <nav class="main" aria-label="Main">
-<a href="{r('')}#cities"{'' if path.startswith(('for-seamstresses', 'blog', 'wedding-dress-care')) else ' aria-current="page"'}>Find a seamstress</a>
+<a href="{r('')}#cities"{'' if path.startswith(('for-seamstresses', 'how-it-works', 'blog', 'wedding-dress-care')) else ' aria-current="page"'}>Find a seamstress</a>
 <a href="{r('blog/')}"{' aria-current="page"' if path.startswith('blog') else ''}>Guides</a>
 <a class="btn btn-dark" href="{r('for-seamstresses/')}">For seamstresses</a>
 </nav>
@@ -602,6 +602,35 @@ body = f"""<section class="hero"><div class="wrap">
 write('for-seamstresses/', page(1, 'for-seamstresses/', 'For bridal seamstresses | Bridal Seamstress',
                                 'Claim or add your free listing on Bridal Seamstress, the hand-checked directory of bridal seamstresses in Australia.', body))
 
+# ---------- how it works (linked from outreach texts) ----------
+body = f"""<section class="hero"><div class="wrap">
+<h1 class="big">How the free listing works</h1>
+<p class="lede">Got a text or email from Rachel about your listing? Here is the whole deal in plain words.</p>
+</div></section>
+<main class="wrap cols">
+<div class="colmain prose">
+<h2>Who I am</h2>
+<p>I'm Rachel, a bridal seamstress at <a href="https://rachelscustomsewing.com.au/">Rachel's Custom Sewing</a> in Toowoomba. My side hobby is tech. Bridal seamstresses are so hard to find online, so I built this free directory for Australia. It is like a Yellow Pages just for bridal sewing. You're welcome to ring me on <a href="tel:+61489077379">0489 077 379</a> to check this isn't spam.</p>
+<h2>1. Your listing is already up, and it is free</h2>
+<p>I found you on Google and made a page for your business. There is no fee now and no fee later. I don't sell ads and I don't sell your details.</p>
+<h2>2. Say yes and get a Verified by owner tick</h2>
+<p>Reply "yes" to my text or email and I'll add the tick. Verified listings show above unverified ones, and brides can filter for them. If I only have your phone number, please send me your email address too, so I can send you the details and fix anything on your page.</p>
+<h2>3. Add the badge and get featured, also free</h2>
+<p>{FEATURED_COPY} You choose which photos to show, now or later. Reply "badge" and I'll send you a small bit of code for your website, or ask your web person to add it.</p>
+<p><img src="{rel(1, 'badge.svg')}" alt="Listed on Bridal Seamstress" width="220" height="64"></p>
+<h2>4. Change it or take it down any time</h2>
+<p>Want to fix something on your page or add other sewing you do? Just tell me. If you'd rather not be listed, reply "no thanks" and I'll take you off. No hard feelings.</p>
+<h2>How to reach me</h2>
+<p>Text <a href="tel:+61489077379">0489 077 379</a>, email <a href="mailto:hello@bridalseamstress.com.au">hello@bridalseamstress.com.au</a>, or use the form on this page.</p>
+</div>
+<aside class="colside panel soft" style="padding:26px;gap:14px">
+<h2 class="serif" style="margin:0;font-size:28px">Reply here instead</h2>
+{claim_form()}
+</aside>
+</main>"""
+write('how-it-works/', page(1, 'how-it-works/', 'How the free listing works | Bridal Seamstress',
+                            'How a free listing on Bridal Seamstress works for bridal seamstresses: verified tick, featured spot and removal.', body))
+
 # ---------- claim page (linked from each unverified listing) ----------
 body = f"""<main class="wrap cols" style="padding-top:36px;padding-bottom:56px">
 <div class="colmain prose">
@@ -800,7 +829,7 @@ open(os.path.join(OUT, 'badge.svg'), 'w').write('''<svg xmlns="http://www.w3.org
 </svg>
 ''')
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
-urls = [''] + ['for-seamstresses/'] + (['blog/'] + [P['path'] for P in posts] if posts else []) + ([CARE_PATH] if CARE else []) + [c['slug'] + '/' for c in cities.values()] + [f"{L['city']['slug']}/{L['slug']}/" for L in listings]
+urls = [''] + ['for-seamstresses/', 'how-it-works/'] + (['blog/'] + [P['path'] for P in posts] if posts else []) + ([CARE_PATH] if CARE else []) + [c['slug'] + '/' for c in cities.values()] + [f"{L['city']['slug']}/{L['slug']}/" for L in listings]
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                                  ''.join(f'<url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 llms = ['# Bridal Seamstress', '',
