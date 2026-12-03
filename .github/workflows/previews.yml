@@ -1,0 +1,25 @@
+name: Deploy website previews
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['previews/pitch-dec-2026/**', '.github/workflows/previews.yml']
+  workflow_dispatch:
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy each preview as its own Pages project
+        run: |
+          set +e
+          for dir in previews/pitch-dec-2026/*/; do
+            slug=$(basename "$dir")
+            name="${slug}-preview"
+            echo "== $name"
+            npx --yes wrangler@3 pages project create "$name" --production-branch main 2>&1 | tail -3
+            npx --yes wrangler@3 pages deploy "$dir" --project-name "$name" --branch main --commit-dirty=true 2>&1 | tail -6
+          done
+          npx --yes wrangler@3 pages project list 2>&1 | grep -i preview
