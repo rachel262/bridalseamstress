@@ -125,6 +125,7 @@ for c in cities.values():
             'website': r['website'].strip(), 'maps': r['location_link'], 'rating': r['rating'], 'reviews': r['reviews'],
             'tags': tags, 'blurb': blurb_for(r, tags), 'place_id': r['place_id'], 'email': r['email'], 'serves': r.get('also_serves', '').strip(),
             'lead': r.get('lead_time', '').strip(),
+            'also_does': [x.strip(' -•').strip() for x in re.split(r'\n|;', r.get('also_does', '')) if x.strip(' -•').strip()],
             'photos': [x.strip() for x in re.split(r'[\n;,]', r.get('photos', '')) if x.strip()][:6 if r.get('featured', '').strip() else 3],
             'services': r['_own_services'] or r['_services'],
             'verified': r.get('verified', '').strip(), 'featured': bool(r.get('featured', '').strip()),
@@ -319,6 +320,7 @@ def claim_form(prefill_name='', prefill_city='', listing_url='', kind='claim'):
 <label>Business email<input name="email" type="email" required autocomplete="email"></label>
 <label>Town or suburb<input name="town" type="text" value="{e(prefill_city)}"></label>
 <label>Bridal work you do<textarea name="services" rows="3"></textarea></label>
+<label>Other sewing you do, if any (optional)<textarea name="other_work" rows="2" placeholder="For example, formal wear, suits, everyday alterations"></textarea></label>
 <label>How far ahead brides should book<input name="lead_time" type="text" placeholder="For example, 3 to 4 months before the wedding"></label>
 <label>Photos of your bridal work (optional)<input name="photos" type="url" placeholder="Paste a Google Drive, Dropbox or Instagram link"><span style="font-size:13px;color:var(--mute);font-weight:400">Or email up to 3 photos to hello@bridalseamstress.com.au</span></label>
 <label style="flex-direction:row;align-items:flex-start;gap:8px;font-weight:400"><input name="updates" type="checkbox" value="yes" style="margin-top:3px">Email me new tools for bridal seamstresses from The Bridal Sewing Room (optional, unsubscribe any time)</label>
@@ -489,6 +491,7 @@ for L in listings:
 {('<ul class="meta" style="color:var(--ink2);margin:0;padding-left:20px">' + ''.join(f'<li>{e(x)}</li>' for x in L['services']) + '</ul>') if L['services'] else ''}
 <div class="tags">{tg}</div>
 </section>
+{('<section class="blk"><h2>Also does</h2><ul class="meta" style="color:var(--ink2);margin:0;padding-left:20px">' + ''.join(f'<li>{e(x)}</li>' for x in L['also_does']) + '</ul></section>') if L['also_does'] else ''}
 <section class="blk">
 <h2>How far ahead to book</h2>
 <p class="meta" style="color:var(--ink2)">{e(L['lead']) if L['lead'] else 'Ask when you get in touch. Busy bridal seamstresses often book out months ahead of wedding season.'}</p>

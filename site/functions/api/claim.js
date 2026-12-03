@@ -6,11 +6,11 @@ const LABELS = { claim: "Claim listing", add: "Add business", featured: "Feature
 export async function onRequestPost({ request, env }) {
   const f = await request.formData();
   if (f.get("website_url")) return Response.redirect(new URL("/thanks/", request.url), 303); // bot trap
-  const get = (k) => String(f.get(k) || "").slice(0, 2000).replace(/[\r\n]+/g, k === "services" ? "\n" : " ").trim();
+  const get = (k) => String(f.get(k) || "").slice(0, 2000).replace(/[\r\n]+/g, (k === "services" || k === "other_work") ? "\n" : " ").trim();
   const d = {
     request: LABELS[get("request")] || "Claim listing",
     business: get("business"), name: get("name"), email: get("email"), town: get("town"),
-    services: get("services"), lead_time: get("lead_time"), photos: get("photos"), updates: get("updates") === "yes" ? "yes" : "no", listing: get("listing"),
+    services: get("services") + (get("other_work") ? "\nAlso does: " + get("other_work") : ""), lead_time: get("lead_time"), photos: get("photos"), updates: get("updates") === "yes" ? "yes" : "no", listing: get("listing"),
     at: new Date().toISOString(),
   };
   if (!d.business || !d.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) {
