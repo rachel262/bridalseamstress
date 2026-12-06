@@ -253,7 +253,7 @@ async function load(){
   $('loadmsg').textContent='Loaded '+j.jobs.length+' job'+(j.jobs.length===1?'':'s')+' from '+j.name+'.';
   if(!$('title').value)$('title').value='Alterations price guide';
   $('out').hidden=false;draw()}
- catch(e){alertMsg(e.status===404?'That studio code was not found. Check it against the code on your stopwatch home screen.':'Could not reach the cloud. Check your signal and try again.')}
+ catch(e){if(e.status===402){$('load').disabled=false;$('loadmsg').className='err';$('loadmsg').innerHTML='This studio isn\'t unlocked yet. <a href="/stopwatch/#/unlock">Unlock it in the stopwatch</a> (US$9 once, for your whole studio).';return}alertMsg(e.status===404?'That studio code was not found. Check it against the code on your stopwatch home screen.':'Could not reach the cloud. Check your signal and try again.')}
  $('load').disabled=false}
 
 // settings are remembered on this device
