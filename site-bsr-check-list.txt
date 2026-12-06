@@ -29,3 +29,4 @@ shop/time-guide/index.html
 shop/get-a-website/index.html
 shop/bridal-studio-toolkit/index.html
 shop/website-price-list-maker/index.html
+
