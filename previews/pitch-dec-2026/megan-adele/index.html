@@ -8,120 +8,153 @@
 <meta name="description" content="Wedding dress and bridesmaid alterations by Megan in South Perth, WA. 4.9 stars from 38 Google reviews.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-img{max-width:100%;display:block;height:auto}
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f7f3;--panel:#eceee6;--ink:#2c312b;--soft:#646b62;--accent:#8a9a7e;--accent-dark:#5f6f55;--line:#dde1d6;--dark:#2c312b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Karla",system-ui,sans-serif;font-weight:300;font-size:17px;line-height:1.7}
+img{display:block;max-width:100%}
 a{color:inherit}
-.pv{background:#222;color:#eee;text-align:center;font:13px/1.4 system-ui,sans-serif;padding:7px 14px}
-.foot-badge{display:inline-block;line-height:0}
-.foot-badge img{width:176px;height:auto}
-
-body{background:#f4f6ef;color:#2a2a2a;font:400 17px/1.65 "DM Sans",system-ui,sans-serif}
-.side{position:fixed;top:34px;left:0;bottom:0;width:330px;background:#fff;border-right:1px solid #d9ddcf;padding:46px 34px;display:flex;flex-direction:column}
-.name{font:400 46px/1 Parisienne,cursive;color:#8e2f6b}
-.sub{font-size:15px;margin-top:6px;color:#555}
-.side address{font-style:normal;margin-top:38px;font-size:16px}
-.side address a{display:block;font:400 28px/1.3 "DM Serif Display",Georgia,serif;text-decoration:none;color:#2a2a2a;margin-bottom:14px}
-.stars{margin-top:26px;font-size:15px;color:#555}
-.stars b{color:#8e2f6b;font-weight:500}
-.call{margin-top:auto;display:block;text-align:center;background:#8e2f6b;color:#fff;text-decoration:none;padding:15px;border-radius:4px;font-weight:500}
-.main{margin-left:330px;padding:60px 6vw 40px;max-width:1100px}
-h1{font:400 clamp(34px,4.4vw,56px)/1.12 "DM Serif Display",Georgia,serif;max-width:14em}
-h2{font:400 30px/1.2 "DM Serif Display",Georgia,serif;margin-bottom:14px}
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:5vw;align-items:start}
-.intro p{margin-top:22px;max-width:30em}
-.intro img{border-radius:3px}
-.cap{font-size:14px;color:#666;margin-top:8px}
-.alter{margin-top:70px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 5vw}
-.alter h2{grid-column:1/-1}
-.alter li{list-style:none;padding:13px 0;border-bottom:1px solid #d9ddcf}
-.alter li b{font-weight:500}
-.room{margin-top:70px}
-.room div{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
-.room img{width:100%;height:340px;object-fit:cover;border-radius:3px}
-.award{margin-top:70px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:30px;align-items:center;background:#fff;border:1px solid #d9ddcf;padding:22px}
-.award img{width:150px;height:150px;object-fit:cover;object-position:50% 38%;border-radius:3px}
-.fit{margin-top:70px;max-width:34em}
-.fit p+p{margin-top:1em}
-.foot{margin-left:330px;padding:30px 6vw 50px;font-size:14px;color:#666;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-.bar{display:none}
-@media(max-width:900px){
- .side{position:static;width:auto;border-right:0;border-bottom:1px solid #d9ddcf;padding:28px 22px}
- .side address{margin-top:20px}.call{display:none}
- .main,.foot{margin-left:0;padding-left:22px;padding-right:22px}
- .main{padding-top:36px}
- .intro,.alter{grid-template-columns:1fr}
- .intro img{max-width:340px}
- .room img{height:200px}
- .award{grid-template-columns:96px 1fr;gap:16px}.award img{width:96px;height:96px}
- .foot{padding-bottom:90px}
- .bar{display:block;position:fixed;left:0;right:0;bottom:0;background:#8e2f6b;color:#fff;text-align:center;padding:15px;text-decoration:none;font-weight:500}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.15}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-dark);font-weight:500}
+.preview{background:var(--ink);color:#f3ece4;text-align:center;font-size:13px;padding:8px 16px;letter-spacing:.02em}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;letter-spacing:.03em;text-decoration:none;line-height:1.1}
+.brand small{display:block;font-family:"Karla",system-ui,sans-serif;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+nav a{font-size:14px;text-decoration:none;margin-left:26px;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;padding:14px 28px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;transition:background .2s}
+.btn:hover{background:var(--accent-dark)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:82vh}
+.hero-text{display:flex;flex-direction:column;justify-content:center;padding:64px 56px 64px max(24px,calc((100vw - 1120px)/2 + 24px))}
+.hero h1{font-size:clamp(40px,5vw,64px);margin:18px 0 22px}
+.hero h1 em{color:var(--accent-dark)}
+.hero p{max-width:460px;color:var(--soft);margin-bottom:26px}
+.proof{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-bottom:30px}
+.proof b{color:var(--accent-dark);letter-spacing:2px;font-weight:400}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-img{background-size:cover;background-repeat:no-repeat;min-height:420px}
+.hero-art{background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--accent-dark);position:relative;overflow:hidden}
+.hero-art svg{width:min(52%,300px);opacity:.85}
+.hero-art:before{content:"";position:absolute;inset:28px;border:1px solid var(--line)}
+section{padding:96px 0}
+.intro{text-align:center;max-width:760px;margin:0 auto}
+.intro h2{font-size:clamp(30px,3.8vw,42px);margin:14px 0 20px}
+.intro p{color:var(--soft)}
+.services{background:var(--panel)}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
+.service{background:var(--bg);padding:38px 34px}
+.service h3{font-size:26px;margin-bottom:10px}
+.service p{color:var(--soft);font-size:16px}
+.head-row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.head-row h2,.sec-h2{font-size:clamp(32px,4vw,44px);margin-top:12px}
+.gallery-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px;margin-top:44px}
+.gallery-grid figure{overflow:hidden;background:var(--panel)}
+.gallery-grid img{width:100%;height:520px;object-fit:cover;transition:transform .6s}
+.gallery-grid figure:hover img{transform:scale(1.03)}
+.ph{height:420px;border:1px dashed var(--accent);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--accent-dark);font-size:15px;padding:24px;background:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px;counter-reset:s}
+.step{border-top:1px solid var(--accent);padding-top:18px}
+.step strong{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:23px;display:block;margin-bottom:6px}
+.step strong:before{counter-increment:s;content:counter(s,decimal-leading-zero) "  ";color:var(--accent);font-size:16px}
+.step span{color:var(--soft);font-size:15px}
+.areas{background:var(--dark);color:#efe7de;text-align:center}
+.areas .eyebrow{color:#e6d3d6}
+.areas h2{font-size:clamp(28px,3.4vw,38px);margin:14px 0 26px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:780px;margin:0 auto}
+.chips span{border:1px solid rgba(239,231,222,.35);padding:8px 18px;border-radius:40px;font-size:14px}
+.contact{text-align:center}
+.contact h2{font-size:clamp(34px,4.4vw,50px);margin:14px 0 18px}
+.contact p{color:var(--soft);max-width:540px;margin:0 auto 34px}
+.contact-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:780px;margin:40px auto 0;text-align:left}
+.card{border:1px solid var(--line);padding:26px 28px;background:#fff}
+.card .eyebrow{font-size:11px}
+.card a,.card div{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;text-decoration:none;margin-top:6px;word-break:break-word}
+footer{border-top:1px solid var(--line);padding:34px 0;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:860px){
+  nav{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-img,.hero-art{order:-1;min-height:58vh}
+  .hero-text{padding:44px 24px 56px}
+  section{padding:68px 0}
+  .services-grid,.gallery-grid,.contact-cards{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .gallery-grid img{height:440px}
 }
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="pv">Preview made for Megan by Rachel at The Bridal Sewing Room. Only people with this link can see it.</div>
-
-<aside class="side">
-  <div class="name">Megan Adele</div>
-  <div class="sub">Bridal gown alterations, South Perth</div>
-  <address>
-    <a href="tel:+61437770729">0437 770 729</a>
-    7/135A Coode Street<br>South Perth WA 6151
-  </address>
-  <p class="stars"><b>4.9 out of 5</b> from 38 Google reviews</p>
-  <a class="call" href="tel:+61437770729">Call to book a fitting</a>
-</aside>
-<main class="main">
-  <section class="intro">
-    <div>
-      <h1>Wedding dress alterations on Coode Street</h1>
-      <p>Most wedding dresses need some work before they fit properly. Bring yours in and I'll pin it on you, and tell you what it needs before I start.</p>
+<div class="preview">Preview made for Megan by Rachel at The Bridal Sewing Room. Only people with this link can see it. This is design 1. <a href="option-2/" style="color:inherit">See design 2</a></div>
+<header><div class="wrap">
+  <a class="brand" href="#">Megan Adele<small>Alterations</small></a>
+  <nav><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+  <section class="hero" style="padding:0">
+    <div class="hero-text">
+      <span class="eyebrow">South Perth, WA</span>
+      <h1>Wedding dress alterations <em>in South Perth</em></h1>
+      <p>Hems, bustles, take-ins and the small changes that make a dress feel like yours. I fit brides and bridesmaids from my studio on Coode Street.</p>
+      <div class="proof"><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b>4.9 stars from 38 Google reviews</div>
+      <div class="actions">
+        <a class="btn" href="#contact">Book a fitting</a>
+        <a class="btn ghost" href="#services">What I alter</a>
+      </div>
     </div>
-    <figure><img src="images/lace-dress-fitting.jpg" alt="Bride standing on a fitting step in a long sleeved beaded lace dress" width="1128" height="1444"><p class="cap">A beaded lace dress at its fitting.</p></figure>
+    <div class="hero-art" role="img" aria-label="Line drawing of a wedding gown"><svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M86 30c-2 10-6 22-6 34m34-34c2 10 6 22 6 34"/><path d="M80 64c8 6 32 6 40 0"/><path d="M80 64c-2 14 0 26 6 36m34-36c2 14 0 26-6 36"/><path d="M86 100c8 4 20 4 28 0"/><path d="M86 100C70 150 44 230 22 296c40 12 116 12 156 0-22-66-48-146-64-196"/><path d="M100 104c-4 60-14 130-30 190m30-190c4 60 14 130 30 190"/><path d="M60 300c-4-8 0-16 6-20m74 20c4-8 0-16-6-20"/></svg></div>
   </section>
-
-  <section class="alter">
-    <h2>What I alter</h2>
-    <ul>
-      <li><b>Wedding dresses.</b> Taking in, letting out, straps, cups and sleeves.</li>
-      <li><b>Hems.</b> Every layer, to suit the shoes you'll wear.</li>
-      <li><b>Bustles.</b> So you can dance once the photos are done.</li>
-    </ul>
-    <ul>
-      <li><b>Bridesmaid dresses.</b> The whole bridal party, matching or not.</li>
-      <li><b>Mother of the bride.</b> Fitted for a long day.</li>
-      <li><b>School formals.</b> And other dresses for big occasions.</li>
-    </ul>
-  </section>
-
-  <section class="room">
-    <h2>The workroom</h2>
-    <div>
-      <img src="images/thread-wall.jpg" alt="A wall of coloured thread cones above the cutting table in Megan's workroom" width="1199" height="1200" loading="lazy">
-      <img src="images/sewing-machine.jpg" alt="Industrial sewing machine in the workroom" width="1199" height="1200" loading="lazy">
-    </div>
-    <p class="cap">Yes, there is a thread to match your dress.</p>
-  </section>
-
-  <section class="award">
-    <img src="images/brides-choice-2019.jpg" alt="Brides Choice Award 2019 Highly Commended plaque for Megan Adele Alterations" width="1128" height="1504" loading="lazy">
-    <p><b>Highly Commended, Brides Choice Awards 2019.</b><br>Voted for by Perth brides in the bridal gown alterations category.</p>
-  </section>
-
-  <section class="fit">
-    <h2>How fittings work</h2>
-    <p>Call me with your wedding date. At the first fitting you bring your dress and shoes, and we agree on the plan. You come back to try it on finished, and I fix anything that still isn't right.</p>
-    <p>The earlier you book the better, but ring me even if your date is close.</p>
-  </section>
+  <section><div class="wrap intro">
+    <span class="eyebrow">Hello, I&#x27;m Megan</span>
+    <h2>Your dress, fitted to you</h2>
+    <p>Most wedding dresses need some work to fit perfectly. I&#x27;ll talk you through what your gown needs at the first fitting, then keep working with you until it sits just right.</p>
+  </div></section>
+  <section class="services" id="services"><div class="wrap">
+    <span class="eyebrow">Services</span>
+    <h2 class="sec-h2">What I can help with</h2>
+    <div class="services-grid"><div class="service"><h3>Wedding dress alterations</h3><p>Taking in, letting out, straps, cups and sleeves, so your gown fits like it was made for you.</p></div>
+<div class="service"><h3>Hems and bustles</h3><p>Hems on every layer, plus a bustle so you can dance once the photos are done.</p></div>
+<div class="service"><h3>Bridesmaid dresses</h3><p>Fitting the whole bridal party, whether the dresses match or not.</p></div>
+<div class="service"><h3>Formal and special occasion</h3><p>School formals, mother of the bride and anything else you&#x27;re dressing up for.</p></div></div>
+  </div></section>
+  <section id="gallery"><div class="wrap">
+    <div class="head-row"><div><span class="eyebrow">Gallery</span><h2>In the workroom</h2></div></div>
+    <div class="gallery-grid"><figure><img src="images/lace-dress-fitting.jpg" alt="Bride standing on a fitting step in a long sleeved beaded lace dress" loading="lazy"></figure>
+<figure><img src="images/thread-wall.jpg" alt="A wall of coloured thread cones in Megan's workroom" loading="lazy"></figure>
+<figure><img src="images/sewing-machine.jpg" alt="Industrial sewing machine in the workroom" loading="lazy"></figure></div>
+  </div></section>
+  <section class="services" id="how"><div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2 class="sec-h2">How fittings work</h2>
+    <div class="steps"><div class="step"><strong>Get in touch</strong><span>Send your wedding date and a photo of your dress.</span></div>
+<div class="step"><strong>First fitting</strong><span>We pin the dress on you and agree on the plan.</span></div>
+<div class="step"><strong>Final fitting</strong><span>You try it on finished, and I fine-tune anything that needs it.</span></div>
+<div class="step"><strong>Pick up</strong><span>Pressed, bagged and ready for the day.</span></div></div>
+  </div></section>
+  <section class="areas"><div class="wrap">
+    <span class="eyebrow">Where I work</span>
+    <h2>Based in South Perth, close to the city</h2>
+    <div class="chips"><span>South Perth</span><span>Como</span><span>Kensington</span><span>Victoria Park</span><span>Applecross</span><span>Perth CBD</span><span>Mount Pleasant</span><span>Canning Vale</span></div>
+  </div></section>
+  <section class="contact" id="contact"><div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h2>Let's talk about your dress</h2>
+    <p>Tell me your wedding date and a little about your dress, and I&#x27;ll let you know when I can fit you in.</p>
+    <a class="btn" href="tel:+61437770729">Call 0437 770 729</a>
+    <div class="contact-cards"><div class="card"><span class="eyebrow">Studio</span><div>7/135A Coode Street, South Perth</div></div>
+<div class="card"><span class="eyebrow">Google reviews</span><div>4.9 stars from 38 reviews</div></div></div>
+  </div></section>
 </main>
-<a class="bar" href="tel:+61437770729">Call Megan on 0437 770 729</a>
-
-<footer class="foot">
-  <a class="foot-badge" href="https://bridalseamstress.com.au/perth/megan-adele-alterations/"><img src="badge.svg" alt="Hand-checked listing on Bridal Seamstress" width="220" height="64"></a>
-  <p>&copy; 2026 Megan Adele Alterations, South Perth WA</p>
-  <p>Website by <a href="https://thebridalsewingroom.com/shop/get-a-website/">The Bridal Sewing Room</a></p>
-</footer>
+<footer><div class="wrap">
+  <a href="https://bridalseamstress.com.au/perth/megan-adele-alterations/" style="line-height:0"><img src="badge.svg" alt="Hand-checked listing on Bridal Seamstress" width="176" height="51"></a>
+  <span>&copy; 2026 Megan Adele Alterations, South Perth WA</span>
+  <span>Website by <a href="https://thebridalsewingroom.com/shop/get-a-website/">The Bridal Sewing Room</a></span>
+</div></footer>
 </body>
 </html>

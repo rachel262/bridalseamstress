@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Couture by Rita | Bridal gowns and dressmaking, Maroubra Sydney</title>
+<meta name="description" content="Custom bridal gowns, mother of the bride and bridesmaid dresses designed and made by Rita in Maroubra, Sydney.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf8;--panel:#f1eee9;--ink:#1d1b1a;--soft:#67605b;--accent:#a2876a;--accent-dark:#7a6249;--line:#e2ddd5;--dark:#1d1b1a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Jost",system-ui,sans-serif;font-weight:300;font-size:17px;line-height:1.7}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.15}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-dark);font-weight:500}
+.preview{background:var(--ink);color:#f3ece4;text-align:center;font-size:13px;padding:8px 16px;letter-spacing:.02em}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:"Playfair Display",Georgia,serif;font-size:25px;letter-spacing:.03em;text-decoration:none;line-height:1.1}
+.brand small{display:block;font-family:"Jost",system-ui,sans-serif;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+nav a{font-size:14px;text-decoration:none;margin-left:26px;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;padding:14px 28px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;transition:background .2s}
+.btn:hover{background:var(--accent-dark)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:82vh}
+.hero-text{display:flex;flex-direction:column;justify-content:center;padding:64px 56px 64px max(24px,calc((100vw - 1120px)/2 + 24px))}
+.hero h1{font-size:clamp(40px,5vw,64px);margin:18px 0 22px}
+.hero h1 em{color:var(--accent-dark)}
+.hero p{max-width:460px;color:var(--soft);margin-bottom:26px}
+.proof{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-bottom:30px}
+.proof b{color:var(--accent-dark);letter-spacing:2px;font-weight:400}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-img{background-size:cover;background-repeat:no-repeat;min-height:420px}
+.hero-art{background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--accent-dark);position:relative;overflow:hidden}
+.hero-art svg{width:min(52%,300px);opacity:.85}
+.hero-art:before{content:"";position:absolute;inset:28px;border:1px solid var(--line)}
+section{padding:96px 0}
+.intro{text-align:center;max-width:760px;margin:0 auto}
+.intro h2{font-size:clamp(30px,3.8vw,42px);margin:14px 0 20px}
+.intro p{color:var(--soft)}
+.services{background:var(--panel)}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
+.service{background:var(--bg);padding:38px 34px}
+.service h3{font-size:26px;margin-bottom:10px}
+.service p{color:var(--soft);font-size:16px}
+.head-row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.head-row h2,.sec-h2{font-size:clamp(32px,4vw,44px);margin-top:12px}
+.gallery-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px;margin-top:44px}
+.gallery-grid figure{overflow:hidden;background:var(--panel)}
+.gallery-grid img{width:100%;height:520px;object-fit:cover;transition:transform .6s}
+.gallery-grid figure:hover img{transform:scale(1.03)}
+.ph{height:420px;border:1px dashed var(--accent);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--accent-dark);font-size:15px;padding:24px;background:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px;counter-reset:s}
+.step{border-top:1px solid var(--accent);padding-top:18px}
+.step strong{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:23px;display:block;margin-bottom:6px}
+.step strong:before{counter-increment:s;content:counter(s,decimal-leading-zero) "  ";color:var(--accent);font-size:16px}
+.step span{color:var(--soft);font-size:15px}
+.areas{background:var(--dark);color:#efe7de;text-align:center}
+.areas .eyebrow{color:#e6d3d6}
+.areas h2{font-size:clamp(28px,3.4vw,38px);margin:14px 0 26px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:780px;margin:0 auto}
+.chips span{border:1px solid rgba(239,231,222,.35);padding:8px 18px;border-radius:40px;font-size:14px}
+.contact{text-align:center}
+.contact h2{font-size:clamp(34px,4.4vw,50px);margin:14px 0 18px}
+.contact p{color:var(--soft);max-width:540px;margin:0 auto 34px}
+.contact-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:780px;margin:40px auto 0;text-align:left}
+.card{border:1px solid var(--line);padding:26px 28px;background:#fff}
+.card .eyebrow{font-size:11px}
+.card a,.card div{display:block;font-family:"Playfair Display",Georgia,serif;font-size:22px;text-decoration:none;margin-top:6px;word-break:break-word}
+footer{border-top:1px solid var(--line);padding:34px 0;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:860px){
+  nav{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-img,.hero-art{order:-1;min-height:58vh}
+  .hero-text{padding:44px 24px 56px}
+  section{padding:68px 0}
+  .services-grid,.gallery-grid,.contact-cards{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .gallery-grid img{height:440px}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="preview">Preview made for Rita by Rachel at The Bridal Sewing Room. Only people with this link can see it. This is design 2. <a href="../" style="color:inherit">See design 1</a></div>
+<header><div class="wrap">
+  <a class="brand" href="#">Couture by Rita<small>Sydney</small></a>
+  <nav><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+  <section class="hero" style="padding:0">
+    <div class="hero-text">
+      <span class="eyebrow">Maroubra, Sydney</span>
+      <h1>Bridal gowns designed, drafted and <em>sewn for you</em></h1>
+      <p>I&#x27;m Rita, a fashion designer, dressmaker and patternmaker. I make wedding gowns from the first sketch to the final fitting, and I dress the women around the bride too.</p>
+      <div class="proof"><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b>5.0 stars on Google</div>
+      <div class="actions">
+        <a class="btn" href="#contact">Book a consultation</a>
+        <a class="btn ghost" href="#gallery">See my gowns</a>
+      </div>
+    </div>
+    <div class="hero-img" role="img" aria-label="Bride in a long sleeved gown with a scalloped lace train, with five bridesmaids in white and turquoise lace" style="background-image:url('images/bridal-party-lace.jpg');background-position:center 70%"></div>
+  </section>
+  <section><div class="wrap intro">
+    <span class="eyebrow">Made to measure</span>
+    <h2>Every pattern starts with your measurements</h2>
+    <p>Because I draft my own patterns, your gown is built around your body rather than a standard size. That means fewer surprises at fittings and a dress that moves with you on the day.</p>
+  </div></section>
+  <section class="services" id="services"><div class="wrap">
+    <span class="eyebrow">Services</span>
+    <h2 class="sec-h2">What I can help with</h2>
+    <div class="services-grid"><div class="service"><h3>Custom wedding gowns</h3><p>Designed with you, patterned from scratch and sewn in my Maroubra studio. Lace trains, long sleeves and modest styles are a speciality.</p></div>
+<div class="service"><h3>Mother of the bride</h3><p>Elegant made to measure outfits for mothers of the bride and groom, cut to sit comfortably all day.</p></div>
+<div class="service"><h3>Bridesmaid dresses</h3><p>Matching or coordinated dresses for the whole bridal party, made to each bridesmaid&#x27;s measurements.</p></div>
+<div class="service"><h3>Bridal alterations</h3><p>Already found your gown? I can fit it to you, from taking in the bodice to reshaping the train.</p></div></div>
+  </div></section>
+  <section id="gallery"><div class="wrap">
+    <div class="head-row"><div><span class="eyebrow">Gallery</span><h2>Recent brides</h2></div><a class="btn ghost" href="https://www.instagram.com/couturebyrita/" target="_blank" rel="noopener">More on Instagram</a></div>
+    <div class="gallery-grid"><figure><img src="../images/church-train.jpg" alt="Bride on church steps with a cathedral length train spread down the stairs" loading="lazy"></figure>
+<figure><img src="../images/lace-mermaid.jpg" alt="Bride in an off the shoulder beaded lace mermaid gown with a tulle train" loading="lazy"></figure>
+<figure><img src="../images/window-gown.jpg" alt="Bride in a lace gown with a low V back standing at a window" loading="lazy"></figure></div>
+  </div></section>
+  <section class="services" id="how"><div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2 class="sec-h2">How a custom gown comes together</h2>
+    <div class="steps"><div class="step"><strong>Consultation</strong><span>We talk through your ideas, your venue and your budget.</span></div>
+<div class="step"><strong>Pattern and toile</strong><span>I draft your pattern and fit a test garment before cutting your fabric.</span></div>
+<div class="step"><strong>Fittings</strong><span>Your gown is fitted on you as it is made, so the details are right.</span></div>
+<div class="step"><strong>Ready to wear</strong><span>A final press and it&#x27;s ready for the day.</span></div></div>
+  </div></section>
+  <section class="areas"><div class="wrap">
+    <span class="eyebrow">Where I work</span>
+    <h2>Based in Maroubra, working with brides across Sydney</h2>
+    <div class="chips"><span>Maroubra</span><span>Coogee</span><span>Randwick</span><span>Eastern Suburbs</span><span>Inner West</span><span>Sutherland Shire</span><span>Western Sydney</span><span>All of Sydney</span></div>
+  </div></section>
+  <section class="contact" id="contact"><div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h2>Let's talk about your dress</h2>
+    <p>Tell me your wedding date and what you&#x27;re dreaming of, and I&#x27;ll let you know how we can make it happen.</p>
+    <a class="btn" href="tel:+61424899164">Call 0424 899 164</a>
+    <div class="contact-cards"><div class="card"><span class="eyebrow">Instagram</span><a href="https://www.instagram.com/couturebyrita/">@couturebyrita</a></div>
+<div class="card"><span class="eyebrow">Studio</span><div>Ferguson Street, Maroubra NSW</div></div></div>
+  </div></section>
+</main>
+<footer><div class="wrap">
+  <a href="https://bridalseamstress.com.au/sydney/couture-by-rita/" style="line-height:0"><img src="../badge.svg" alt="Hand-checked listing on Bridal Seamstress" width="176" height="51"></a>
+  <span>&copy; 2026 Couture by Rita, Maroubra NSW</span>
+  <span>Website by <a href="https://thebridalsewingroom.com/shop/get-a-website/">The Bridal Sewing Room</a></span>
+</div></footer>
+</body>
+</html>
