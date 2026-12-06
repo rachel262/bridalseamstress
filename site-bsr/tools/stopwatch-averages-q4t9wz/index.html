@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stopwatch Averages and Price Sheet | The Bridal Sewing Room</title>
+<meta name="theme-color" content="#6E3B4D">
+<link rel="icon" href="../../stopwatch/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#6E3B4D;--pink:#CF8A9B;--linen:#F1ECE6;--ink:#2B2226;--muted:#6B5F64;--line:#E4DCD6;--live:#F6E3E8}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.45}
+a{color:var(--plum)}
+header{border-bottom:3px solid var(--pink)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header .wrap{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:var(--plum);text-decoration:none}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:38px;color:var(--plum);margin:26px 0 4px;line-height:1.1}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;color:var(--plum);margin:30px 0 10px;display:inline-block;border-bottom:2px solid var(--pink);padding-bottom:3px}
+h3{margin:0;font-size:17px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:680px}
+.panel{background:linear-gradient(160deg,#F6E3E8 0%,var(--linen) 60%);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+label{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:5px}
+input,select{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:44px;width:100%;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>label{flex:1 1 140px}
+button{font:inherit;font-weight:500;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;min-height:46px}
+.go{background:var(--plum);color:#fff}
+.ghost{background:#fff;color:var(--plum);border:1px solid var(--plum)}
+.small{padding:8px 15px;min-height:38px;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.err{color:#9B2C2C;font-size:14px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#fff;color:var(--plum);border:1px solid var(--plum);padding:8px 15px;min-height:40px;font-size:15px}
+.chip.on{background:var(--plum);color:#fff}
+.chk{display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:400}
+.chk input{width:20px;height:20px;min-height:0}
+input[type=checkbox]{accent-color:var(--plum);width:20px;height:20px;min-height:0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;flex:1 1 150px}
+.stat b{display:block;font-size:24px;color:var(--plum);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+td.r,th.r{text-align:right}
+tr.sec td{background:#FBF7F4}
+tr.sec td:nth-child(2){font-weight:600}
+tr.lay td:nth-child(2){padding-left:22px;color:var(--muted)}
+tr.thin td{opacity:.75}
+.price{font-weight:600;color:var(--plum)}
+.few{font-size:11px;background:var(--live);color:var(--plum);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.empty{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0;font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../../">The Bridal Sewing Room</a><a href="../../stopwatch/">Open the stopwatch</a></div></header>
+<main class="wrap">
+<h1>Your average times and price sheet</h1>
+<p class="sub">This reads every job you have timed in the stopwatch and works out how long each alteration really takes you. Put in your hourly rate and it turns those times into prices you can print or download.</p>
+
+<div class="panel">
+ <div class="row"><label>Studio code<input id="code" autocapitalize="characters" maxlength="12" placeholder="e.g. K7M2QF8P"></label><button class="go" id="load">Load my times</button></div>
+ <p class="hint" id="loadmsg">Use the same studio code as your stopwatch. If this phone or computer already has your studio, it fills in for you.</p>
+</div>
+
+<div id="out" hidden>
+ <div class="stats" id="stats"></div>
+
+ <h2>Your settings</h2>
+ <div class="panel">
+  <div class="row">
+   <label>Hourly rate<input id="rate" type="number" inputmode="decimal" min="0" step="1" value="110"></label>
+   <label>Minimum charge<input id="min" type="number" inputmode="decimal" min="0" step="1" value="30"></label>
+   <label>Round prices up to<select id="round"><option value="1">Nearest 1</option><option value="5" selected>Nearest 5</option><option value="10">Nearest 10</option></select></label>
+   <label>Currency sign<input id="cur" maxlength="4" value="$"></label>
+  </div>
+  <div class="row">
+   <label>Price is based on<select id="basis"><option value="avg">Your average time</option><option value="from">Your quickest time ("from" prices)</option><option value="range">Quickest to slowest (a price range)</option></select></label>
+   <label>Jobs to use<select id="which"><option value="done">Jobs marked done</option><option value="all">Every job, even ones still going</option></select></label>
+  </div>
+  <div class="chips" id="gchips"></div>
+  <p class="hint">Times include every sew round and every stage. Fittings are shown on their own and are not added to section prices.</p>
+ </div>
+
+ <h2>Average times</h2>
+ <p class="hint" style="margin-bottom:8px">Untick anything you do not want on your price sheet. Rows with fewer than 3 timings are marked, so keep timing those before you trust them.</p>
+ <div class="tblwrap"><table><thead><tr><th></th><th>Section</th><th class="r">Times timed</th><th class="r">Average</th><th class="r">Quickest</th><th class="r">Slowest</th><th class="r">Price</th></tr></thead><tbody id="rows"></tbody></table></div>
+
+ <h2>Where your time goes</h2>
+ <div class="row" style="align-items:stretch">
+  <div class="stat" style="flex:1 1 280px"><h3 style="margin-bottom:6px">Who did the work</h3><table style="min-width:0"><thead><tr><th>Who</th><th class="r">Time</th><th class="r">Share</th><th class="r">Jobs</th></tr></thead><tbody id="xwho"></tbody></table></div>
+  <div class="stat" style="flex:1 1 280px"><h3 style="margin-bottom:6px">Time by sew</h3><table style="min-width:0"><thead><tr><th>Sew</th><th class="r">Time</th><th class="r">Share</th></tr></thead><tbody id="xsew"></tbody></table><p class="hint" style="margin-top:6px">Sewing only. A big share in the last sew can mean jobs are being finished in a rush.</p></div>
+ </div>
+ <div class="stat" style="margin-top:10px"><h3 style="margin-bottom:6px">Fittings compared with sewing</h3><div id="xfit"></div></div>
+ <h2>Jobs that ran long</h2>
+ <p class="hint" style="margin-bottom:8px">Sections that took more than one and a half times your average. Only shown once a section has been timed on 3 or more jobs. Look at why before you change a price.</p>
+ <div class="tblwrap"><table><thead><tr><th>Job</th><th>Date</th><th>Section</th><th class="r">This job</th><th class="r">Your average</th></tr></thead><tbody id="xlong"></tbody></table></div>
+
+ <h2>Your price sheet</h2>
+ <div class="panel">
+  <div class="row"><label>Title on the sheet<input id="title" maxlength="80" placeholder="e.g. Alterations price guide"></label></div>
+  <label class="chk"><input type="checkbox" id="showtime">Show the time next to each price (handy for your own copy)</label>
+  <label class="chk"><input type="checkbox" id="showlayers">Show each layer as its own line</label>
+  <div class="btns"><button class="go" id="print">Print or save as PDF</button><button class="ghost" id="csv">Download spreadsheet</button></div>
+  <p class="hint">Prices are only as good as your times. Check each one against what you know before you hand it to a client.</p>
+ </div>
+</div>
+</main>
+<footer><div class="wrap"><p style="margin:0 0 8px">New to this? <a href="guide.pdf" target="_blank" rel="noopener">Read the guide: Find Your Real Sewing Times (PDF)</a></p>Made by The Bridal Sewing Room for seamstresses everywhere. Your jobs are stored on The Bridal Sewing Room's secure server and only people with your studio code can open them.</div></footer>
+
+<script src="../../stopwatch/sections.js"></script>
+<script>
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const API=LOCAL?'/api':'https://bsr-stopwatch-api.rachel-105.workers.dev';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('bsr-sw-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bsr-sw-'+k,JSON.stringify(v))}catch(e){}}};
+const grpN=e=>{const m=/^g[a-z0-9]{6}n(\d+)x/.exec(e.id||'');return m?Math.max(1,+m[1]):1};
+const FIT_LABEL={Initial:'Initial fitting',Interim:'Interim fitting',Final:'Final fitting'};
+let data=null,rows=[],skip=store.get('avgSkip',{}),gsel='all';
+
+function hm(ms){const m=Math.round(ms/60000);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'')}
+function mainDetail(it){const S=SERVICES[it.service]||SERVICES.Other;const o=it.options||{};if(it.service==='Other')return (o.name||'').trim();const f=S.fields.find(f=>f.o&&o[f.k]&&o[f.k]!=='No');return f?o[f.k]:''}
+function layerLabel(it,p){const L=(it.layers||[])[p]||{};const S=SERVICES[it.service];let fin=L.finish||'';if(p===0&&S.layered&&S.layered.mainUsesAbove&&!fin)fin=(it.options||{}).type||'';return [L.name||('Layer '+(p+1)),fin].filter(Boolean).join(', ')}
+
+function build(){
+ const which=$('which').value,map=new Map(),fits=new Map(),jobsBy={},used=new Set();
+ const add=(m,key,base,ms,job)=>{let r=m.get(key);if(!r){r=Object.assign({key,samples:[]},base);m.set(key,r)}r.samples.push(ms)};
+ data.jobs.forEach(j=>{
+  if(which==='done'&&!j.done)return;
+  const d=j.data||{},g=garmentOf(d);
+  const ents=(j.entries||[]).filter(e=>e.end!=null&&e.end>e.start);
+  if(!ents.length)return;
+  let jobMs=0;
+  (d.items||[]).forEach(it=>{
+   const S=SERVICES[it.service]||SERVICES.Other;
+   const mine=ents.filter(e=>e.kind!=='fitting'&&e.item===it.id);
+   const tot=mine.reduce((n,e)=>n+(e.end-e.start),0);
+   if(!tot)return;jobMs+=tot;used.add(j.code);
+   const det=mainDetail(it),label=it.service==='Other'?(det||'Something else'):S.label;
+   const sk=g+'|'+it.service+'|'+(it.service==='Other'?'':det);
+   add(map,sk,{g,service:it.service,label,detail:it.service==='Other'?'':det,layer:false},tot);
+   if(S.layered&&it.parts>1){
+    for(let p=0;p<it.parts;p++){
+     const t=mine.reduce((n,e)=>n+(e.part===p?(e.end-e.start):e.part===-1?(e.end-e.start)/it.parts:0),0);
+     if(!t)continue;const ll=layerLabel(it,p);
+     add(map,sk+'|L|'+ll.toLowerCase(),{g,service:it.service,label,detail:ll,layer:true,parent:sk},t)}}});
+  const fsum={};ents.filter(e=>e.kind==='fitting').forEach(e=>{fsum[e.stage]=(fsum[e.stage]||0)+(e.end-e.start)});
+  Object.keys(fsum).forEach(s=>add(fits,g+'|'+s,{g,label:FIT_LABEL[s]||s},fsum[s]));
+  if(jobMs){(jobsBy[g]=jobsBy[g]||[]).push(jobMs)}});
+ rows=[...map.values()];
+ const order=Object.keys(SERVICES);
+ rows.sort((a,b)=>Object.keys(GARMENTS).indexOf(a.g)-Object.keys(GARMENTS).indexOf(b.g)||order.indexOf(a.service)-order.indexOf(b.service)||(a.parent||a.key).localeCompare(b.parent||b.key)||(a.layer-b.layer)||a.detail.localeCompare(b.detail));
+ rows.forEach(r=>{const s=r.samples;r.n=s.length;r.avg=s.reduce((x,y)=>x+y,0)/s.length;r.lo=Math.min(...s);r.hi=Math.max(...s)});
+ const fr=[...fits.values()];fr.forEach(r=>{const s=r.samples;r.n=s.length;r.avg=s.reduce((x,y)=>x+y,0)/s.length;r.lo=Math.min(...s);r.hi=Math.max(...s)});
+ return {fits:fr,jobsBy,used:used.size}}
+
+const RLAB={'Initial':'1st sew (before interim)','Interim':'2nd sew (after interim)','2nd interim':'Extra interim','3rd interim':'2nd extra interim','4th interim':'3rd extra interim','Finishes':'3rd sew (ready for pick up)'};
+function extras(){
+ const which=$('which').value,who={},sew={},long=[],per=new Map();let fitMs=0,sewMs=0,fitJobs=0;
+ const jobs=data.jobs.filter(j=>(which!=='done'||j.done)&&(gsel==='all'||garmentOf(j.data||{})===gsel));
+ jobs.forEach(j=>{const d=j.data||{},ents=(j.entries||[]).filter(e=>e.end!=null&&e.end>e.start);let jf=0;
+  ents.forEach(e=>{const ms=e.end-e.start;(who[e.person||'?']=who[e.person||'?']||{ms:0,jobs:new Set()}).ms+=ms;who[e.person||'?'].jobs.add(j.code);
+   if(e.kind==='fitting'){fitMs+=ms;jf+=ms}else{sewMs+=ms;const r=e.round||'Initial';sew[r]=(sew[r]||0)+ms}});
+  if(jf)fitJobs++;
+  (d.items||[]).forEach(it=>{const t=ents.filter(e=>e.kind!=='fitting'&&e.item===it.id).reduce((n,e)=>n+e.end-e.start,0);if(!t)return;
+   const S=SERVICES[it.service]||SERVICES.Other,k=garmentOf(d)+'|'+(it.service==='Other'?((it.options||{}).name||'Other'):S.label);
+   if(!per.has(k))per.set(k,[]);per.get(k).push({j,ms:t,label:it.service==='Other'?((it.options||{}).name||'Something else'):S.label})})});
+ const all=fitMs+sewMs;
+ $('xwho').innerHTML=Object.keys(who).sort((a,b)=>who[b].ms-who[a].ms).map(n=>`<tr><td>${esc(n)}</td><td class="r">${hm(who[n].ms)}</td><td class="r">${all?Math.round(who[n].ms/all*100):0}%</td><td class="r">${who[n].jobs.size}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Nothing yet</td></tr>';
+ const order=['Initial','Interim','2nd interim','3rd interim','4th interim','Finishes'];
+ $('xsew').innerHTML=Object.keys(sew).sort((a,b)=>order.indexOf(a)-order.indexOf(b)).map(r=>`<tr><td>${esc(RLAB[r]||r)}</td><td class="r">${hm(sew[r])}</td><td class="r">${sewMs?Math.round(sew[r]/sewMs*100):0}%</td></tr>`).join('')||'<tr><td colspan="3" class="empty">Nothing yet</td></tr>';
+ $('xfit').innerHTML=all?`<p style="margin:0">Sewing <strong>${hm(sewMs)}</strong> (${Math.round(sewMs/all*100)}%) and fittings <strong>${hm(fitMs)}</strong> (${Math.round(fitMs/all*100)}%).${fitJobs?` That's about <strong>${hm(fitMs/fitJobs)}</strong> of fittings on each job that had them.`:''}</p><p class="hint" style="margin-top:6px">If you don't charge for fittings, this time is only paid for if it's built into your prices.</p>`:'<p class="empty" style="margin:0">Nothing yet</p>';
+ per.forEach(list=>{if(list.length<3)return;const avg=list.reduce((n,x)=>n+x.ms,0)/list.length;list.forEach(x=>{if(x.ms>1.5*avg)long.push({...x,avg})})});
+ long.sort((a,b)=>b.ms/b.avg-a.ms/a.avg);
+ $('xlong').innerHTML=long.slice(0,30).map(x=>`<tr><td>${esc((x.j.data||{}).client||x.j.code)}</td><td>${new Date(((x.j.entries[0]||{}).start)||Date.now()).toLocaleDateString()}</td><td>${esc(x.label)}</td><td class="r">${hm(x.ms)}</td><td class="r">${hm(x.avg)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">None so far. Either your times are steady or you need a few more jobs timed.</td></tr>'}
+
+function priceOf(ms){const rate=+$('rate').value||0,min=+$('min').value||0,ro=+$('round').value||1;return Math.max(min,Math.ceil(ms/3600000*rate/ro)*ro)}
+function money(v){return esc($('cur').value||'')+v.toLocaleString()}
+function priceText(r){const b=$('basis').value;if(b==='from')return 'from '+money(priceOf(r.lo));if(b==='range'&&priceOf(r.lo)!==priceOf(r.hi))return money(priceOf(r.lo))+' to '+money(priceOf(r.hi));return money(priceOf(b==='range'?r.lo:r.avg))}
+function rowName(r){return r.detail&&!r.layer?r.label+': '+r.detail:r.layer?r.detail:r.label}
+
+function draw(){
+ const b=build();
+ const gs=Object.keys(GARMENTS).filter(g=>rows.some(r=>r.g===g));
+ if(gsel!=='all'&&!gs.includes(gsel))gsel='all';
+ $('gchips').innerHTML=gs.length>1?['all',...gs].map(g=>`<button class="chip ${g===gsel?'on':''}" data-g="${g}">${g==='all'?'Everything':esc(GARMENTS[g].label)}</button>`).join(''):'';
+ $('gchips').querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{gsel=x.dataset.g;draw()});
+ const all=[].concat(...Object.values(b.jobsBy));
+ $('stats').innerHTML=`<div class="stat"><b>${b.used}</b><span>jobs with times</span></div><div class="stat"><b>${rows.filter(r=>!r.layer).reduce((n,r)=>n+r.n,0)}</b><span>sections timed</span></div>`+
+  Object.keys(b.jobsBy).map(g=>`<div class="stat"><b>${hm(b.jobsBy[g].reduce((x,y)=>x+y,0)/b.jobsBy[g].length)}</b><span>average sewing time for a ${esc(GARMENTS[g].label.toLowerCase())} job</span></div>`).join('');
+ const vis=rows.filter(r=>gsel==='all'||r.g===gsel),fits=b.fits.filter(r=>gsel==='all'||r.g===gsel);
+ let h='',lastG='';
+ if(!vis.length&&!fits.length)h='<tr><td colspan="7" class="empty">No finished times yet. Time a few jobs in the stopwatch and mark them done, then come back.</td></tr>';
+ vis.forEach(r=>{
+  if(r.g!==lastG&&(gsel==='all'&&gs.length>1)){h+=`<tr><td colspan="7" style="border:0;padding-top:18px"><h3 style="color:var(--plum)">${esc(GARMENTS[r.g].label)} ${GARMENTS[r.g].short!==GARMENTS[r.g].label?`<span class="hint">(${esc(GARMENTS[r.g].short)})</span>`:""}</h3></td></tr>`;lastG=r.g}
+  const off=skip[r.key];
+  h+=`<tr class="${r.layer?'lay':'sec'} ${r.n<3?'thin':''}"><td><input type="checkbox" data-k="${esc(r.key)}" ${off?'':'checked'} aria-label="Put on price sheet"></td><td>${esc(rowName(r))} ${r.n<3?'<span class="few">only '+r.n+'</span>':''}</td><td class="r">${r.n}</td><td class="r">${hm(r.avg)}</td><td class="r">${hm(r.lo)}</td><td class="r">${hm(r.hi)}</td><td class="r price">${priceText(r)}</td></tr>`});
+ if(fits.length){h+=`<tr><td colspan="7" style="border:0;padding-top:18px"><h3 style="color:var(--plum)">Fittings</h3><p class="hint">Not added to the prices above. Useful if you charge for fittings or want to know where your time goes.</p></td></tr>`;
+  fits.forEach(r=>h+=`<tr class="sec"><td></td><td>${esc(r.label)}${gsel==='all'&&gs.length>1?' <span class="hint">'+esc(GARMENTS[r.g].short)+'</span>':''}</td><td class="r">${r.n}</td><td class="r">${hm(r.avg)}</td><td class="r">${hm(r.lo)}</td><td class="r">${hm(r.hi)}</td><td class="r price">${priceText(r)}</td></tr>`)}
+ $('rows').innerHTML=h;extras();
+ $('rows').querySelectorAll('[data-k]').forEach(x=>x.onchange=()=>{if(x.checked)delete skip[x.dataset.k];else skip[x.dataset.k]=1;store.set('avgSkip',skip)})}
+
+function sheetRows(){const lay=$('showlayers').checked;return rows.filter(r=>(gsel==='all'||r.g===gsel)&&!skip[r.key]&&(lay||!r.layer))}
+
+function printSheet(){
+ const list=sheetRows();if(!list.length){alertMsg('Tick at least one row first.');return}
+ const showT=$('showtime').checked,title=$('title').value.trim()||'Alterations price guide',name=data.name||'';
+ let body='',lastG='';
+ list.forEach(r=>{if(r.g!==lastG){body+=`${lastG?'</tbody></table>':''}<h2>${esc(GARMENTS[r.g].label)}</h2><table><tbody>`;lastG=r.g}
+  body+=`<tr class="${r.layer?'lay':''}"><td>${esc(rowName(r))}</td>${showT?`<td class="t">${hm($('basis').value==='avg'?r.avg:r.lo)}</td>`:''}<td class="p">${priceText(r)}</td></tr>`});
+ body+='</tbody></table>';
+ const w=window.open('','_blank');if(!w){alertMsg('Your browser blocked the new tab. Allow pop-ups for this page and try again.');return}
+ w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet"><style>
+ body{font-family:'Figtree',system-ui,sans-serif;color:#2B2226;max-width:720px;margin:30px auto;padding:0 20px}
+ h1{font-family:'Cormorant Garamond',Georgia,serif;color:#6E3B4D;font-size:40px;margin:0}
+ .by{color:#6B5F64;margin:4px 0 0;border-bottom:3px solid #CF8A9B;padding-bottom:12px}
+ h2{font-family:'Cormorant Garamond',Georgia,serif;color:#6E3B4D;font-size:26px;margin:26px 0 6px}
+ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 4px;border-bottom:1px solid #E4DCD6}
+ td.p{text-align:right;font-weight:600;color:#6E3B4D;white-space:nowrap}td.t{text-align:right;color:#6B5F64;white-space:nowrap;width:110px}
+ tr.lay td:first-child{padding-left:22px;color:#6B5F64}
+ .note{font-size:13px;color:#6B5F64;margin-top:26px}
+ @media print{body{margin:0 auto}.noprint{display:none}}
+ </style></head><body><h1>${esc(title)}</h1><p class="by">${esc(name)}</p>${body}
+ <p class="note">Prices are a guide and are confirmed at your fitting.${$('min').value>0?' Minimum charge '+money(+$('min').value)+'.':''}</p>
+ <p class="noprint"><button onclick="print()" style="font:inherit;background:#6E3B4D;color:#fff;border:0;border-radius:999px;padding:11px 22px;cursor:pointer">Print or save as PDF</button></p></body></html>`);
+ w.document.close()}
+
+function csv(){
+ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const L=['Garment,Section,Details,Layer,Times timed,Average minutes,Quickest minutes,Slowest minutes,Price at your rate,On price sheet'];
+ const b=$('basis').value;
+ rows.filter(r=>gsel==='all'||r.g===gsel).forEach(r=>L.push([GARMENTS[r.g].label,r.label,r.layer?'':r.detail,r.layer?r.detail:'',r.n,Math.round(r.avg/60000),Math.round(r.lo/60000),Math.round(r.hi/60000),b==='range'?priceOf(r.lo)+' to '+priceOf(r.hi):priceOf(b==='from'?r.lo:r.avg),skip[r.key]?'No':'Yes'].map(q).join(',')));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.join('\n')],{type:'text/csv'}));a.download='average-times-'+(data.name||'studio').replace(/[^\w-]+/g,'-')+'.csv';document.body.appendChild(a);a.click();a.remove()}
+
+function alertMsg(t){$('loadmsg').textContent=t;$('loadmsg').className='err';$('code').scrollIntoView({behavior:'smooth',block:'center'})}
+
+async function load(){
+ const c=$('code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(!c){$('code').focus();return}
+ $('load').disabled=true;$('loadmsg').className='hint';$('loadmsg').textContent='Loading your times...';
+ try{const r=await fetch(API+'/studios/'+c+'/export',{cache:'no-store'});const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(new Error(j.error||'error'),{status:r.status});
+  data=j;store.set('avgStudio',c);
+  $('loadmsg').textContent='Loaded '+j.jobs.length+' job'+(j.jobs.length===1?'':'s')+' from '+j.name+'.';
+  if(!$('title').value)$('title').value='Alterations price guide';
+  $('out').hidden=false;draw()}
+ catch(e){if(e.status===402){$('load').disabled=false;$('loadmsg').className='err';$('loadmsg').innerHTML='This studio isn\'t unlocked yet. <a href="/stopwatch/#/unlock">Unlock it in the stopwatch</a> (US$9 once, for your whole studio).';return}alertMsg(e.status===404?'That studio code was not found. Check it against the code on your stopwatch home screen.':'Could not reach the cloud. Check your signal and try again.')}
+ $('load').disabled=false}
+
+// settings are remembered on this device
+const SET=['rate','min','round','cur','basis','which','showtime','showlayers','title'];
+const saved=store.get('avgSettings',{});
+SET.forEach(k=>{const el=$(k);if(saved[k]!==undefined){if(el.type==='checkbox')el.checked=saved[k];else el.value=saved[k]}
+ el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',()=>{const s={};SET.forEach(x=>{const y=$(x);s[x]=y.type==='checkbox'?y.checked:y.value});store.set('avgSettings',s);if(data&&!['title','showtime','showlayers'].includes(k))draw()})});
+const st=store.get('studio',null);$('code').value=store.get('avgStudio','')||(st&&st.code)||'';
+$('load').onclick=load;$('code').onkeydown=e=>{if(e.key==='Enter')load()};
+$('print').onclick=printSheet;$('csv').onclick=csv;
+if($('code').value)load();
+</script>
+</body>
+</html>

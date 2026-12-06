@@ -1,0 +1,22 @@
+name: Compare live BSR site with v24
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/bsr-live-check.yml', 'site-bsr-check-list.txt']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          same=0; diff=0
+          while read f; do
+            url="https://thebridalsewingroom.com/$f"
+            case "$f" in */index.html) url="https://thebridalsewingroom.com/${f%index.html}";; index.html) url="https://thebridalsewingroom.com/";; esac
+            code=$(curl -s -L -o /tmp/live -w "%{http_code}" "$url")
+            if cmp -s /tmp/live "site-bsr/$f"; then same=$((same+1)); else diff=$((diff+1)); echo "DIFF $code $f"; fi
+          done < site-bsr-check-list.txt
+          echo "same=$same diff=$diff"
+          curl -s https://thebridalsewingroom.com/sitemap.xml | grep -o "<loc>[^<]*" | sed 's/<loc>//' > /tmp/live-sitemap
+          grep -o "<loc>[^<]*" site-bsr/sitemap.xml | sed 's/<loc>//' > /tmp/v24-sitemap
+          echo "--- sitemap diff (live vs v24)"; diff /tmp/live-sitemap /tmp/v24-sitemap || true

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alterations Pricing Calculator (8-Factor Method) | The Bridal Sewing Room</title>
+<meta name="description" content="A free pricing calculator for seamstresses. Work out an hourly rate from eight things that really move it, see what a typical job should cost, and see the gap to what you charge now.">
+<meta name="theme-color" content="#6E3B4D">
+<link rel="icon" href="../../stopwatch/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#6E3B4D;--plum-dark:#552C3B;--pink:#CF8A9B;--pink-soft:#F6E3E8;--blush:#FBF0F3;
+  --linen:#F1ECE6;--ink:#2B2226;--muted:#6B5F64;--faint:#9A8E93;--line:#E4DCD6;--line-soft:#EFE8E3;
+  --warn:#8A5A12;--warn-bg:#FBF3E6;--alert:#8B2C3A;--alert-bg:#FCEEF0;
+  --radius:14px;--radius-sm:8px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{color:var(--plum)}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.1;margin:0;color:var(--plum)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+header{border-bottom:3px solid var(--pink)}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:600;color:var(--plum);text-decoration:none}
+.head-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.head-right a{font-size:15px;color:var(--ink);text-decoration:none}
+select.currency{width:auto;appearance:none;-webkit-appearance:none;background:var(--linen) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236E3B4D' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:999px;padding:7px 30px 7px 14px;font:500 14px 'Figtree',sans-serif;color:var(--plum);cursor:pointer}
+.currency:focus{outline:2px solid var(--pink);outline-offset:2px}
+
+.hero{background:linear-gradient(135deg,#F6E3E8 0%,var(--linen) 70%)}
+.hero .wrap{padding-top:44px;padding-bottom:40px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--plum);background:#fff;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(34px,5.5vw,52px)}
+.hero p{font-size:18px;color:#4A3E43;margin:14px 0 0;max-width:640px}
+
+main .wrap{padding-top:32px;padding-bottom:56px}
+
+/* Results */
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:32px}
+.result{background:#fff;border:1px solid #EBD3DA;border-radius:var(--radius);padding:16px 18px}
+.result.primary{background:var(--plum);border-color:var(--plum);color:#fff}
+.r-label{font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.result.primary .r-label{color:#F1D6DE}
+.r-value{font-family:'Cormorant Garamond',Georgia,serif;font-size:40px;font-weight:600;line-height:1.05;color:var(--plum)}
+.result.primary .r-value{color:#fff}
+.r-sub{font-size:13px;color:var(--muted);margin-top:4px}
+.result.primary .r-sub{color:#F1D6DE}
+.demand-track{margin-top:10px;height:4px;background:var(--line-soft);border-radius:2px;overflow:hidden}
+.demand-bar{height:100%;background:var(--pink);transition:width .3s ease}
+.demand-label{font-size:12px;color:var(--muted);margin-top:5px}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.group{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:18px}
+.group:last-child{margin-bottom:0}
+.g-head{padding:12px 18px;background:var(--linen);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.g-num{font-size:12px;font-weight:600;color:#fff;background:var(--plum);padding:2px 9px;border-radius:999px}
+.g-title{font-size:13px;font-weight:600;color:var(--plum);text-transform:uppercase;letter-spacing:.5px}
+.g-body{padding:18px}
+.field{margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+.f-label{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.f-label span{color:var(--plum);font-weight:600;white-space:nowrap}
+.hint{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.55}
+
+select,input[type=number],input[type=text]{width:100%;display:block;font:400 14px 'Figtree',sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 11px}
+select{appearance:none;-webkit-appearance:none;padding-right:32px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236E3B4D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+select:focus,input:focus{outline:2px solid var(--pink);outline-offset:1px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:var(--line);border-radius:2px;cursor:pointer;margin:10px 0 2px;display:block}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--plum);border:3px solid #fff;box-shadow:0 1px 4px rgba(43,34,38,.25);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--plum);border:3px solid #fff;cursor:pointer}
+input[type=range]:focus{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--pink);outline-offset:2px}
+
+.hours-visual{display:flex;margin-top:10px;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}
+.hours-sew{background:var(--pink);transition:flex .2s}
+.hours-fit{flex:1}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px;font-size:12px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle}
+.warn-inline{display:none;font-size:13px;color:var(--alert);background:var(--alert-bg);border-radius:var(--radius-sm);padding:8px 11px;margin-top:8px}
+
+/* Lookup */
+.link-btn{background:none;border:none;padding:0;margin-top:8px;font:500 13px 'Figtree',sans-serif;color:var(--plum);text-decoration:underline;text-underline-offset:2px;cursor:pointer;display:block}
+.lookup{margin-top:10px;background:var(--linen);border-radius:var(--radius-sm);padding:14px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font:500 13px 'Figtree',sans-serif;color:var(--muted);cursor:pointer}
+.tab.active{border-color:var(--plum);color:var(--plum);background:var(--blush)}
+.row{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.row input,.row select{flex:1;min-width:90px;width:auto}
+.small-btn{padding:9px 14px;background:var(--plum);color:#fff;border:none;border-radius:var(--radius-sm);font:500 13px 'Figtree',sans-serif;cursor:pointer;white-space:nowrap}
+.small-btn:hover{background:var(--plum-dark)}
+.l-result{font-size:13px;color:var(--muted);margin-top:6px}
+.found{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:600;color:var(--plum);display:block}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;font-size:13px}
+.ref{font-size:12px;color:var(--muted);margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.sub-block{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.sub-block p{font-size:13px;color:var(--muted);margin:0 0 6px}
+
+/* Price table */
+.table-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:sticky;top:16px}
+.t-head{padding:12px 18px;background:var(--linen);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.t-title{font-size:13px;font-weight:600;color:var(--plum);text-transform:uppercase;letter-spacing:.5px}
+.t-note{font-size:12px;color:var(--muted);margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+th{padding:9px 16px;text-align:left;font-weight:600;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--line-soft)}
+th:not(:first-child),td:not(:first-child){text-align:right}
+td{padding:10px 16px;border-top:1px solid var(--line-soft)}
+tbody tr:first-child td{border-top:none}
+tr.yours td{background:var(--blush)}
+.td-time{color:var(--muted);font-size:13px}
+.td-price{font-weight:600;color:var(--plum)}
+.soon{padding:16px 18px;background:var(--plum);color:#F6E3E8;font-size:14px;line-height:1.55}
+.soon strong{display:block;color:#fff;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600;margin-bottom:4px}
+.soon a{color:#fff;font-weight:500}
+
+/* Insights */
+.insights{margin-top:28px;display:flex;flex-direction:column;gap:10px}
+.insight{display:none;border-radius:var(--radius-sm);padding:14px 16px;font-size:14px;line-height:1.55;border-left:4px solid}
+.insight strong{display:block;margin-bottom:2px}
+.insight.alert{background:var(--alert-bg);border-color:var(--alert);color:var(--alert)}
+.insight.warn{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+.insight.good{background:var(--blush);border-color:var(--plum);color:var(--plum)}
+
+/* Compare */
+.section{margin-top:44px}
+h2{font-size:32px;display:inline-block;border-bottom:2px solid var(--pink);padding-bottom:4px;margin-bottom:8px}
+.section-sub{font-size:15px;color:var(--muted);margin:0 0 18px}
+.compare-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.compare-row label{font-size:15px;color:var(--ink)}
+.rate-wrap{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:7px 12px;width:150px}
+.rate-wrap span{font-size:17px;color:var(--muted)}
+.rate-wrap input{border:none;padding:0;font:600 19px 'Figtree',sans-serif;color:var(--ink);width:100%}
+.rate-wrap input:focus{outline:none}
+.rate-wrap:focus-within{border-color:var(--plum)}
+.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.c-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.c-card.hl{background:var(--blush);border-color:#EBD3DA}
+.c-label{font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.c-card.hl .c-label{color:var(--plum)}
+.c-value{font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;font-weight:600;line-height:1.05;color:var(--ink)}
+.c-card.hl .c-value{color:var(--plum)}
+.c-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.placeholder{text-align:center;padding:28px;color:var(--muted);font-size:14px;border:1.5px dashed var(--line);border-radius:var(--radius)}
+
+/* How-to */
+.itabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:20px}
+.itab{background:none;border:none;border-bottom:2px solid transparent;padding:10px 18px;font:500 14px 'Figtree',sans-serif;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.itab.active{color:var(--plum);border-bottom-color:var(--plum)}
+.panel{display:none}
+.panel.active{display:block}
+.step{display:flex;gap:14px;margin-bottom:18px}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--plum);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step strong{display:block;font-size:15px;margin-bottom:2px}
+.step p{margin:0;font-size:14px;color:#4A3E43}
+.note{margin-top:8px;padding:12px 14px;background:var(--linen);border-radius:var(--radius-sm);font-size:14px;color:#4A3E43}
+
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .layout{grid-template-columns:1fr}
+  .results,.compare-grid{grid-template-columns:1fr}
+  .table-card{position:static}
+}
+</style>
+<link rel="canonical" href="https://thebridalsewingroom.com/tools/pricing-calc-8f7k2m/">
+<script>if(location.hostname.endsWith(".pages.dev"))location.replace("https://thebridalsewingroom.com"+location.pathname+location.search+location.hash)</script>
+</head>
+<body>
+
+<header><div class="wrap">
+<a class="logo" href="../../">The Bridal Sewing Room</a>
+<div class="head-right">
+  <a href="../../#online">All online tools</a>
+  <select class="currency" id="currency" aria-label="Currency" onchange="setCurrency()">
+    <option value="AUD">AUD $</option>
+    <option value="USD">USD $</option>
+    <option value="GBP">GBP £</option>
+    <option value="NZD">NZD $</option>
+    <option value="EUR">EUR €</option>
+    <option value="OTHER">Other $</option>
+  </select>
+</div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<span class="eyebrow">Free online tool</span>
+<h1>Alterations Pricing Calculator</h1>
+<p>The 8-Factor Method. Move each setting and your hourly rate updates as you go. Then put in what you charge now and see what the difference adds up to over a year.</p>
+</div></div>
+
+<main><div class="wrap">
+
+  <div class="results">
+    <div class="result primary">
+      <div class="r-label">Suggested hourly rate</div>
+      <div class="r-value" id="r-hourly">$0</div>
+      <div class="r-sub" id="r-need">from your 8 factors</div>
+    </div>
+    <div class="result">
+      <div class="r-label">Your average job</div>
+      <div class="r-value" id="r-job">$0</div>
+      <div class="r-sub" id="r-job-sub">at 1 hr plus materials</div>
+    </div>
+    <div class="result">
+      <div class="r-label">Take-home a year</div>
+      <div class="r-value" id="r-monthly">$0</div>
+      <div class="r-sub" id="r-hours-sub">paid hours a year</div>
+      <div class="demand-track"><div class="demand-bar" id="demand-bar" style="width:0%"></div></div>
+      <div class="demand-label" id="demand-label">Demand</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div>
+
+      <div class="group">
+        <div class="g-head"><span class="g-num">1 to 3</span><span class="g-title">Your income and hours</span></div>
+        <div class="g-body">
+
+          <div class="field">
+            <label class="f-label" for="take-home">1. What you want to take home a year</label>
+            <input type="number" id="take-home" value="70000" min="5000" max="500000" step="1000" oninput="calculate()">
+            <label class="f-label" for="costs" style="margin-top:14px">Business costs a year</label>
+            <input type="number" id="costs" value="15000" min="0" max="300000" step="500" oninput="calculate()">
+            <div class="hint">Take-home is your pay before tax. Costs are everything the business pays for: rent or a share of home bills, insurance, machines and servicing, software, super. Your rate has to cover both.</div>
+          </div>
+
+          <div class="field">
+            <label class="f-label" for="weeks">2. Weeks you work a year <span id="weeks-out">46 wks</span></label>
+            <input type="range" id="weeks" min="30" max="52" value="46" step="1" oninput="calculate()">
+            <label class="f-label" for="hours" style="margin-top:14px">Studio hours a week <span id="hours-out">30 hrs</span></label>
+            <input type="range" id="hours" min="5" max="55" value="30" step="1" oninput="calculate()">
+            <label class="f-label" for="sew-pct" style="margin-top:14px">Time spent sewing <span id="sew-out">70%</span></label>
+            <input type="range" id="sew-pct" min="40" max="95" value="70" step="5" oninput="calculate()">
+            <div class="hours-visual"><div class="hours-sew" id="hours-sew-bar" style="flex:.7"></div><div class="hours-fit"></div></div>
+            <div class="legend">
+              <span><span class="dot" style="background:var(--pink)"></span><span id="sew-hrs-label">sewing</span></span>
+              <span><span class="dot" style="background:var(--line)"></span><span id="fit-hrs-label">fittings and admin</span></span>
+            </div>
+            <div class="hint">Only sewing hours earn money. Fittings are part of the service and aren't charged on their own. <strong id="paid-out"></strong></div>
+          </div>
+
+          <div class="field">
+            <label class="f-label" for="services">3. The work you mostly do</label>
+            <select id="services" onchange="calculate()">
+              <option value="simple">Mostly simple: hems, repairs, small adjustments</option>
+              <option value="mixed" selected>A mix, with some harder jobs</option>
+              <option value="complex">Mostly complex: tailoring and restyling</option>
+              <option value="bridal">Bridal gowns, the high-skill end</option>
+            </select>
+            <div class="hint">Harder work earns a higher rate, so this lifts or lowers your rate a little.</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="g-head"><span class="g-num">4 to 6</span><span class="g-title">Your market and demand</span></div>
+        <div class="g-body">
+
+          <div class="field">
+            <label class="f-label" for="area-income">4. Median household income where you work</label>
+            <input type="number" id="area-income" value="97000" min="20000" max="500000" step="1000" oninput="calculate()">
+            <div class="hint">Better-off areas will pay more, so this moves your rate up or down a little. If you don't know it, open the lookup below or follow the steps further down the page.</div>
+            <button class="link-btn" type="button" onclick="toggleLookup(this)">Look up your area</button>
+            <div class="lookup" id="lookup" style="display:none">
+              <div class="tabs">
+                <button class="tab active" id="tab-aus" type="button" onclick="switchCountry('aus')">Australia</button>
+                <button class="tab" id="tab-us" type="button" onclick="switchCountry('us')">United States</button>
+              </div>
+              <div id="panel-aus">
+                <div class="row">
+                  <input id="suburb-input" type="text" placeholder="Suburb, e.g. Mosman" aria-label="Suburb">
+                  <select id="state-select" aria-label="State" style="flex:0 0 auto;width:auto">
+                    <option>NSW</option><option>VIC</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option>
+                  </select>
+                  <button class="small-btn" type="button" onclick="lookupAUS()">Find it</button>
+                </div>
+                <div id="aus-links" class="links" style="display:none"></div>
+                <div class="sub-block">
+                  <p>Found the figure? Put it in here and I'll add it to the calculator for you.</p>
+                  <div class="row">
+                    <input id="aus-income-input" type="number" placeholder="e.g. 95000" aria-label="Annual household income">
+                    <button class="small-btn" type="button" onclick="autoSetIncome()">Use this</button>
+                  </div>
+                  <div id="aus-result" class="l-result"></div>
+                </div>
+                <div class="ref">For reference, the Australian median is about $97,000 a year per household (ABS 2021). Well-off suburbs often sit between $130,000 and $250,000.</div>
+              </div>
+              <div id="panel-us" style="display:none">
+                <div class="row">
+                  <input id="zip-input" type="text" inputmode="numeric" placeholder="ZIP code, e.g. 90210" maxlength="5" aria-label="ZIP code">
+                  <button class="small-btn" type="button" onclick="lookupUS()">Look it up</button>
+                </div>
+                <div id="us-result" class="l-result"></div>
+                <div class="ref">For reference, the US median is about $75,000 a year per household (Census 2022). The lookup pulls the figure straight from the US Census Bureau.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="f-label" for="weeks-ahead">5. How far ahead your sewing is booked</label>
+            <select id="weeks-ahead" onchange="calculate()">
+              <option value="0">Under a week, mostly free now</option>
+              <option value="1">1 to 2 weeks</option>
+              <option value="2" selected>2 to 3 weeks, a healthy pipeline</option>
+              <option value="3">3 to 4 weeks, strong demand</option>
+              <option value="4">4 weeks or more, a steady waitlist</option>
+            </select>
+            <label class="f-label" for="capacity" style="margin-top:14px">How full your weeks are</label>
+            <select id="capacity" onchange="calculate()">
+              <option value="0">Lots of gaps, I could take much more</option>
+              <option value="1">Some gaps most weeks</option>
+              <option value="2" selected>Comfortably full</option>
+              <option value="3">Completely full, hard to fit anyone in</option>
+              <option value="4">Overbooked, I'm turning work away</option>
+            </select>
+            <label class="f-label" for="late" style="margin-top:14px">Late nights to keep up</label>
+            <select id="late" onchange="calculate()">
+              <option value="0" selected>Rarely or never</option>
+              <option value="1">A few times a month</option>
+              <option value="2">Most weeks</option>
+            </select>
+            <div class="hint">Demand moves your rate. Gaps pull it down while you fill your book. A full book, turning work away or sewing late at night all push it up, because more people want you than you have hours for.</div>
+          </div>
+
+          <div class="field">
+            <label class="f-label" for="reputation">6. Reputation and referrals</label>
+            <select id="reputation" onchange="calculate()">
+              <option value="0">Starting out, not many reviews yet</option>
+              <option value="1">Growing, some word of mouth</option>
+              <option value="2" selected>Established, clients send their friends</option>
+              <option value="3">Known locally, people ask for you by name</option>
+            </select>
+            <div class="hint">Referrals and Google reviews tell you more about real demand than counting enquiries does. When clients recommend you, they're telling you what your work is worth.</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="g-head"><span class="g-num">7 and 8</span><span class="g-title">Costs and time</span></div>
+        <div class="g-body">
+
+          <div class="field">
+            <label class="f-label" for="materials">7. Materials per job, on average <span id="materials-out">$5</span></label>
+            <input type="range" id="materials" min="0" max="60" value="5" step="1" oninput="calculate()">
+            <div class="hint">Thread, zips, buttons and interfacing. This is added on top of your labour in every job price.</div>
+          </div>
+
+          <div class="field">
+            <label class="f-label" for="util">8. Sewing time that's paid work <span id="util-out">80%</span></label>
+            <input type="range" id="util" min="30" max="95" value="80" step="5" oninput="calculate()">
+            <div class="warn-inline" id="burnout-warn">Above 90% is burnout territory. Charging more brings the work down to a level you can keep up.</div>
+            <div class="hint">Not every sewing minute gets paid. Rethreading, unpicking and fixing mistakes all eat into it. Most seamstresses end up billing 50% to 60% of their total studio hours once fittings and this are taken out.</div>
+          </div>
+
+          <div class="field">
+            <label class="f-label" for="jobtime">Your average sewing time per job <span id="jobtime-out">1 hr</span></label>
+            <input type="range" id="jobtime" min="15" max="300" value="60" step="15" oninput="calculate()">
+            <div class="hint">It sets the "Your average job" price at the top and the highlighted row in the price list. The free <a href="../../stopwatch/">sewing job stopwatch</a> will give you a real number.</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div>
+      <div class="table-card">
+        <div class="t-head"><span class="t-title">Suggested job prices</span><span class="t-note">labour plus materials</span></div>
+        <table>
+          <thead><tr><th style="width:54%">Job</th><th style="width:22%">Time</th><th style="width:24%">Price</th></tr></thead>
+          <tbody id="price-table"></tbody>
+        </table>
+        <div class="soon">
+          <strong>Join The Bridal Sewing Room list to be notified</strong>
+          The alterations time guide is on its way, with real sewing times from a one-layer hem to boning and cups. <a href="https://rachelscustomsewing.gumroad.com/subscribe" target="_blank" rel="noopener">Join the list</a> and you'll hear the day it's out.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insights">
+    <div class="insight alert" id="ins-overworked"><strong>You're overworked, so raise your prices.</strong>A full book and late nights wear you down and mistakes creep in. A higher price brings the work back to a level you can keep up. That's the lever, and it's yours to pull.</div>
+    <div class="insight warn" id="ins-low-pipeline"><strong>Your bookings are thin, so build trust before you raise prices.</strong>With under two weeks of work ahead and a reputation that's still growing, now isn't the time to go up. Put your energy into Google reviews and referrals first. Higher prices land better once people already trust you.</div>
+    <div class="insight warn" id="ins-quiet-but-trusted"><strong>Good reputation but quiet bookings, so look at how people find you.</strong>Clients trust you, but new ones aren't finding you yet. Price isn't the problem here. Check your Google listing and make sure past clients know you'd love them to send friends your way.</div>
+    <div class="insight warn" id="ins-gappy"><strong>Lots of gaps in your days.</strong>Low paid time can mean you're competing on price. A higher rate often brings in clients who value the work and stay with you.</div>
+    <div class="insight warn" id="ins-below"><strong>This is a starting rate while you fill your book.</strong><span id="ins-below-text"></span></div>
+    <div class="insight good" id="ins-raise"><strong>Strong demand and a good name, so put your rates up.</strong>You have a waitlist and clients who recommend you. That's proof your market will pay more. The rate above already allows for it, so trust it.</div>
+  </div>
+
+  <div class="section">
+    <h2>What's the gap?</h2>
+    <p class="section-sub">Put in the hourly rate you charge now and see the difference.</p>
+    <div class="compare-row">
+      <label for="current-rate">My rate now</label>
+      <div class="rate-wrap"><span id="curr-sym">$</span><input type="number" id="current-rate" placeholder="45" min="0" max="999" oninput="calculate()"></div>
+      <span style="font-size:14px;color:var(--muted)">an hour</span>
+    </div>
+    <div id="compare-placeholder" class="placeholder">Put your current rate in above to see what you could be earning.</div>
+    <div class="compare-grid" id="compare-grid" style="display:none">
+      <div class="c-card"><div class="c-label">Your rate now</div><div class="c-value" id="c-current"></div><div class="c-sub">an hour</div></div>
+      <div class="c-card"><div class="c-label">Suggested rate</div><div class="c-value" id="c-recommended"></div><div class="c-sub">an hour</div></div>
+      <div class="c-card"><div class="c-label">Gap an hour</div><div class="c-value" id="c-gap"></div><div class="c-sub" id="c-gap-sub"></div></div>
+      <div class="c-card hl"><div class="c-label">Missed each month</div><div class="c-value" id="c-month"></div><div class="c-sub" id="c-month-sub"></div></div>
+      <div class="c-card hl"><div class="c-label">Missed each year</div><div class="c-value" id="c-year"></div><div class="c-sub">if nothing else changes</div></div>
+      <div class="c-card"><div class="c-label">Monthly at your rate now</div><div class="c-value" id="c-month-curr"></div><div class="c-sub">for comparison</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Finding your area's household income</h2>
+    <p class="section-sub">It takes about two minutes and you only need to do it once.</p>
+    <div class="itabs">
+      <button class="itab active" type="button" onclick="switchTab('aus',this)">Australia</button>
+      <button class="itab" type="button" onclick="switchTab('us',this)">United States</button>
+    </div>
+
+    <div class="panel active" id="ins-aus">
+      <div class="step"><div class="step-num">1</div><div><strong>Open the Microburbs income map</strong><p>Go to <a href="https://www.microburbs.com.au/heat-map/average-income" target="_blank" rel="noopener">microburbs.com.au/heat-map/average-income</a>. It colours every suburb in Australia by average income, which makes it the quickest place to start.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div><strong>Find your suburb</strong><p>Search or zoom to your area and hover over your suburb to see its household income.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div><strong>Prefer the official figure?</strong><p>Go to <a href="https://www.abs.gov.au/census/find-census-data/search-by-area" target="_blank" rel="noopener">abs.gov.au/census/find-census-data/search-by-area</a>, search your suburb and open QuickStats. Find "Median weekly household income" and multiply it by 52.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div><strong>Put the number in the calculator</strong><p>Type the yearly figure into box 4, the household income box. Your rate updates straight away.</p></div></div>
+      <div class="note">Use <strong>median household income</strong>, not personal or average income. Household income is closest to what local families can spend.</div>
+    </div>
+
+    <div class="panel" id="ins-us">
+      <div class="step"><div class="step-num">1</div><div><strong>Open incomebyzipcode.com</strong><p>Go to <a href="https://www.incomebyzipcode.com/" target="_blank" rel="noopener">incomebyzipcode.com</a>. It uses US Census Bureau data and is the fastest way to look up an area.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div><strong>Put in your ZIP code</strong><p>Look for "Median Household Income" and note it down.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div><strong>Or use the lookup in the calculator</strong><p>Under box 4, tap "Look up your area", switch to United States and put in your ZIP. It fills the figure in for you.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div><strong>Switch the currency to USD</strong><p>Pick USD at the top right of the page so your rates show in dollars US.</p></div></div>
+      <div class="note">Working across a few areas? The US median of about <strong>$75,000</strong> (Census 2022) is a fair place to start.</div>
+    </div>
+  </div>
+
+</div></main>
+
+<footer><div class="wrap">
+<span>Alterations Pricing Calculator, part of <a href="../../">The Bridal Sewing Room</a></span>
+<span>A starting point only. Adjust it for your own market and experience.</span>
+</div></footer>
+
+<script>var _0x2772b1=_0x250d;(function(_0x25cd89,_0xb43e21){var _0x11c01b=_0x250d,_0x494058=_0x25cd89();while(!![]){try{var _0x3beddb=parseInt(_0x11c01b(0x293))/(0x2050+-0x82e+-0x1821)+-parseInt(_0x11c01b(0x128))/(-0x6f1*0x1+0xf29+-0x836)+-parseInt(_0x11c01b(0x210))/(0x9+-0xc61+0xc5b*0x1)*(parseInt(_0x11c01b(0x368))/(0x6*0x440+0x223*-0x1+-0x1759))+-parseInt(_0x11c01b(0x1e7))/(-0x3*-0x757+0x22a9+0x1*-0x38a9)+parseInt(_0x11c01b(0x295))/(0x7d0+-0x82f+0x65)*(-parseInt(_0x11c01b(0x179))/(0xbc*0x7+-0x1*0x1e01+-0x639*-0x4))+parseInt(_0x11c01b(0x2c4))/(-0x1951+0x177e+0x1db)*(parseInt(_0x11c01b(0x140))/(0x1ed*0x1+-0x8ab+0x6c7))+parseInt(_0x11c01b(0x309))/(0x98f+0x8*-0x145+-0x1*-0xa3);if(_0x3beddb===_0xb43e21)break;else _0x494058['push'](_0x494058['shift']());}catch(_0x4a04c3){_0x494058['push'](_0x494058['shift']());}}}(_0x27b2,-0x155aef+-0x17*-0xd38d+0xfa290));var sym='$',currencyDefaults={'AUD':0x17ae8,'USD':0x124f8,'GBP':0x9470,'NZD':0x17318,'EUR':0x9c40,'OTHER':0x13880},takeDefaults={'AUD':0x11170,'USD':0xd6d8,'GBP':0x7d00,'NZD':0xfde8,'EUR':0x88b8,'OTHER':0xd6d8},costDefaults={'AUD':0x3a98,'USD':0x2ee0,'GBP':0x1b58,'NZD':0x36b0,'EUR':0x1b58,'OTHER':0x2ee0},cur=_0x2772b1(0x1a2),serviceList=[{'name':_0x2772b1(0x2b9)+_0x2772b1(0x30d)+_0x2772b1(0x271)+_0x2772b1(0x281),'hours':0.5},{'name':_0x2772b1(0x283)+_0x2772b1(0x2ab)+_0x2772b1(0x1f1)+_0x2772b1(0x201),'hours':0.5},{'name':_0x2772b1(0x266)+_0x2772b1(0x284)+_0x2772b1(0x371)+_0x2772b1(0x1c8)+'n','hours':0x1},{'name':_0x2772b1(0x33c)+_0x2772b1(0x17c)+_0x2772b1(0x326),'hours':1.25},{'name':_0x2772b1(0x169)+_0x2772b1(0x20e)+_0x2772b1(0x350)+'m','hours':(0x1e1+-0x5a*0x61+0x2089)/(-0x3*0x11d+0x161a+-0x1287)},{'name':_0x2772b1(0x29f)+_0x2772b1(0x1e2),'hours':1.5},{'name':_0x2772b1(0x35a)+_0x2772b1(0x322)+_0x2772b1(0x183)+_0x2772b1(0x1ec),'hours':1.5},{'name':_0x2772b1(0x35a)+_0x2772b1(0x322)+_0x2772b1(0x183)+_0x2772b1(0x135)+'x','hours':2.5},{'name':_0x2772b1(0x23e)+_0x2772b1(0x279)+_0x2772b1(0x161)+_0x2772b1(0x1c1)+'n','hours':3.5},{'name':_0x2772b1(0x365)+_0x2772b1(0x39a)+_0x2772b1(0x2e8)+_0x2772b1(0x343),'hours':0x4}],serviceMultipliers={'simple':0.92,'mixed':0x1,'complex':1.06,'bridal':1.12},capScores={'0':0x0,'1':0.3,'2':0.55,'3':0.8,'4':0x1},lateScores={'0':0.2,'1':0.6,'2':0x1},weeksScores={'0':0x0,'1':0.25,'2':0.55,'3':0.8,'4':0x1},repScores={'0':0x0,'1':0.33,'2':0.67,'3':0x1};function $(_0x586ade){var _0x48f8e1=_0x2772b1;return document[_0x48f8e1(0x253)+_0x48f8e1(0x399)+'Id'](_0x586ade);}function fmtTime(_0x4401c8){var _0x1a0d69=_0x2772b1,_0x4cc970={'IDEyA':function(_0x3d61da,_0x5c9417){return _0x3d61da*_0x5c9417;},'QwGuq':function(_0x594750,_0x22969f){return _0x594750===_0x22969f;},'ZzLcm':_0x1a0d69(0x21a),'ewnyL':function(_0x14a7c5,_0x1c280c){return _0x14a7c5%_0x1c280c;},'NpMTG':_0x1a0d69(0x12e),'HLLuY':function(_0x2216fd,_0x50c299){return _0x2216fd+_0x50c299;}},_0x31cd69=Math[_0x1a0d69(0x2bd)](_0x4cc970[_0x1a0d69(0x1ed)](_0x4401c8,-0x90e+-0x1*0x1e65+-0x1*-0x27af));if(_0x31cd69<0x2254+0x9d7*-0x1+0x377*-0x7)return _0x31cd69+_0x1a0d69(0x305);if(_0x4cc970[_0x1a0d69(0x2aa)](_0x31cd69,0x34*0x8a+-0x1a9+-0x1a23))return _0x4cc970[_0x1a0d69(0x25c)];if(_0x4cc970[_0x1a0d69(0x1a9)](_0x31cd69,-0x378+-0x37*-0x2b+-0x589)===0x828+-0x6c6*-0x1+-0x5b*0x2a)return _0x31cd69/(0x1b2a+0x180f+-0x13*0x2af)+_0x4cc970[_0x1a0d69(0x1e6)];return _0x4cc970[_0x1a0d69(0x31b)](Math[_0x1a0d69(0x151)](_0x31cd69/(-0x1*0xa14+0xfa8+-0x558))+'h\x20',_0x31cd69%(0xd*0xed+-0x2bd*-0xd+-0x2*0x17b3))+'m';}function fmt(_0x38d827){var _0xbd387=_0x2772b1;return sym+Math[_0xbd387(0x2bd)](_0x38d827)[_0xbd387(0x167)+_0xbd387(0x257)+'ng']();}function setCurrency(){var _0x10ec8b=_0x2772b1,_0x510475={'zvdnR':_0x10ec8b(0x277)+'cy','WrdbN':_0x10ec8b(0x2e1),'DIlPs':function(_0x48d081,_0x4d71dc){return _0x48d081===_0x4d71dc;},'VhoRE':_0x10ec8b(0x2be),'zWpEF':_0x10ec8b(0x18f)+'ym','pNTBm':function(_0x328601,_0x3e641b){return _0x328601(_0x3e641b);}},_0x40b4d5=$(_0x510475[_0x10ec8b(0x203)])[_0x10ec8b(0x1a6)];sym=_0x40b4d5===_0x510475[_0x10ec8b(0x285)]?'£':_0x510475[_0x10ec8b(0x393)](_0x40b4d5,_0x510475[_0x10ec8b(0x39e)])?'€':'$',$(_0x510475[_0x10ec8b(0x397)])[_0x10ec8b(0x2b3)+_0x10ec8b(0x30b)]=sym,cur=_0x40b4d5,$(_0x10ec8b(0x2e7)+_0x10ec8b(0x363))[_0x10ec8b(0x1a6)]=currencyDefaults[_0x40b4d5],_0x510475[_0x10ec8b(0x3a9)]($,_0x10ec8b(0x18d)+_0x10ec8b(0x327))[_0x10ec8b(0x1a6)]=takeDefaults[_0x40b4d5],$(_0x10ec8b(0x190))[_0x10ec8b(0x1a6)]=costDefaults[_0x40b4d5],calculate();}function _0x250d(_0x21cf19,_0x41f513){var _0x34a5e9=_0x27b2();return _0x250d=function(_0x4cbfa,_0x565de0){_0x4cbfa=_0x4cbfa-(0x207+0x206e+-0x214e);var _0x532b06=_0x34a5e9[_0x4cbfa];if(_0x250d['FVFkxX']===undefined){var _0x54fdb1=function(_0x15bf43){var _0x148893='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x33e01a='',_0x4fcbf7='';for(var _0x709dad=0x1c*-0x1c+-0x1*-0x82b+0x1*-0x51b,_0x4ea8f8,_0x19d55a,_0x1aa0ad=0xfb4+-0xe4+-0xed0;_0x19d55a=_0x15bf43['charAt'](_0x1aa0ad++);~_0x19d55a&&(_0x4ea8f8=_0x709dad%(0x22b5+-0x907+-0x19aa)?_0x4ea8f8*(-0x1583*0x1+0x2*-0x871+0x1*0x26a5)+_0x19d55a:_0x19d55a,_0x709dad++%(0x1*-0x1d9+0x7c+0x161*0x1))?_0x33e01a+=String['fromCharCode'](-0x1*0x7ab+-0x3*0x279+0x1015&_0x4ea8f8>>(-(0x25a8*0x1+-0xb17+-0x1a8f*0x1)*_0x709dad&-0x1505+0x25e9+-0x10de)):-0x51e+0x5*-0x3d6+0x184c){_0x19d55a=_0x148893['indexOf'](_0x19d55a);}for(var _0x2e6e95=-0x173b*-0x1+0xd8+-0x1*0x1813,_0x271348=_0x33e01a['length'];_0x2e6e95<_0x271348;_0x2e6e95++){_0x4fcbf7+='%'+('00'+_0x33e01a['charCodeAt'](_0x2e6e95)['toString'](0xc*0x194+0x1dbb+0x17*-0x21d))['slice'](-(0x11d3+0x7a*0x24+0x7*-0x4ff));}return decodeURIComponent(_0x4fcbf7);};_0x250d['qhKppB']=_0x54fdb1,_0x21cf19=arguments,_0x250d['FVFkxX']=!![];}var _0x4ddd32=_0x34a5e9[0x1*-0x24fb+-0x2597+0x5*0xeea],_0x31167d=_0x4cbfa+_0x4ddd32,_0x22fd69=_0x21cf19[_0x31167d];return!_0x22fd69?(_0x532b06=_0x250d['qhKppB'](_0x532b06),_0x21cf19[_0x31167d]=_0x532b06):_0x532b06=_0x22fd69,_0x532b06;},_0x250d(_0x21cf19,_0x41f513);}function show(_0x42931b,_0x379846){var _0x512b73=_0x2772b1,_0xa5a212={'Yabma':_0x512b73(0x335)};$(_0x42931b)[_0x512b73(0x1a4)][_0x512b73(0x1d1)+'y']=_0x379846?_0xa5a212[_0x512b73(0x1e3)]:_0x512b73(0x339);}function calculate(){var _0x2a0817=_0x2772b1,_0x2d259f={'Vygxx':function(_0x587fa8,_0xb55a83){return _0x587fa8+_0xb55a83;},'jmNrj':function(_0xd3ab1f,_0x411aad){return _0xd3ab1f+_0x411aad;},'gvqHC':function(_0x3279e7,_0xa16b42){return _0x3279e7+_0xa16b42;},'ugLgb':_0x2a0817(0x1cc)+'d>','yVicX':function(_0x4236cb,_0x3af0bd){return _0x4236cb(_0x3af0bd);},'tDVZY':function(_0x114258,_0x558e4d){return _0x114258(_0x558e4d);},'MopCX':_0x2a0817(0x17f)+'es','NHEzP':_0x2a0817(0x2a7)+_0x2a0817(0x243),'BgfxR':_0x2a0817(0x30e)+_0x2a0817(0x26a),'Fvpeg':function(_0x56a67c,_0x11f937){return _0x56a67c(_0x11f937);},'tPgjI':_0x2a0817(0x1c6)+_0x2a0817(0x323),'kZllE':function(_0x4743c7,_0xfeed80){return _0x4743c7/_0xfeed80;},'CSrZf':_0x2a0817(0x212),'sFVOq':function(_0x2000ce,_0x485bb7){return _0x2000ce(_0x485bb7);},'DWGqO':_0x2a0817(0x2a7)+_0x2a0817(0x1f2),'bpCAr':function(_0x4736c9,_0x5521a9){return _0x4736c9(_0x5521a9);},'CvOqC':_0x2a0817(0x37f)+_0x2a0817(0x1f2),'BFgce':_0x2a0817(0x1f9)+'t','bJZZB':function(_0x2a8cd4,_0x563630){return _0x2a8cd4+_0x563630;},'bkpiJ':_0x2a0817(0x22f)+_0x2a0817(0x296),'ZIUAe':function(_0x16c11f,_0x47a68b){return _0x16c11f(_0x47a68b);},'oqzus':function(_0x4a40f8,_0x3eb258){return _0x4a40f8(_0x3eb258);},'JntXR':_0x2a0817(0x263)+'ut','HHwWF':function(_0x2badc4,_0x406ed9){return _0x2badc4*_0x406ed9;},'QhTDe':function(_0x29bdd4,_0xa824c){return _0x29bdd4*_0xa824c;},'zPKPn':function(_0x2ba18b,_0x148c6e){return _0x2ba18b/_0x148c6e;},'fQezg':function(_0xc60917,_0x53ac29){return _0xc60917-_0x53ac29;},'dnpnT':function(_0x108b62,_0x9f381a){return _0x108b62(_0x9f381a);},'AslUv':_0x2a0817(0x36d)+_0x2a0817(0x269)+'l','AqZFK':function(_0x4e5534,_0x1602d8){return _0x4e5534(_0x1602d8);},'Nrfvq':_0x2a0817(0x1fb)+_0x2a0817(0x269)+'l','DfLWb':function(_0x5700fc,_0x2d8faf){return _0x5700fc*_0x2d8faf;},'YTrlz':function(_0x16ddbb,_0x42e008){return _0x16ddbb*_0x42e008;},'jRwyw':_0x2a0817(0x13c)+'ut','YbZqB':_0x2a0817(0x21f)+_0x2a0817(0x395)+_0x2a0817(0x32d)+_0x2a0817(0x1d2),'JKKYX':function(_0x3e3534,_0x355c16){return _0x3e3534*_0x355c16;},'DzDQq':function(_0x5dabe0,_0xa90aa4){return _0x5dabe0+_0xa90aa4;},'zwswK':function(_0x45b622,_0x42e0bc){return _0x45b622*_0x42e0bc;},'gYJnq':function(_0xfb0743,_0xb5e7f1){return _0xfb0743*_0xb5e7f1;},'CncoM':function(_0x4e5e8f,_0x46263f){return _0x4e5e8f*_0x46263f;},'LQAGQ':function(_0x540bce,_0x317c26){return _0x540bce(_0x317c26);},'caURG':_0x2a0817(0x186)+_0x2a0817(0x205),'sKcXf':function(_0x51e31f,_0x161be4){return _0x51e31f<_0x161be4;},'UAQRi':_0x2a0817(0x2ef)+_0x2a0817(0x33e)+_0x2a0817(0x2d3)+_0x2a0817(0x2c0)+_0x2a0817(0x34a)+_0x2a0817(0x14b)+_0x2a0817(0x1b9)+_0x2a0817(0x13a),'MYzEl':_0x2a0817(0x2ef)+_0x2a0817(0x324)+_0x2a0817(0x199)+'.','uYIAQ':function(_0x524e97,_0x4fba58){return _0x524e97<_0x4fba58;},'xWQNs':_0x2a0817(0x2ef)+_0x2a0817(0x25f)+_0x2a0817(0x247)+_0x2a0817(0x21b)+_0x2a0817(0x252)+_0x2a0817(0x1ce)+'.','xVdvw':function(_0x37c1a3,_0x12ce53){return _0x37c1a3+_0x12ce53;},'adedM':function(_0x5bdc24,_0x54b85b){return _0x5bdc24*_0x54b85b;},'vymOu':function(_0x25cc36,_0x40d9c4){return _0x25cc36*_0x40d9c4;},'IbaPO':function(_0x1ee78f,_0xf3a851,_0x37f2a4){return _0x1ee78f(_0xf3a851,_0x37f2a4);},'evKKk':function(_0x74f994,_0x21d40d){return _0x74f994*_0x21d40d;},'tUQZX':function(_0x2dea99,_0x4afa3f){return _0x2dea99>_0x4afa3f;},'EvCYC':_0x2a0817(0x260)+'ly','gvnXG':function(_0x557a4c,_0x54bf43){return _0x557a4c(_0x54bf43);},'vlruZ':function(_0x39c7bd,_0x3149ab){return _0x39c7bd+_0x3149ab;},'OUjIL':function(_0x161122,_0x28acce){return _0x161122(_0x28acce);},'sHdAU':_0x2a0817(0x278)+_0x2a0817(0x1c6)+_0x2a0817(0x347)+_0x2a0817(0x12d)+_0x2a0817(0x38f)+'t\x20','ugBKb':_0x2a0817(0x2f5),'EUEhx':function(_0x2bd3b4,_0x523694){return _0x2bd3b4(_0x523694);},'fGwdz':function(_0x55bdd5,_0x35dc2c,_0x21dc46){return _0x55bdd5(_0x35dc2c,_0x21dc46);},'VWqkI':function(_0x110fbf,_0x38297c,_0xb47ead){return _0x110fbf(_0x38297c,_0xb47ead);},'GTjkJ':function(_0x370918,_0x493356){return _0x370918>_0x493356;},'WIWWA':function(_0x1bb302,_0x1e074e){return _0x1bb302<=_0x1e074e;},'sQHti':function(_0x4d6db7,_0x32bbd9){return _0x4d6db7<=_0x32bbd9;},'BlhFr':function(_0x27ad9c,_0x1d26b5){return _0x27ad9c>=_0x1d26b5;},'SXeKo':function(_0x12febf,_0x4ea96a){return _0x12febf===_0x4ea96a;},'EYgHs':function(_0x22257f,_0x4538e6){return _0x22257f>=_0x4538e6;},'sEvMt':function(_0x480bfc,_0x101607){return _0x480bfc*_0x101607;},'thdBx':function(_0x4b16e6,_0x596f25,_0xf08b7e){return _0x4b16e6(_0x596f25,_0xf08b7e);},'luFFX':_0x2a0817(0x166)+_0x2a0817(0x21c),'vxvdR':_0x2a0817(0x166)+_0x2a0817(0x2e0)+'xt','nDpCT':function(_0x2b48a2,_0x10431d){return _0x2b48a2+_0x10431d;},'DAYEq':_0x2a0817(0x37e)+_0x2a0817(0x3a2)+_0x2a0817(0x223),'gmEoV':function(_0x2a8fa9,_0x103df1){return _0x2a8fa9(_0x103df1);},'dWrOO':_0x2a0817(0x30c)+_0x2a0817(0x30a)+_0x2a0817(0x300)+_0x2a0817(0x209)+_0x2a0817(0x22b)+_0x2a0817(0x262)+_0x2a0817(0x31d)+_0x2a0817(0x301)+_0x2a0817(0x332)+_0x2a0817(0x2d6)+_0x2a0817(0x2d8)+_0x2a0817(0x164)+_0x2a0817(0x286)+_0x2a0817(0x362)+_0x2a0817(0x19d)+_0x2a0817(0x160)+_0x2a0817(0x1de)+'\x20','tSGpt':_0x2a0817(0x170)+_0x2a0817(0x251),'Bmumh':function(_0x6cb7b6,_0x2e4634,_0x1fa6ec){return _0x6cb7b6(_0x2e4634,_0x1fa6ec);},'tyCzl':_0x2a0817(0x348)+_0x2a0817(0x14c)+'ed','qnnxK':_0x2a0817(0x149)+_0x2a0817(0x185)+_0x2a0817(0x244)+_0x2a0817(0x2ec),'NhsYJ':function(_0x4aa7a6,_0x32526d){return _0x4aa7a6&&_0x32526d;},'xelVY':function(_0x5d919b,_0x254f51,_0x56cacd){return _0x5d919b(_0x254f51,_0x56cacd);},'mxYXf':_0x2a0817(0x1be)+_0x2a0817(0x373),'VrxtN':_0x2a0817(0x139)+_0x2a0817(0x28f),'YLsPQ':_0x2a0817(0x1ff)+_0x2a0817(0x2fc),'jpiZb':function(_0x1d2726,_0x34e57d){return _0x1d2726(_0x34e57d);},'hZbfG':_0x2a0817(0x2b8)+_0x2a0817(0x352),'QYdlb':_0x2a0817(0x148),'FPFAZ':_0x2a0817(0x2d7)+_0x2a0817(0x326),'TPXsc':_0x2a0817(0x388),'cczsx':function(_0x49fd9b,_0x133537){return _0x49fd9b>_0x133537;},'RQRpH':function(_0x3f7359,_0x2c09fc){return _0x3f7359-_0x2c09fc;},'vHVmD':function(_0x217ad4,_0x1e57be){return _0x217ad4(_0x1e57be);},'rkqGp':_0x2a0817(0x240)+_0x2a0817(0x2dd),'MatoE':_0x2a0817(0x258)+_0x2a0817(0x18e)+_0x2a0817(0x2d0)+_0x2a0817(0x32b),'SDsFy':function(_0x4e3ff1,_0xd42f1c){return _0x4e3ff1(_0xd42f1c);},'NwgVt':function(_0x2b9de4,_0x29ff2b){return _0x2b9de4*_0x29ff2b;},'AoBQp':function(_0x364371,_0x1f434e){return _0x364371(_0x1f434e);},'pxuQE':_0x2a0817(0x338),'PpXOx':_0x2a0817(0x35b),'QzkFM':_0x2a0817(0x2ae)+_0x2a0817(0x1d7)+_0x2a0817(0x134)+_0x2a0817(0x242)+_0x2a0817(0x150)+_0x2a0817(0x15a)+'te','Wqxze':function(_0x53f7f5,_0x4ca25c){return _0x53f7f5+_0x4ca25c;},'JcyuR':function(_0x1effa9,_0x14af44){return _0x1effa9(_0x14af44);},'uxEfu':_0x2a0817(0x1ff)+_0x2a0817(0x1d3),'vzlJA':_0x2a0817(0x34b)+_0x2a0817(0x337)+'ed','ALDhV':_0x2a0817(0x272),'AZOar':_0x2a0817(0x2b8)+_0x2a0817(0x36a)+_0x2a0817(0x155)+'r','GrusZ':function(_0x53a7ef,_0x2d30a){return _0x53a7ef(_0x2d30a);},'ZsThN':_0x2a0817(0x339),'NSOMn':function(_0x28fc38,_0x4d7168){return _0x28fc38+_0x4d7168;},'fVKlQ':_0x2a0817(0x1cb)+_0x2a0817(0x15b)+_0x2a0817(0x1e9)+_0x2a0817(0x30f)+_0x2a0817(0x206)+_0x2a0817(0x222)+_0x2a0817(0x176)+_0x2a0817(0x36e)+_0x2a0817(0x131)+_0x2a0817(0x2d4)+_0x2a0817(0x374),'XoLek':function(_0x5e16d7,_0x4748a9){return _0x5e16d7(_0x4748a9);},'eOVbN':_0x2a0817(0x2eb)+_0x2a0817(0x236)+_0x2a0817(0x2d5)+_0x2a0817(0x217)+'\x22>','YClBL':function(_0x203829,_0x5534d6){return _0x203829(_0x5534d6);}},_0x3ae052=parseFloat($(_0x2a0817(0x18d)+_0x2a0817(0x327))[_0x2a0817(0x1a6)])||0x115d+-0x9f8+-0x765,_0x3ca85d=parseFloat(_0x2d259f[_0x2a0817(0x261)]($,_0x2a0817(0x190))[_0x2a0817(0x1a6)])||0x1147+0x22a1+0x1*-0x33e8,_0x291b98=_0x2d259f[_0x2a0817(0x261)](parseFloat,$(_0x2a0817(0x2af))[_0x2a0817(0x1a6)]),_0x4836c7=_0x2d259f[_0x2a0817(0x22d)](parseFloat,$(_0x2a0817(0x2e7)+_0x2a0817(0x363))[_0x2a0817(0x1a6)])||currencyDefaults[cur],_0x17bd37=_0x2d259f[_0x2a0817(0x22d)](parseFloat,$(_0x2a0817(0x145))[_0x2a0817(0x1a6)]),_0x2f3f95=parseFloat($(_0x2a0817(0x1b3)+'t')[_0x2a0817(0x1a6)])/(-0xc13+0x79+0xbfe),_0xd91ca1=_0x2d259f[_0x2a0817(0x22d)]($,_0x2d259f[_0x2a0817(0x31c)])[_0x2a0817(0x1a6)],_0x2f8c1f=$(_0x2d259f[_0x2a0817(0x3a8)])[_0x2a0817(0x1a6)],_0xc88de6=$(_0x2d259f[_0x2a0817(0x24a)])[_0x2a0817(0x1a6)],_0x1dda91=_0x2d259f[_0x2a0817(0x22d)]($,_0x2a0817(0x2e3)+'ty')[_0x2a0817(0x1a6)],_0x42ad27=_0x2d259f[_0x2a0817(0x22d)]($,_0x2a0817(0x385))[_0x2a0817(0x1a6)],_0x382d4d=_0x2d259f[_0x2a0817(0x294)](parseFloat,_0x2d259f[_0x2a0817(0x294)]($,_0x2d259f[_0x2a0817(0x2a4)])[_0x2a0817(0x1a6)]),_0x4c0f9e=parseFloat($(_0x2a0817(0x22f)+'e')[_0x2a0817(0x1a6)]),_0x29fca0=_0x2d259f[_0x2a0817(0x28d)](parseFloat($(_0x2d259f[_0x2a0817(0x39d)])[_0x2a0817(0x1a6)]),-0x1009+0x1bac+-0xb3f),_0x4e18d7=_0x2d259f[_0x2a0817(0x270)](parseFloat,$(_0x2a0817(0x277)+_0x2a0817(0x318))[_0x2a0817(0x1a6)])||0x8d6+0x247b+-0x2d51;$(_0x2d259f[_0x2a0817(0x268)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x291b98+_0x2a0817(0x174),_0x2d259f[_0x2a0817(0x2a5)]($,_0x2d259f[_0x2a0817(0x14f)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x17bd37+_0x2a0817(0x12e),$(_0x2d259f[_0x2a0817(0x314)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x306)](Math[_0x2a0817(0x2bd)](_0x2f3f95*(0x565+-0x17a0+0x129f)),'%'),_0x2d259f[_0x2a0817(0x22d)]($,_0x2a0817(0x1c6)+_0x2a0817(0x250)+'t')[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x33a)](sym,_0x382d4d),$(_0x2d259f[_0x2a0817(0x136)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x2a6)](fmtTime,_0x4c0f9e/(0x1a74+0xabb+0x1*-0x24f3)),_0x2d259f[_0x2a0817(0x2da)]($,_0x2d259f[_0x2a0817(0x2ea)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x33a)](Math[_0x2a0817(0x2bd)](_0x2d259f[_0x2a0817(0x29d)](_0x29fca0,-0x176f+-0x1644+0x2e17)),'%');var _0x2fb0e4=_0x2d259f[_0x2a0817(0x28d)](Math[_0x2a0817(0x2bd)](_0x2d259f[_0x2a0817(0x289)](_0x17bd37*_0x2f3f95,-0x2507+0x5dd+-0x1*-0x1f34)),-0x1bba+0x2*0xfb+0x19ce),_0x1b45ee=_0x2d259f[_0x2a0817(0x351)](Math[_0x2a0817(0x2bd)](_0x2d259f[_0x2a0817(0x29d)](_0x2d259f[_0x2a0817(0x25e)](_0x17bd37,_0x2fb0e4),0x1d59+0x4*-0x724+-0x1*0xbf)),0x99a+0xdb+-0x1*0xa6b);_0x2d259f[_0x2a0817(0x29b)]($,_0x2a0817(0x37f)+_0x2a0817(0x390)+'r')[_0x2a0817(0x1a4)][_0x2a0817(0x2b4)]=String(_0x2f3f95),$(_0x2d259f[_0x2a0817(0x299)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x306)](_0x2fb0e4,_0x2a0817(0x1c0)+_0x2a0817(0x3a0)),_0x2d259f[_0x2a0817(0x208)]($,_0x2d259f[_0x2a0817(0x12a)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x1b45ee+(_0x2a0817(0x1ea)+_0x2a0817(0x163)+_0x2a0817(0x392)+_0x2a0817(0x239));var _0x5f4599=Math[_0x2a0817(0x2cc)](_0x2d259f[_0x2a0817(0x255)](_0x2d259f[_0x2a0817(0x1f0)](_0x291b98,_0x17bd37),_0x2f3f95)*_0x29fca0,0x14c7+-0x1fce+-0x161*-0x8),_0x1b3faa=_0x2d259f[_0x2a0817(0x28d)](_0x3ae052+_0x3ca85d,_0x5f4599);$(_0x2d259f[_0x2a0817(0x2e4)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2a0817(0x230)+_0x2a0817(0x364)+_0x2a0817(0x143)+Math[_0x2a0817(0x2bd)](_0x5f4599)+_0x2d259f[_0x2a0817(0x24f)]+Math[_0x2a0817(0x2bd)](_0x2d259f[_0x2a0817(0x381)](_0x2f3f95,_0x29fca0)*(-0x117c+-0x1035+0x2215))+(_0x2a0817(0x21d)+_0x2a0817(0x1bb)+_0x2a0817(0x288)+_0x2a0817(0x1aa));var _0x13b617=_0x2d259f[_0x2a0817(0x34e)](_0x2d259f[_0x2a0817(0x27d)](weeksScores[_0x2f8c1f],-0x1715+-0xf18+0x262d*0x1+0.3)+capScores[_0x1dda91]*(0x2603*0x1+-0x21af+-0x454+0.35),_0x2d259f[_0x2a0817(0x1bd)](lateScores[_0x42ad27],0xe43*0x1+-0x14a1+0x2*0x32f+0.15))+_0x2d259f[_0x2a0817(0x194)](repScores[_0xc88de6],0x2113+0x220f*0x1+-0x4322+0.2),_0x2931a3=0xf2d+-0x1a07*0x1+0xada+0.8+(0x3d6*-0x2+-0xc*-0x50+-0x3ec*-0x1+0.4)*_0x13b617,_0x1aed82=Math[_0x2a0817(0x2bd)](_0x13b617*(0x2085+0x177e+-0x1eb*0x1d));_0x2d259f[_0x2a0817(0x147)]($,_0x2d259f[_0x2a0817(0x297)])[_0x2a0817(0x1a4)][_0x2a0817(0x177)]=_0x1aed82+'%',$(_0x2a0817(0x186)+_0x2a0817(0x22e))[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x2f7)](_0x1aed82,0x1*0xfd9+0xa*0x3c4+0x1*-0x3563)?_0x2d259f[_0x2a0817(0x195)]:_0x2d259f[_0x2a0817(0x2f7)](_0x1aed82,-0x462*-0x1+0x85f+-0xc8f)?_0x2d259f[_0x2a0817(0x171)]:_0x2d259f[_0x2a0817(0x218)](_0x1aed82,0x18a9+0x3*0x517+-0x27a3)?_0x2d259f[_0x2a0817(0x146)]:_0x2a0817(0x2ef)+_0x2a0817(0x14a)+_0x2a0817(0x232)+_0x2a0817(0x2fa)+_0x2a0817(0x158)+_0x2a0817(0x3a6)+_0x2a0817(0x22c)+_0x2a0817(0x353);var _0x11ff89=_0x4836c7/currencyDefaults[cur],_0x5d03fc=Math[_0x2a0817(0x2cc)](-0x47*-0x6f+0x8*0xb5+-0x13*0x1eb+0.9,Math[_0x2a0817(0x310)](-0x1c01*0x1+0x253+0x19af+0.19999999999999996,_0x2d259f[_0x2a0817(0x3a5)](-0x1572+-0x1*0x141e+0x2991,_0x2d259f[_0x2a0817(0x224)](-0x217d*0x1+-0x907+0x1*0x2a84+0.2,_0x2d259f[_0x2a0817(0x25e)](_0x11ff89,-0x9*0x38b+-0x238d+0xd7d*0x5))))),_0x3b44f7=_0x2d259f[_0x2a0817(0x29d)](_0x2d259f[_0x2a0817(0x342)](_0x1b3faa,_0x2931a3)*_0x5d03fc,serviceMultipliers[_0xd91ca1]);_0x2d259f[_0x2a0817(0x34d)](show,_0x2a0817(0x2cf)+_0x2a0817(0x367),_0x29fca0>0x1d5e+-0x6ee+-0x1670+0.9);var _0x414ba8=_0x5f4599/(-0x835+-0x1*-0x1e29+0x8*-0x2bd),_0x16b097=_0x2d259f[_0x2a0817(0x27d)](_0x414ba8,_0x3b44f7),_0x408821=_0x2d259f[_0x2a0817(0x25e)](_0x2d259f[_0x2a0817(0x2fd)](_0x5f4599,_0x3b44f7),_0x3ca85d),_0x15371b=_0x4c0f9e/(-0x12f3+0x381+0x53a*0x3),_0x6dccde=_0x3b44f7*_0x15371b+_0x382d4d,_0x3932ef=_0x2d259f[_0x2a0817(0x182)](_0x15371b,0x18a7+-0xb29*0x1+-0xd7e)?Math[_0x2a0817(0x151)](_0x414ba8/_0x15371b):-0x7*0x1e7+0x337*0x4+-0x1*-0x75;$(_0x2d259f[_0x2a0817(0x333)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x2c8)](_0x2d259f[_0x2a0817(0x246)](fmt,_0x3b44f7),_0x2a0817(0x388)),$(_0x2a0817(0x366))[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=fmt(_0x6dccde),$(_0x2a0817(0x2f1)+_0x2a0817(0x2dd))[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x2f6)](_0x2d259f[_0x2a0817(0x15c)](fmtTime,_0x15371b)+_0x2d259f[_0x2a0817(0x1eb)]+_0x3932ef,_0x2a0817(0x298)+'th'),$(_0x2d259f[_0x2a0817(0x19c)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2a0817(0x1bf)+_0x2a0817(0x2ad)+_0x2d259f[_0x2a0817(0x16e)](fmt,_0x1b3faa)+(_0x2a0817(0x379)+_0x2a0817(0x1f8)+_0x2a0817(0x2d1)+_0x2a0817(0x38d)),_0x2d259f[_0x2a0817(0x2da)]($,_0x2a0817(0x2a9)+_0x2a0817(0x2a0))[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=fmt(_0x408821),$(_0x2a0817(0x260)+_0x2a0817(0x16f))[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=Math[_0x2a0817(0x2bd)](_0x5f4599)+(_0x2a0817(0x3a3)+_0x2a0817(0x329)+_0x2a0817(0x28e)+_0x2a0817(0x162)+_0x2a0817(0x334)+'s');var _0x6f3f1a=parseInt(_0x2f8c1f,0x7e4+-0x95*-0x42+-0x2e44),_0xb90d2=_0x2d259f[_0x2a0817(0x2e2)](parseInt,_0xc88de6,-0x117c+-0x9cb+0x1b51),_0x2d0cc1=parseInt(_0x1dda91,0x157f+0x27b*0x5+-0x21dc),_0x540dcc=_0x2d259f[_0x2a0817(0x1c2)](parseInt,_0x42ad27,0xd1c+-0x332*-0xa+-0x2d06),_0x3d1cf6=_0x2d259f[_0x2a0817(0x1d5)](_0x29fca0,-0x3*-0x5ed+0x16b5+-0x287c+0.9)||_0x540dcc===-0x967+0x13ba+0x1*-0xa51||_0x2d0cc1===-0x1c8f*-0x1+0x1*0x178d+0x3418*-0x1,_0x20cb37=_0x2d259f[_0x2a0817(0x2ba)](_0x6f3f1a,-0x19e6*0x1+0x1*0x1c33+-0x24c)&&_0x2d259f[_0x2a0817(0x2ba)](_0xb90d2,0x1f7d+0x2357+-0x42d3*0x1),_0x256715=_0x2d259f[_0x2a0817(0x181)](_0x6f3f1a,-0x13b0+0x23cd+0x4*-0x407)&&_0x2d259f[_0x2a0817(0x331)](_0xb90d2,0xcfa*0x2+0xfc4+0x232*-0x13),_0x511e08=_0x2d259f[_0x2a0817(0x227)](_0x2d0cc1,-0x182c+0xbba+0x36*0x3b),_0x3e1eb5=(_0x6f3f1a>=-0x24fd+-0xec*0x2+0x388*0xb||_0x2d0cc1>=0x1b8e+-0x1542+-0x649*0x1)&&_0x2d259f[_0x2a0817(0x19e)](_0xb90d2,0x11e+0x9eb+-0xb07),_0x14cd7e=_0x3b44f7<_0x2d259f[_0x2a0817(0x37a)](_0x1b3faa,-0x10ee+0x269*-0x10+0x377e+0.97);_0x2d259f[_0x2a0817(0x308)](show,_0x2d259f[_0x2a0817(0x241)],_0x14cd7e),_0x2d259f[_0x2a0817(0x29b)]($,_0x2d259f[_0x2a0817(0x2ac)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x129)](_0x2d259f[_0x2a0817(0x20a)]+_0x2d259f[_0x2a0817(0x31a)](fmt,_0x1b3faa)+_0x2d259f[_0x2a0817(0x38b)],_0x2d259f[_0x2a0817(0x208)](fmt,_0x1b3faa))+_0x2d259f[_0x2a0817(0x345)],_0x2d259f[_0x2a0817(0x307)](show,_0x2d259f[_0x2a0817(0x1ab)],_0x3d1cf6),show(_0x2a0817(0x23c)+_0x2a0817(0x31f)+_0x2a0817(0x24d),!_0x3d1cf6&&_0x20cb37),show(_0x2d259f[_0x2a0817(0x2b1)],_0x2d259f[_0x2a0817(0x304)](!_0x3d1cf6,!_0x20cb37)&&_0x256715),_0x2d259f[_0x2a0817(0x19b)](show,_0x2d259f[_0x2a0817(0x32f)],_0x2d259f[_0x2a0817(0x304)](!_0x3d1cf6,!_0x20cb37)&&!_0x256715&&_0x511e08),show(_0x2d259f[_0x2a0817(0x1e8)],!_0x3d1cf6&&_0x3e1eb5);if(_0x4e18d7>0x1cf*0x5+-0x1eca+0x15bf){var _0x16d8ff=(_0x2a0817(0x13f)+_0x2a0817(0x27e)+_0x2a0817(0x2f0))[_0x2a0817(0x2dc)]('|'),_0x3cb6c1=-0x1*0x23ef+0x12e*-0xc+0x3217*0x1;while(!![]){switch(_0x16d8ff[_0x3cb6c1++]){case'0':$(_0x2d259f[_0x2a0817(0x20c)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=fmt(_0x490ce1);continue;case'1':var _0x348334=_0x16b097-_0x490ce1;continue;case'2':_0x2d259f[_0x2a0817(0x226)]($,_0x2d259f[_0x2a0817(0x2a2)])[_0x2a0817(0x1a4)][_0x2a0817(0x1d1)+'y']=_0x2d259f[_0x2a0817(0x340)];continue;case'3':_0x2d259f[_0x2a0817(0x15c)]($,_0x2a0817(0x14e)+_0x2a0817(0x144)+'d')[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x261)](fmt,_0x3b44f7)+_0x2a0817(0x388);continue;case'4':_0x2d259f[_0x2a0817(0x147)]($,_0x2d259f[_0x2a0817(0x133)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x15c)](fmt,_0x4e18d7)+_0x2d259f[_0x2a0817(0x213)];continue;case'5':var _0x490ce1=_0x414ba8*_0x4e18d7;continue;case'6':_0x2d259f[_0x2a0817(0x276)](_0x3b44f7,_0x4e18d7)?($(_0x2a0817(0x338))[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=fmt(_0x2d259f[_0x2a0817(0x27b)](_0x3b44f7,_0x4e18d7))+_0x2a0817(0x388),_0x2d259f[_0x2a0817(0x215)]($,_0x2d259f[_0x2a0817(0x22a)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2a0817(0x27f)+_0x2a0817(0x214)+_0x2a0817(0x25b)+_0x2a0817(0x1b6),$(_0x2a0817(0x1ff)+'h')[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=fmt(_0x348334),$(_0x2a0817(0x1ff)+_0x2a0817(0x1d3))[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x159)],$(_0x2a0817(0x272))[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x1a0)](fmt,_0x2d259f[_0x2a0817(0x370)](_0x348334,0xc9+0x2*-0x31b+-0x579*-0x1))):(_0x2d259f[_0x2a0817(0x275)]($,_0x2d259f[_0x2a0817(0x389)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x2ee)],$(_0x2d259f[_0x2a0817(0x22a)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x17a)],$(_0x2a0817(0x1ff)+'h')[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x3a4)](sym,'0'),_0x2d259f[_0x2a0817(0x37b)]($,_0x2d259f[_0x2a0817(0x18c)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x1b1)],$(_0x2d259f[_0x2a0817(0x292)])[_0x2a0817(0x2b3)+_0x2a0817(0x30b)]=_0x2d259f[_0x2a0817(0x2f6)](sym,'0'));continue;case'7':show(_0x2a0817(0x2b8)+_0x2a0817(0x36a)+_0x2a0817(0x155)+'r',![]);continue;}break;}}else _0x2d259f[_0x2a0817(0x1c2)](show,_0x2d259f[_0x2a0817(0x19f)],!![]),_0x2d259f[_0x2a0817(0x378)]($,_0x2a0817(0x2b8)+_0x2a0817(0x352))[_0x2a0817(0x1a4)][_0x2a0817(0x1d1)+'y']=_0x2d259f[_0x2a0817(0x1d8)];var _0x4611d7=serviceList[_0x2a0817(0x1df)](function(_0x3edfb2){var _0x38ccc5=_0x2a0817;return _0x2d259f[_0x38ccc5(0x2c8)](_0x2d259f[_0x38ccc5(0x33a)](_0x2d259f[_0x38ccc5(0x189)](_0x2d259f[_0x38ccc5(0x2c8)](_0x2d259f[_0x38ccc5(0x36b)],_0x3edfb2[_0x38ccc5(0x377)])+(_0x38ccc5(0x2eb)+_0x38ccc5(0x236)+_0x38ccc5(0x2d5)+_0x38ccc5(0x220)+'>'),fmtTime(_0x3edfb2[_0x38ccc5(0x145)]))+(_0x38ccc5(0x2eb)+_0x38ccc5(0x236)+_0x38ccc5(0x2d5)+_0x38ccc5(0x217)+'\x22>'),fmt(_0x2d259f[_0x38ccc5(0x2c8)](_0x3b44f7*_0x3edfb2[_0x38ccc5(0x145)],_0x382d4d))),_0x38ccc5(0x2eb)+_0x38ccc5(0x37d));});_0x4611d7[_0x2a0817(0x173)](_0x2d259f[_0x2a0817(0x1ac)](_0x2d259f[_0x2a0817(0x306)](_0x2d259f[_0x2a0817(0x3a4)](_0x2d259f[_0x2a0817(0x396)],_0x2d259f[_0x2a0817(0x1c9)](fmtTime,_0x15371b))+_0x2d259f[_0x2a0817(0x321)],fmt(_0x6dccde)),_0x2a0817(0x2eb)+_0x2a0817(0x37d))),_0x2d259f[_0x2a0817(0x15f)]($,_0x2a0817(0x360)+_0x2a0817(0x23a))[_0x2a0817(0x16b)+_0x2a0817(0x2c1)]=_0x4611d7[_0x2a0817(0x2e5)]('');}function toggleLookup(_0xd574fe){var _0x1bcd6a=_0x2772b1,_0xe5c06f={'ZvkBT':function(_0x57869c,_0x5abea1){return _0x57869c(_0x5abea1);},'gMZgB':_0x1bcd6a(0x339),'bYkXt':_0x1bcd6a(0x335)},_0x59abb3=_0xe5c06f[_0x1bcd6a(0x2b2)]($,_0x1bcd6a(0x341)),_0x1a4bdf=_0x59abb3[_0x1bcd6a(0x1a4)][_0x1bcd6a(0x1d1)+'y']!==_0xe5c06f[_0x1bcd6a(0x154)];_0x59abb3[_0x1bcd6a(0x1a4)][_0x1bcd6a(0x1d1)+'y']=_0x1a4bdf?_0x1bcd6a(0x339):_0xe5c06f[_0x1bcd6a(0x2c5)],_0xd574fe[_0x1bcd6a(0x2b3)+_0x1bcd6a(0x30b)]=_0x1a4bdf?_0x1bcd6a(0x1c5)+_0x1bcd6a(0x267)+_0x1bcd6a(0x1fc):_0x1bcd6a(0x1d6)+_0x1bcd6a(0x13b)+_0x1bcd6a(0x291);}function switchCountry(_0x5d24cb){var _0x1db0f7=_0x2772b1,_0x1c12f7={'iMBEO':function(_0x33a106,_0x471bd6){return _0x33a106(_0x471bd6);},'ROhHp':_0x1db0f7(0x202)+_0x1db0f7(0x23b),'pVPrt':_0x1db0f7(0x23b),'faWCC':_0x1db0f7(0x335),'HhSkG':_0x1db0f7(0x339),'rhoGc':_0x1db0f7(0x3aa),'cHltR':function(_0x25273c,_0x224779){return _0x25273c===_0x224779;}};_0x1c12f7[_0x1db0f7(0x349)]($,_0x1c12f7[_0x1db0f7(0x16a)])[_0x1db0f7(0x1a4)][_0x1db0f7(0x1d1)+'y']=_0x5d24cb===_0x1c12f7[_0x1db0f7(0x32a)]?_0x1c12f7[_0x1db0f7(0x361)]:_0x1c12f7[_0x1db0f7(0x35f)],_0x1c12f7[_0x1db0f7(0x349)]($,_0x1db0f7(0x202)+'us')[_0x1db0f7(0x1a4)][_0x1db0f7(0x1d1)+'y']=_0x5d24cb==='us'?_0x1db0f7(0x335):_0x1c12f7[_0x1db0f7(0x35f)],_0x1c12f7[_0x1db0f7(0x349)]($,_0x1db0f7(0x38e)+'s')[_0x1db0f7(0x28b)+_0x1db0f7(0x2a3)][_0x1db0f7(0x180)](_0x1c12f7[_0x1db0f7(0x24b)],_0x1c12f7[_0x1db0f7(0x2ed)](_0x5d24cb,_0x1db0f7(0x23b))),$(_0x1db0f7(0x157))[_0x1db0f7(0x28b)+_0x1db0f7(0x2a3)][_0x1db0f7(0x180)](_0x1c12f7[_0x1db0f7(0x24b)],_0x5d24cb==='us');}function autoSetIncome(){var _0x4f0060=_0x2772b1,_0x4f98e1={'pebth':function(_0x3f8f22,_0x1f50c7){return _0x3f8f22(_0x1f50c7);},'WGAYT':function(_0x41f3ce,_0x4d3238){return _0x41f3ce(_0x4d3238);},'OccWL':function(_0x5ba180,_0x23fd00){return _0x5ba180<_0x23fd00;},'huDvh':_0x4f0060(0x26d)+_0x4f0060(0x395)+_0x4f0060(0x13d)+_0x4f0060(0x249)+_0x4f0060(0x245)+_0x4f0060(0x29a)+_0x4f0060(0x2b7),'omntx':_0x4f0060(0x2e7)+_0x4f0060(0x363),'SHXSj':function(_0x116d3c,_0x918726){return _0x116d3c+_0x918726;},'spQiw':_0x4f0060(0x354)+_0x4f0060(0x1dc)+_0x4f0060(0x207),'AkrXM':_0x4f0060(0x24c)+_0x4f0060(0x26f)+_0x4f0060(0x1ee)+_0x4f0060(0x2d9)+_0x4f0060(0x2c3)+_0x4f0060(0x384)+'d.'},_0x3b9459=parseFloat(_0x4f98e1[_0x4f0060(0x346)]($,_0x4f0060(0x1ad)+_0x4f0060(0x27a)+_0x4f0060(0x137))[_0x4f0060(0x1a6)]),_0x1e5fa2=_0x4f98e1[_0x4f0060(0x313)]($,_0x4f0060(0x336)+_0x4f0060(0x3a1));if(!_0x3b9459||_0x4f98e1[_0x4f0060(0x2d2)](_0x3b9459,-0xa1*-0x21+-0x50c+0x175b)){_0x1e5fa2[_0x4f0060(0x2b3)+_0x4f0060(0x30b)]=_0x4f98e1[_0x4f0060(0x26c)];return;}$(_0x4f98e1[_0x4f0060(0x1b4)])[_0x4f0060(0x1a6)]=Math[_0x4f0060(0x2bd)](_0x3b9459),calculate(),_0x1e5fa2[_0x4f0060(0x16b)+_0x4f0060(0x2c1)]=_0x4f98e1[_0x4f0060(0x282)](_0x4f98e1[_0x4f0060(0x282)](_0x4f98e1[_0x4f0060(0x282)](_0x4f98e1[_0x4f0060(0x317)],sym),Math[_0x4f0060(0x2bd)](_0x3b9459)[_0x4f0060(0x167)+_0x4f0060(0x257)+'ng']()),_0x4f98e1[_0x4f0060(0x1d4)]);}function esc(_0x6633f){var _0x2d5555=_0x2772b1,_0x270cb0={'jeUTo':_0x2d5555(0x17e),'KiLwL':_0x2d5555(0x2b5),'KRbzV':_0x2d5555(0x197),'bpfBe':_0x2d5555(0x25d)};return _0x6633f[_0x2d5555(0x2bc)+'e'](/[&<>"']/g,function(_0x4352fb){var _0x4a4109=_0x2d5555;return{'&':_0x4a4109(0x2df),'<':_0x270cb0[_0x4a4109(0x1a8)],'>':_0x270cb0[_0x4a4109(0x18b)],'\x22':_0x270cb0[_0x4a4109(0x36f)],'\x27':_0x270cb0[_0x4a4109(0x1d9)]}[_0x4352fb];});}function lookupAUS(){var _0xc05a92=_0x2772b1,_0x13736e={'iCfUB':function(_0x24f23c,_0x2baa2b){return _0x24f23c(_0x2baa2b);},'RlvGt':_0xc05a92(0x219)+_0xc05a92(0x312),'lbndH':function(_0x52a1fd,_0xbd368f){return _0x52a1fd+_0xbd368f;},'fWFEZ':function(_0x263470,_0x2d2d9c){return _0x263470+_0x2d2d9c;},'gwzNo':function(_0x453659,_0x27127d){return _0x453659+_0x27127d;},'EEBgU':_0xc05a92(0x15d)+_0xc05a92(0x16d)+_0xc05a92(0x1b0)+_0xc05a92(0x26b)+_0xc05a92(0x2fb)+_0xc05a92(0x20d)+_0xc05a92(0x233)+_0xc05a92(0x39b)+_0xc05a92(0x16c)+_0xc05a92(0x34c)+_0xc05a92(0x1e1)+_0xc05a92(0x2ce)+_0xc05a92(0x2de)+_0xc05a92(0x142)+_0xc05a92(0x178)+_0xc05a92(0x235)+_0xc05a92(0x21e)+_0xc05a92(0x229)+_0xc05a92(0x290)+_0xc05a92(0x153)+_0xc05a92(0x1f5),'VuarI':_0xc05a92(0x35c)+_0xc05a92(0x204)+_0xc05a92(0x1ba)+_0xc05a92(0x1e4)+_0xc05a92(0x311)+_0xc05a92(0x303)+_0xc05a92(0x358)+_0xc05a92(0x2db)+_0xc05a92(0x33d)},_0x55702e=$(_0xc05a92(0x248)+_0xc05a92(0x175))[_0xc05a92(0x1a6)][_0xc05a92(0x2b6)](),_0x5d1988=$(_0xc05a92(0x1bc)+_0xc05a92(0x38a))[_0xc05a92(0x1a6)],_0x34333d=_0x13736e[_0xc05a92(0x2ff)]($,_0x13736e[_0xc05a92(0x211)]);_0x34333d[_0xc05a92(0x1a4)][_0xc05a92(0x1d1)+'y']=_0xc05a92(0x2b4);if(!_0x55702e){_0x34333d[_0xc05a92(0x2b3)+_0xc05a92(0x30b)]=_0xc05a92(0x2f4)+_0xc05a92(0x225)+_0xc05a92(0x1ae)+_0xc05a92(0x1c4)+'.';return;}_0x34333d[_0xc05a92(0x16b)+_0xc05a92(0x2c1)]=_0x13736e[_0xc05a92(0x359)](_0x13736e[_0xc05a92(0x359)](_0x13736e[_0xc05a92(0x280)](_0x13736e[_0xc05a92(0x13e)](_0xc05a92(0x15d)+_0xc05a92(0x16d)+_0xc05a92(0x1b0)+_0xc05a92(0x28c)+_0xc05a92(0x238)+_0xc05a92(0x1ef)+_0xc05a92(0x2a1)+_0xc05a92(0x2e9)+_0xc05a92(0x394)+_0xc05a92(0x376)+_0xc05a92(0x1fe)+_0xc05a92(0x315)+_0xc05a92(0x259)+_0xc05a92(0x1da)+_0xc05a92(0x1a5)+_0xc05a92(0x1b8)+_0xc05a92(0x188)+_0xc05a92(0x198)+_0xc05a92(0x274),_0x13736e[_0xc05a92(0x132)])+(_0xc05a92(0x15d)+_0xc05a92(0x16d)+_0xc05a92(0x1b0)+_0xc05a92(0x355)+_0xc05a92(0x2c6)+_0xc05a92(0x20f)+_0xc05a92(0x1dd))+encodeURIComponent(_0x13736e[_0xc05a92(0x359)](_0x13736e[_0xc05a92(0x359)](_0x55702e,'\x20')+_0x5d1988,_0xc05a92(0x27c)+_0xc05a92(0x196)+_0xc05a92(0x391)+_0xc05a92(0x38d)+_0xc05a92(0x398)+_0xc05a92(0x29e)+_0xc05a92(0x1cf))),_0x13736e[_0xc05a92(0x287)])+esc(_0x55702e)+'\x20',_0x5d1988),_0xc05a92(0x37c));}function lookupUS(){var _0x56c333=_0x2772b1,_0x5b8ceb={'xNInW':_0x56c333(0x12c)+_0x56c333(0x2f2),'WLWgQ':function(_0x2536b6,_0xb9bf7a){return _0x2536b6===_0xb9bf7a;},'Bnkpe':_0x56c333(0x2f8),'qmueg':_0x56c333(0x14d),'rEkya':function(_0x18687a,_0x4c70b6){return _0x18687a+_0x4c70b6;},'IhOxS':function(_0x3c8a49,_0x42a5b0){return _0x3c8a49+_0x42a5b0;},'ChcFf':function(_0x4e43b1,_0x331045){return _0x4e43b1+_0x331045;},'dKkiy':_0x56c333(0x395)+_0x56c333(0x20b)+'n>','CUDRE':function(_0x4b5ab3,_0x17ad35){return _0x4b5ab3(_0x17ad35);},'LdKAc':_0x56c333(0x12f)+_0x56c333(0x1c3)+_0x56c333(0x3a7)+_0x56c333(0x2f3)+_0x56c333(0x302)+_0x56c333(0x1cd)+_0x56c333(0x2ca)+_0x56c333(0x138)+_0x56c333(0x156)+_0x56c333(0x2bb)+_0x56c333(0x264)+_0x56c333(0x36c)+_0x56c333(0x168)+_0x56c333(0x2de)+_0x56c333(0x142)+_0x56c333(0x178)+_0x56c333(0x235)+_0x56c333(0x21e)+_0x56c333(0x344)+_0x56c333(0x387)+_0x56c333(0x31e)+_0x56c333(0x1fd)+_0x56c333(0x2cd)+_0x56c333(0x237),'PdqCr':_0x56c333(0x17b)+_0x56c333(0x1e0),'DfPSd':_0x56c333(0x1f6)+_0x56c333(0x2e6),'aBPgX':_0x56c333(0x26d)+_0x56c333(0x1a1)+_0x56c333(0x32c)+_0x56c333(0x15e)+'e.','QjVJm':_0x56c333(0x221)+_0x56c333(0x375)+_0x56c333(0x1af),'zJKAo':_0x56c333(0x1a7)+_0x56c333(0x200)+_0x56c333(0x39f)+_0x56c333(0x1f3)+_0x56c333(0x1b7)+_0x56c333(0x26e)+_0x56c333(0x319)+_0x56c333(0x231)+_0x56c333(0x127)+_0x56c333(0x330)+_0x56c333(0x256)+_0x56c333(0x39c)+_0x56c333(0x12b)+_0x56c333(0x172)+_0x56c333(0x2c9)+_0x56c333(0x24e)+'a:'},_0x424c32=$(_0x5b8ceb[_0x56c333(0x265)])[_0x56c333(0x1a6)][_0x56c333(0x2b6)]()[_0x56c333(0x2bc)+'e'](/\D/g,''),_0x4a4c01=$(_0x5b8ceb[_0x56c333(0x23f)]);if(_0x424c32[_0x56c333(0x18a)]!==-0x2*0xa5b+0x1986+-0x4cb*0x1){_0x4a4c01[_0x56c333(0x2b3)+_0x56c333(0x30b)]=_0x5b8ceb[_0x56c333(0x1db)];return;}_0x4a4c01[_0x56c333(0x2b3)+_0x56c333(0x30b)]=_0x5b8ceb[_0x56c333(0x2a8)]+_0x424c32+_0x56c333(0x2c7),fetch(_0x5b8ceb[_0x56c333(0x1b2)]+_0x424c32)[_0x56c333(0x382)](function(_0xeb67fd){var _0xfd181d=_0x56c333;return _0xeb67fd[_0xfd181d(0x316)]();})[_0x56c333(0x382)](function(_0x396458){var _0x5140be=_0x56c333,_0x18dc79=_0x5b8ceb[_0x5140be(0x383)][_0x5140be(0x2dc)]('|'),_0xb365e=0x191*-0x5+-0x17a7+0x1f7c;while(!![]){switch(_0x18dc79[_0xb365e++]){case'0':if(!_0x396458||_0x396458[_0x5140be(0x18a)]<0x22e1*-0x1+0x9*0x2a5+0xb16||!_0x396458[0x19*-0x135+0x20*0x7a+0x777*0x2][0x1afe+-0x1b69*-0x1+-0x3667]||_0x5b8ceb[_0x5140be(0x23d)](_0x396458[0x2058+-0x44f*-0x6+-0x1*0x3a31][-0xd6*0x14+-0x1*-0x5bf+0x35*0x35],_0x5140be(0x1c7)+_0x5140be(0x320))){_0x4a4c01[_0x5140be(0x16b)+_0x5140be(0x2c1)]=_0x5140be(0x17d)+_0x5140be(0x228)+_0x5140be(0x372)+_0x5140be(0x1a3)+_0x5140be(0x191)+_0x5140be(0x386)+_0x5140be(0x2f9)+_0x5140be(0x216)+_0x5140be(0x35d)+_0x5140be(0x387)+_0x5140be(0x31e)+_0x5140be(0x273)+_0x5140be(0x152)+_0x5140be(0x1d0)+_0x5140be(0x1f7)+_0x5140be(0x165)+_0x5140be(0x1fa)+_0x5140be(0x38d)+_0x5140be(0x369)+_0x5140be(0x328)+_0x5140be(0x33b)+_0x5140be(0x28a)+'d.';return;}continue;case'1':var _0x520da8=parseInt(_0x396458[0x154d*0x1+-0x1ca8+0x75c][-0x1ad3+-0x1fc1*0x1+-0x3a94*-0x1],-0x5*0xdd+-0x1*0x7ff+0x33*0x3e),_0xff2614=_0x396458[0x919+0x1b65+-0x247d][-0x138b+0xf*-0x12f+0x254d][_0x5140be(0x2bc)+'e'](_0x5b8ceb[_0x5140be(0x34f)],_0x5b8ceb[_0x5140be(0x2cb)]);continue;case'2':_0x4a4c01[_0x5140be(0x16b)+_0x5140be(0x2c1)]=_0x5b8ceb[_0x5140be(0x141)](_0x5b8ceb[_0x5140be(0x2b0)](_0x5b8ceb[_0x5140be(0x356)](_0x5140be(0x1f4)+_0x5140be(0x184)+_0x5140be(0x2bf)+'\x22>',sym),_0x520da8[_0x5140be(0x167)+_0x5140be(0x257)+'ng']()),_0x5b8ceb[_0x5140be(0x380)])+_0x5b8ceb[_0x5140be(0x35e)](esc,_0xff2614)+(_0x5140be(0x32e)+_0x5140be(0x25a)+_0x5140be(0x254)+_0x5140be(0x33f));continue;case'3':calculate();continue;case'4':$(_0x5140be(0x2e7)+_0x5140be(0x363))[_0x5140be(0x1a6)]=_0x520da8;continue;}break;}})[_0x56c333(0x357)](function(){var _0x58a3d4=_0x56c333;_0x4a4c01[_0x58a3d4(0x16b)+_0x58a3d4(0x2c1)]=_0x5b8ceb[_0x58a3d4(0x29c)];});}function switchTab(_0x3f4977,_0x1b1fdd){var _0x321061=_0x2772b1,_0x310f84={'HEblL':_0x321061(0x3aa),'WttOX':_0x321061(0x187),'hoWHw':function(_0x49e719,_0xbc0e9c){return _0x49e719(_0xbc0e9c);},'oEISJ':function(_0x39e157,_0x598978){return _0x39e157+_0x598978;}};document[_0x321061(0x192)+_0x321061(0x130)+_0x321061(0x325)](_0x321061(0x1e5))[_0x321061(0x1b5)+'h'](function(_0x1d6e9c){var _0xa5240a=_0x321061;_0x1d6e9c[_0xa5240a(0x28b)+_0xa5240a(0x2a3)][_0xa5240a(0x2fe)](_0x310f84[_0xa5240a(0x2c2)]);}),document[_0x321061(0x192)+_0x321061(0x130)+_0x321061(0x325)](_0x310f84[_0x321061(0x234)])[_0x321061(0x1b5)+'h'](function(_0xc65a10){var _0x583826=_0x321061;_0xc65a10[_0x583826(0x28b)+_0x583826(0x2a3)][_0x583826(0x2fe)](_0x583826(0x3aa));}),_0x310f84[_0x321061(0x1ca)]($,_0x310f84[_0x321061(0x193)](_0x321061(0x19a),_0x3f4977))[_0x321061(0x28b)+_0x321061(0x2a3)][_0x321061(0x38c)](_0x310f84[_0x321061(0x2c2)]),_0x1b1fdd[_0x321061(0x28b)+_0x321061(0x2a3)][_0x321061(0x38c)](_0x310f84[_0x321061(0x2c2)]);}function _0x27b2(){var _0x22bc70=['DxiGEw91','BNrLBNq','igfUigHV','igHLBsWG','CMvWDxrH','phrKpLLV','BwLU','B29Wzw5L','BMTZ','v0Dbwvq','qKzNy2u','CMDLDd0I','ANnVBG','C3brAxC','Dc1YyxrL','l2fJCZu/','z21fB1y','seXmDvK','tw9Wq1G','DgHLCMuG','y29Kzs5J','DY1WAxbL','nJy2nG','zu9wyK4','ywX0zxjH','ywXZ','igLZigj1','CKfSBa','zw50','B21L','B2rLlMnV','Ag91CNmG','CfzqCNq','DxjZ','AwDPDcbA','CIWGD2HP','lcbUB3CG','BxHzwgy','mdffle5b','qMXOrNi','BsbPBIb5','rxzdwum','CIbJB3n0','yMXVy2S','yxvZlxjL','zYbTAxnZ','yY1Nyxa','BM9Uzq','AM1oCMO','BtWVyt4G','wMLWihjL','B3iG','igLZigXV','Bgf0B3iU','uvLKBgi','Bg9VA3vW','DNLTt3u','zYbVBMX5','pMLUy29T','DfnhChq','CgvIDgG','ywXZlcbY','Aw5Zlw92','Au1cru8','zwLUzYbM','BM90AgLU','ys9ZzwfY','swjHue8','rhPeuxe','qM5RCgu','ywLKigHL','ELblug4','zs1NCMLK','ihjHDguU','u2v0ihrV','D3CUz29V','q2HJrMy','y2f0y2G','CMnOieDV','BgjUzeG','rhjLC3mG','tM9Uzq','iIb0yxjN','lMLUy29T','q1veuKu','sgHtA0C','ChjPy2uT','zMfxq0m','AYbMAxjZ','BMnVBwu','BgWGywjV','qNjPzgfS','CI1QB2i','Dc13yxjU','nefQD1fKta','yNL6AxbJ','zs1WBgfJ','DwDmz2i','CgnVzguU','C2v3lwHY','pJX0zcbJ','s1jIELy','tNDNvNq','CNqGywX0','CIb0Agf0','Chb5','zsi+','zYb1CcbA','zs1PBMnV','BMfTzq','r3j1C1O','l2HYihrV','C0v2txq','sMn5Dvi','pc9HpG','l3rYpG','sxqGC2L0','Ag91CNmT','zeTRAxK','sKTlwvG','DgHLBG','Ee5jBLC','DxbKyxrL','Bgf0zq','igHYzwy9','zwj5EMLW','l2HY','ChH1uuu','C2vSzwn0','zfDYt08','ywrK','Aw5JB21L','DgfIlwf1','CIbHyM91','C2v3lwjH','zwHVBgqG','CYbHBMqG','reLSuhm','yxzLCMfN','igeGEwvH','zLzlBfe','ELDWruy','iefcuYbJ','BwvUDej5','igDVD24S','zc1Jzw5Z','pxPPCcuY','q1nYwMy','vMHVuKu','y2vUC3vZ','zxDPBMC','C3vSDa','CYb1BMrL','ihbHAwqG','v3f4EMu','EfzKDNC','BYbYywLZ','AxrLigrP','tKHfELa','Ce5uqM0','ywn0AxzL','otaXm18W','mte4odG5mgrYAhfLza','BKrWq1q','tNjMDNe','mgnVzguL','mhWXFdr8','B29TigzV','igHYCW','vgHLienL','zwXLy3rV','BgfZCZ0I','ruvcz1u','rLbgqvO','CIbHyM92','y29TCgXL','yMTWAuO','BNb1Da','psjODhrW','Aw5ZlxjH','C3rLzc4','AguGBg9V','CgfPzc1V','CMX5igzP','z3D6tM8','n3WYFdv8','mti4nJuXmdr6y0frA2W','CKvREwe','psjFyMXH','DxqG','Bw1LBMrL','Ag91CNm','EfDrtNm','tffbr1e','z3jPza','Aw5Zlxf1','igLZigHP','B3vUzcbH','zxj3B3jR','wKLqia','yY1YzwnV','q3zpCum','C3vNz2vZ','zMXVB3i','yxjNzxq9','yNKGyxjL','z01Az0i','zwHVBgrL','CZOVl3D3','DgfIlxvZ','C2LNBIb0','twf0B0u','DgvKihjH','yxnZpsj5','t1vQsuW','pgeGAhjL','svaGy29K','wunSqKW','BIbTB3zL','zwnVBNn0','lcbHzNrL','Axr0Aw5N','AwXSihLV','psjUB29W','Aw5ZlwjL','Dg9mB2nH','y29TlYiG','sg9YC2vO','uK9Osha','Aw5Uzxji','DxmTzgf0','zJ0IAhr0','rvvfAhG','CY1ZDwi','ig9Yig1V','tvL6rwW','mJb0ywj1','ChvZAa','ihDRCW','lwLUChv0','B2i8l3rK','D2LKDgG','BMSIihjL','nZDqzePrvwC','uxPRrK0','EMLWlwLU','CgXHy2vT','tM8GzMLN','jMX0oW','C2vYDMLJ','Dg9Nz2XL','C1fiDgK','DfvrwLG','DgLVBIWG','y2XHC3m9','Awv0lwj1','zgvTyw5K','lML0ywi','AwnYB2j1','z3zXsem','BgvUz3rO','s2LmD0W','DxHfzNu','DgfRzs1O','CIbJDxjY','y3vYCI1Z','y29ZDhm','vhj5idXH','CxvLCNLt','B0vju0O','q25JB00','vufruMK','BIbOB3vZ','jNf1B3q7','CMjZig1H','AwXKAw5N','Aw5Zlq','EgvSvLK','DwDcs2i','DcWGDgHL','rvLNshm','qvPpyxi','u0rZrNK','igeGns1K','qvve','ifPjuc4G','C3r5Bgu','iM5VB3bL','DMfSDwu','Ahr0Chm6','AMvvvg8','zxDUEuW','Aw1LlG','DhLdEMW','tLnptw4','yxvZlwLU','DxjIigLU','svaG','Chm6lY93','DNPSsKe','EKPlqw8','C2v3lxbJ','B21UDhG','zM9YrwfJ','zcbYyxrL','yxrHlZiW','BMvYiJ5n','BMqGDhj1','BgfUAYiG','B3vYihn0','C3rHDguT','z1LkBNe','Aw5ZlwDH','ww91ig5L','igHYCYbZ','CNvJDgLV','vLDXA0K','BNn1CYbZ','igzPCNn0','tg9VAYb1','Bwf0zxjP','lty2nJy2','zxjHDgLV','wg9mzwS','Ag9xshC','phrYignS','phrYpJX0','ifrYEsa8','CgXHy2vK','mJaYmq','iL9IBgfU','zgLZCgXH','y2GGAxmG','Ac1ZDwi','qwTYwe0','r1rQA0O','sgLKzsb0','zsbHDcbV','wNnuAe4','yNbMqMu','iIbYzwW9','yujqz1G','idXZDhjV','y2G/Ct0','ihvWihrV','BwfW','Chv0','y2GTyNKT','AgvT','wwfIBwe','CMvSpsjU','lNbHBMvS','tNbnveC','mZiYmZyXnvP4yurNua','vNj4De4','B3vYCYi+','igHYCYbM','C0HKqvu','C2LTCgXL','surfEue','AguGy2fS','CY5JB20U','wvrYBhO','DgXLlcaZ','B3v0','lMDVDI9K','phnWyw4G','ytWVyt4','DxmTCMvZ','AYiGCMvS','ihjLywnO','C2v3lw91','zw5LCIi+','zML0lwHY','igfYzwe','B208l2e+','BwuIihrH','yY1TB250','lY9HCgKU','ihbVAw50','CgfUzwWT','ENzKBLi','zxq9iL9I','lwjHCG','DxiGyxzL','BMC+','qxfArKS','BwuGBMvL','refzrxe','CJWVC3bH','wuXZufe','Ds9Jzw5Z','ywLYigjY','Bs9ZzwfY','mZmXotqYohjoBMLptq','uMX2r3q','DxrPBa','vfbyC2m','DgHLihn1','DKHwBuq','oI8VD3D3','lxbYAwnL','DvLjqve','yxvZlwXP','msbOCG','B3uGyxjL','Bg93','jsbVzIb5','CgvUzxiI','igHVDxjZ','lxrPBwuI','tg9VA2LU','CMfNzsbQ','CIb0AguG','ywrLze0','DxiGC3vI','ANbPwMi','u1HLs28','DxjLigzV','pKfcuYbZ','CMTXr3a','zhmSigjL','zsb5B3vY','DerwwLK','lwXHyMvS','AM9IDgLT','ww91igjP','z2v0puiX','z2GUieeG','DxmVzMLU','v3r0t1G','Bd0IBM9V','DgqGy2XH','ywqU','CM9IDxjI','ywrTAw4','DgfIBgu','yxvZ','Aw5ZlwXV','v0Xxz1e','uMvZDhLS','rgzqu2q','yY1NyxaT','BhvgrLG','zsb0AguG','ywHLywq','Dc10CNvZ','zM9Yigv4','z3zUweC','BgLKlIbz','C3vIDxjI','z3vYzsWG','qMDMEfi','CMHVr2m','pc9ZDhjV','BgLUzq','jtiWyxjL','wwjACui','ywXZlw91','CMuU','ihDLBgWG','z2v0rwXL','ignHBgn1','rgzmv2i','tuuMzM9Y','BgvtDhjP','yxqGEw91','x2jSyw5R','Aw4GDgHL','z2DLC3rL','wNPmy20','jImZotS','zLfLEMC','igLZihnV','CI1OB3vY','EvzPy1G','y2f1C2uG','DxrPBc1V','BwvIExPP','ugrXq3i','ugfUDhmG','Ccb5B3vY','rfDhCu8','CY1SywjL','DgLVBG','D3CUywjZ','AhveDMG','uhv0igLU','mJiVywnZ','BMC+lIbu','C0zwt3e','B25LigXH','yY15zwfY','B20ViIb0','CdWVyt4','qw9cuxa','y2n6C3G','y3vYCMvU','ihbSDxmG','zsbVCIbY','y29Tzs1P','uLfsCeG','ig1LzgLH','ENDZD0S','mxW0Fdn8','Dw5KzxiG','zLDgrvO','EwvY','u0Hyu2O','qw1LCMLJ','B3iGC2TP','v3jKyK4','DxiGyM9V','vNvHCKK','DwrPBYb0','uwHurgu','Aw5ZDgvH','y2XHC3nm','D3CUBwLJ','A1PSBeu','ysb5zwfY','AxnL','zwfYy2GG','A3vW','quXeAfy','mtaYnJu5mLrjrhD5Aq','rNzWzwC','odCWmdu0ALjIzgDM','zs1VDxq','y2fvuKC','igeGBw9U','qxnSvxy','yw1WBguG','zg5WBLq','tgrlqwm','seH3v0y','zw5ZDxmG','tgLUzwqG','AgX5','yxuVAgvH','AfPIzKC','Axn0','DfbNAKK','yNbdqxi','wKLvqwu','D2vLA3mT','uwPwsM0','CI1TB250','uxDhDxe','yw4GyNvZ','DNH2zfi','zwqG','Ew91igfY','D2vLA3m','swHpEfm','Cw5UEeS','wNzRqLq','Dgv4DenV','zMXLEa','jMD0oW','DhjPBq','otuWmdaU','y29TCgfY','u2LTCgXL','v0Lxv0e','DY5PBMnV','CMvWBgfJ','CM91BMq','rvvs','iMzVDw5K','AYbVBIbI','ve1m','sevIBeW','CIbOyxmG','oeXAD2DIDW','yLLRwhq','z2XLlMnV','lI4U','vNLNEhG','Bgf0Aw9U','ysbOCMvM','Cw11zwC','Bwf4','igLUC3rL','yxjLysiG','yNvYBM91','zw50igHV','ihLVDxiG','t2nJv0W','DY4Gv29Y','DgqTDgLT','C3m9iNrK','B3vYihDL','yY1JDxjY','zwTZlIbg','y3vSyxrV','B3f6Dxm','B2DSzsbM','C3bSAxq','C3vI','DgfYz2v0','jMfTCdS','Bg93lxrL','r0jq','zKD3zhO','y2fWywnP','ALj3ExC','AM9PBG','DwX0','yxjLys1P','ihnLD2LU','Dc1TyxaV','sM50wfi','pc90zd48','DgvK','y0HSDfi','uhbyt3G','rgvTyw5K','mhW2','CI1QB2iT','m3WY','zg4NDcbH','uhv0ihLV','CI1UzwvK','DMXYDvO','C0TJwgy','wKnuqtuG','iMH0DhbZ','y2XLyxiG','lMDVDI5H','Ac1JDxjY','zxzls2S','CMvTB3zL','AunMvui','CIbPBMnV','AxmGCM9V','BNn3zxiU','CIi+u2vH','tMHZwuO','ig1PBG','yKPAwKi','qM11BwG','DgHKqNG','mJm1ntqYnZbgCezWDuW'];_0x27b2=function(){return _0x22bc70;};return _0x27b2();}calculate();</script>
+</body>
+</html>

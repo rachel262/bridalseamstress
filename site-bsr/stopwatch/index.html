@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sewing Job Stopwatch | The Bridal Sewing Room</title>
+<meta name="description" content="A free shared stopwatch for seamstresses. Split a job into sections, time each layer and stage from your own phone, and keep every time safe in the cloud.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6E3B4D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stopwatch">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#6E3B4D;--pink:#CF8A9B;--linen:#F1ECE6;--ink:#2B2226;--muted:#6B5F64;--line:#E4DCD6;--live:#F6E3E8;--ok:#3F7A5A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.45;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+a{color:var(--plum)}
+header{border-bottom:3px solid var(--pink)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header .wrap{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:var(--plum);text-decoration:none}
+.sync{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sync i{width:9px;height:9px;border-radius:50%;background:var(--ok);display:inline-block}
+.sync.off i{background:#C0803A}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;color:var(--plum);margin:24px 0 4px;line-height:1.1}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;color:var(--plum);margin:30px 0 10px;display:inline-block;border-bottom:2px solid var(--pink);padding-bottom:3px}
+h3{margin:0;font-size:17px}
+.sub{color:var(--muted);margin:0 0 18px}
+.panel{background:linear-gradient(160deg,#F6E3E8 0%,var(--linen) 60%);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}
+label{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:5px}
+input,select,textarea{font:inherit;font-size:16px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:46px;width:100%;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>label{flex:1 1 150px}
+button{font:inherit;font-weight:500;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;min-height:48px;touch-action:manipulation}
+.go{background:var(--plum);color:#fff}
+.ghost{background:#fff;color:var(--plum);border:1px solid var(--plum)}
+.pink{background:var(--pink);color:#fff}
+.link{background:none;color:var(--plum);text-decoration:underline;padding:4px;min-height:0;font-weight:500}
+button:disabled{opacity:.4;cursor:default}
+.small{padding:9px 16px;min-height:40px;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.err{color:#9B2C2C;font-size:14px;margin:0}
+.codebox{font-size:30px;font-weight:600;letter-spacing:3px;color:var(--plum);font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#fff;color:var(--plum);border:1px solid var(--plum);padding:9px 16px;min-height:42px;font-size:15px}
+.chip.on{background:var(--plum);color:#fff}
+.chk{display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:400}
+.chk input{width:22px;height:22px;min-height:0}
+.stagebox{display:flex;gap:6px 14px;flex-wrap:wrap}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sec-head .meta{color:var(--muted);font-size:14px}
+.notes{background:var(--linen);border-radius:10px;padding:8px 10px;font-size:14px;margin-top:8px;white-space:pre-wrap}
+.mine-tag{font-size:12px;background:var(--pink);color:#fff;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px}
+table.grid{border-collapse:separate;border-spacing:4px;width:100%}
+.grid th{font-size:13px;color:var(--muted);font-weight:600;padding:2px}
+.grid th.layer{text-align:left;color:var(--ink);font-weight:500;font-size:14px;white-space:nowrap}
+.grid th.layer small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.cell{width:100%;border-radius:10px;padding:8px 4px;min-height:52px;min-width:62px;background:#fff;border:1px solid var(--line);color:var(--ink);font-variant-numeric:tabular-nums;font-size:15px;position:relative}
+.cell.on{background:var(--live);border:2px solid var(--pink);box-shadow:0 0 0 2px var(--plum) inset;color:var(--plum);font-weight:600}
+.cell.other{border:2px dashed var(--pink)}
+.cell small{display:block;font-size:11px;color:var(--muted);font-weight:500;line-height:1.1}
+.batch{width:100%;font-size:12px;padding:6px 4px;min-height:36px;border-radius:8px;background:#fff;color:var(--plum);border:1px dashed var(--plum)}
+.batch.on{background:var(--live);border-style:solid;font-weight:600}
+.tot{font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;text-align:center;color:var(--plum)}
+.fit{display:flex;gap:8px;flex-wrap:wrap}
+.fit button{flex:1 1 90px;background:#fff;color:var(--plum);border:1px solid var(--plum);border-radius:12px;padding:8px;min-height:58px;font-variant-numeric:tabular-nums}
+.fit button small{display:block;font-size:12px;color:var(--muted)}
+.fit button.on{background:var(--live);border:2px solid var(--plum);font-weight:600}
+.log{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.log td,.log th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;font-variant-numeric:tabular-nums}
+.log td.r,.log th.r{text-align:right}
+details summary{cursor:pointer;color:var(--plum);font-size:14px;margin-top:8px}
+.joblist .card{display:flex;justify-content:space-between;gap:12px;align-items:center;cursor:pointer}
+.joblist .card .meta{color:var(--muted);font-size:14px}
+.joblist .card.done{opacity:.65}
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pink);margin-right:5px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.nowbar{position:fixed;left:0;right:0;bottom:0;background:var(--plum);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 -4px 14px rgba(0,0,0,.15)}
+.nowbar .wrap{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:0}
+.nowbar .what{font-size:14px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nowbar .clock{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.nowbar button{background:#fff;color:var(--plum);flex:none}
+.nowbar .next{background:transparent;color:#fff;border:1px solid #fff}
+.people{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px}
+.people b{font-variant-numeric:tabular-nums}
+.howto{background:var(--linen);border-radius:14px;padding:18px;margin-top:8px}
+.howto h3{margin:0 0 6px;font-size:16px}
+.howto ol{margin:0 0 12px;padding-left:20px}
+.empty{color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(43,34,38,.45);z-index:8;display:flex;align-items:flex-end;justify-content:center}
+.modal .box{background:#fff;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+@media(min-width:600px){.modal{align-items:center}.modal .box{border-radius:18px}}
+.warn{background:#FFF4E5;border:1px solid #E8B66B;border-radius:14px;padding:14px;margin-bottom:12px}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.5px;background:var(--pink);color:#fff;border-radius:999px;padding:2px 9px;vertical-align:3px;font-family:'Figtree',system-ui,sans-serif}
+.pickg{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;color:var(--ink)}
+.pickg b{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;color:var(--plum);font-weight:600}
+.pickg small{display:block;color:var(--muted);font-size:14px;margin-top:4px;font-weight:400}
+.pickg:hover,.pickg:focus{border-color:var(--pink)}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:9;max-width:90vw}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0;font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+<link rel="canonical" href="https://thebridalsewingroom.com/stopwatch/">
+<script>if(location.hostname.endsWith(".pages.dev"))location.replace("https://thebridalsewingroom.com"+location.pathname+location.search+location.hash)</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="../">The Bridal Sewing Room</a>
+<span class="sync" id="sync" title="Cloud saving"><i></i><span id="synctext">Saved</span></span>
+</div></header>
+
+<main class="wrap" id="app"></main>
+
+<div class="modal" id="modal" hidden><div class="box" id="modalbox"></div></div>
+<div class="nowbar" id="nowbar" hidden><div class="wrap">
+<div style="min-width:0"><div class="what" id="nowwhat"></div><div class="clock" id="nowclock">00:00</div></div>
+<div class="btns" style="flex-wrap:nowrap"><button class="next small" id="nownext">Next layer</button><button class="small" id="nowstop">Stop</button></div>
+</div></div>
+
+<div class="wrap" id="homehelp">
+<h2 id="home">Put it on your home screen</h2>
+<div class="howto">
+<h3>iPhone or iPad (Safari)</h3>
+<ol>
+<li>Open this page in Safari.</li>
+<li>Tap the Share button (the square with an arrow pointing up).</li>
+<li>Scroll down and tap <b>Add to Home Screen</b>, then tap <b>Add</b>.</li>
+</ol>
+<h3>Android (Chrome)</h3>
+<ol>
+<li>Open this page in Chrome.</li>
+<li>Tap the three dots in the top corner.</li>
+<li>Tap <b>Add to Home screen</b> or <b>Install app</b>, then confirm.</li>
+</ol>
+<p class="hint">Every time you record is saved to the cloud as you go. If your phone ever forgets your studio, type your studio code back in and everything is still there.</p>
+</div>
+</div>
+
+<footer><div class="wrap">Made by <a href="https://www.rachelscustomsewing.com.au/">Rachel's Custom Sewing</a> for seamstresses everywhere.</div></footer>
+
+<script src="sections.js"></script>
+<script src="import.js"></script>
+<script>
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const API=LOCAL?'/api':'https://bsr-stopwatch-api.rachel-105.workers.dev';
+const $=id=>document.getElementById(id);
+const app=$('app');
+const STAGES=['Prep','Cut','Sew','Press','Finish'];
+const FITS=['Initial','Interim','Final'];
+const ROUNDS=['Initial','Interim','2nd interim','3rd interim','4th interim','Finishes'];
+const ROUND_ORDER=['Initial','Interim','Finishes','2nd interim','3rd interim','4th interim'];
+const rnd=e=>e.round||'Initial';
+// stored round names stay the same so old times still add up; these are the names people see
+const ROUND_LABEL={'Initial':'1st sew (before interim)','Interim':'2nd sew (after interim)','2nd interim':'Extra interim','3rd interim':'2nd extra interim','4th interim':'3rd extra interim','Finishes':'3rd sew (ready for pick up)'};
+const RL=r=>ROUND_LABEL[r]||r;
+// sections live in sections.js so the averages tool can share them
+
+// ---------- local storage (conveniences only; the cloud is the record) ----------
+const store={get(k,d){try{const v=localStorage.getItem('bsr-sw-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('bsr-sw-'+k,JSON.stringify(v))}catch(e){}}};
+let me=store.get('me',''), studio=store.get('studio',null), recent=store.get('recent',[]), studios=store.get('studios',[]);
+function keepStudio(s){if(!s)return;studios=[{code:s.code,name:s.name},...studios.filter(x=>x.code!==s.code)].slice(0,10);store.set('studios',studios)}
+if(studio)keepStudio(studio);
+let queue=store.get('queue',[]);
+let job=null, studioData=null, editing=null, pollT=null, mineOnly=store.get('mine',{}), rounds=store.get('rounds',{});
+const curRound=()=>(job&&rounds[job.code])||'Initial';
+
+// ---------- helpers ----------
+const now=()=>Date.now();
+function fmt(ms){ms=Math.max(0,ms);const s=Math.round(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;const mm=String(m).padStart(2,'0'),ss=String(x).padStart(2,'0');return h?h+':'+mm+':'+ss:mm+':'+ss}
+const mins=ms=>Math.round(ms/600)/100;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function rid(n=12){const a='abcdefghijkmnpqrstuvwxyz23456789',b=new Uint8Array(n);crypto.getRandomValues(b);return Array.from(b,x=>a[x%a.length]).join('')}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function go(h){if(location.hash===h)route();else location.hash=h}
+const base=()=>location.origin+location.pathname;
+function itemName(it){if(!it)return'';const S=SERVICES[it.service]||SERVICES.Other;if(it.service==='Other')return (it.options&&it.options.name)||'Other';return S.label+(it.options&&it.options.layer?' ('+it.options.layer.toLowerCase()+')':'')}
+function layerOf(it,p){return it&&Array.isArray(it.layers)?it.layers[p]:null}
+function partName(it,p){if(p<0)return'All '+(SERVICES[it.service]||SERVICES.Other).parts.toLowerCase()+'s';const S=SERVICES[it.service]||SERVICES.Other;const L=layerOf(it,p);
+ if(L&&L.name)return L.name+(L.finish?', '+L.finish.toLowerCase():'');return it.parts===1?'Whole':S.parts+' '+(p+1)}
+function partHead(it,p){const L=layerOf(it,p);if(L&&L.name)return esc(L.name)+(L.finish?'<small>'+esc(L.finish)+'</small>':'');return esc(partName(it,p))}
+function ownSel(attr,opts,v,ph){const cu=v&&!opts.includes(v);return `<select ${attr}><option value="">${ph||'Choose'}</option>${opts.map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}<option value="__own" ${cu?'selected':''}>Type your own</option></select><input data-own maxlength="40" placeholder="Type it here" value="${cu?esc(v):''}" style="margin-top:6px;${cu?'':'display:none'}">`}
+function ownVal(x){let v=x.value.trim();if(v==='__own'){const o=x.parentNode.querySelector('[data-own]');v=o?o.value.trim():''}return v.slice(0,40)}
+function layerLocked(it,j){return job?job.entries.some(e=>e.item===it.id&&e.part>=j):false}
+function optSummary(it){const S=SERVICES[it.service]||SERVICES.Other;const bits=[];S.fields.forEach(f=>{const v=it.options&&it.options[f.k];if(v&&f.k!=='name'&&v!=='No')bits.push(f.t==='number'?f.l+': '+v:v==='Yes'?f.l.replace(/^Add /,'').replace(/^./,c=>c.toLowerCase()):v)});return bits.join(', ')}
+
+// ---------- network with offline queue ----------
+function setSync(ok,text){$('sync').classList.toggle('off',!ok);$('synctext').textContent=text}
+async function api(method,path,body){
+ const r=await fetch(API+path,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,cache:'no-store'});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok){const e=new Error(j.error||('Error '+r.status));e.status=r.status;throw e}
+ return j}
+function enqueue(method,path,body){
+ queue=queue.filter(q=>!(q.path===path&&method!=='POST'));queue.push({method,path,body});store.set('queue',queue);flush()}
+let flushing=false;
+async function flush(){
+ if(flushing)return;flushing=true;
+ while(queue.length){const q=queue[0];
+  try{await api(q.method,q.path,q.body);queue.shift();store.set('queue',queue)}
+  catch(e){if(e.status&&e.status<500&&e.status!==408&&e.status!==429){queue.shift();store.set('queue',queue);continue}
+   setSync(false,queue.length+' waiting to save');flushing=false;return}}
+ setSync(true,'Saved');flushing=false}
+setInterval(flush,5000);addEventListener('online',flush);
+
+// ---------- routing ----------
+addEventListener('hashchange',route);
+function route(){
+ clearInterval(pollT);pollT=null;
+ const h=location.hash.replace(/^#\/?/,'').split('/');
+ if(h[0]==='me'&&h[1]){const n=decodeURIComponent(h[2]||'').trim().slice(0,30);if(n){me=n;store.set('me',me)}joinStudio(h[1]);return}
+ if(h[0]==='studio'&&h[1]){joinStudio(h[1]);return}
+ if(!me){viewName();return}
+ if(h[0]==='job'&&h[1]){openJob(h[1].toUpperCase());return}
+ if(h[0]==='import'){if(studio&&studioData&&!studioData.unlocked){viewUnlock(()=>go('#/import'));return}viewImport();return}
+ if(h[0]==='unlock'){viewUnlock();return}
+ if(h[0]==='new'){editing={client:'',fittings:true,items:[]};viewEdit(null);return}
+ if(h[0]==='edit'&&job){editing=JSON.parse(JSON.stringify(job.data));viewEdit(job.code);return}
+ viewHome()}
+
+// ---------- name ----------
+function viewName(){
+ job=null;nowbar();
+ app.innerHTML=`<h1>Sewing job stopwatch</h1><p class="sub">Time each section of a job from your own phone. Everyone's times land in the same place.</p>
+ <div class="panel"><label>Your first name<input id="nm" autocomplete="given-name" placeholder="e.g. Rachel" maxlength="30"></label>
+ <p class="hint">This goes next to every time you record, so the team can see who did what. No email or password needed.</p>
+ <button class="go" id="nmgo">Carry on</button></div>`;
+ $('nm').value=me||'';
+ $('nmgo').onclick=()=>{const v=$('nm').value.trim();if(!v){$('nm').focus();return}me=v;store.set('me',me);route()};
+ $('nm').onkeydown=e=>{if(e.key==='Enter')$('nmgo').click()}}
+
+// ---------- studio ----------
+async function joinStudio(c){
+ c=c.toUpperCase().replace(/[^A-Z0-9]/g,'');
+ try{const s=await api('GET','/studios/'+c);studio={code:s.code,name:s.name};store.set('studio',studio);keepStudio(studio);toast('Opened '+s.name)}
+ catch(e){if(e.status!==404){app.innerHTML=`<h1>Could not open your studio</h1><p class="sub">The phone could not reach the cloud. Your jobs are safe. Check your signal and try again.</p><div class="btns"><button class="go" id="retry">Try again</button></div>`;$('retry').onclick=()=>joinStudio(c);return}
+  toast('That studio code was not found')}
+ history.replaceState(null,'',base()+'#/');route()}
+
+async function findRecentStudios(){
+ // look at jobs opened on this phone and offer the studios they belong to
+ const known=new Set(studios.map(x=>x.code));const found={};
+ for(const c of recent.slice(0,8)){try{const j=await api('GET','/jobs/'+c);if(j.studio&&!known.has(j.studio))found[j.studio]=(found[j.studio]||0)+1}catch(e){}}
+ const codes=Object.keys(found);if(!codes.length)return;
+ const list=[];for(const code of codes){try{const s=await api('GET','/studios/'+code);list.push({code,name:s.name,n:found[code]})}catch(e){}}
+ const el=$('recentst');if(!el||!list.length)return;
+ el.innerHTML=`<div class="panel"><h3>Found from jobs on this phone</h3><p class="hint">These studios hold jobs you have opened here. Tap one to go back to it.</p><div class="btns">${list.map(x=>`<button class="go small" data-found-st="${esc(x.code)}">${esc(x.name)} (${x.n} job${x.n>1?'s':''})</button>`).join('')}</div></div>`;
+ el.querySelectorAll('[data-found-st]').forEach(b=>b.onclick=()=>joinStudio(b.dataset.foundSt))}
+function viewHome(){
+ job=null;nowbar();
+ const old=oldLocal();
+ let h=`<h1>Sewing job stopwatch</h1><p class="sub">Timing as <b>${esc(me)}</b> <button class="link" id="chname">change</button></p>`;
+ if(!studio){
+  const others=studios.filter(x=>x.code);
+  if(others.length)h+=`<div class="panel"><h3>Your studios</h3><p class="hint">Studios this phone has used. Tap yours to open it.</p><div class="btns">${others.map(x=>`<button class="go small" data-open-st="${esc(x.code)}">${esc(x.name)}</button>`).join('')}</div></div>`;
+  h+=`<div class="panel"><h3>${others.length?'Joining a different studio?':'Already have a studio?'}</h3>
+  <p class="hint">If you or your workroom already use the stopwatch, type the studio code here. Ask whoever set it up, or open any job link they sent you.</p>
+  <label>Studio code<input id="stcode" placeholder="e.g. K7M2QF8P" autocapitalize="characters" maxlength="12"></label>
+  <button class="go" id="stjoin">Open studio</button></div>
+  <div id="recentst"></div>
+  <details class="card"><summary><b>Brand new? Set up a studio</b></summary>
+  <p class="hint" style="margin-top:8px">Do this once for your business. Everyone you sew with then joins it with the code. Don't make a new one if your workroom already has one, or your jobs will be split up.</p>
+  <label>Studio name<input id="stname" placeholder="e.g. Rachel's Custom Sewing" maxlength="60"></label>
+  <button class="ghost" id="stnew">Create a new studio</button></details>
+  <div class="card"><h3>Got a job code instead?</h3><div class="row" style="margin-top:8px"><label>Job code<input id="jcode" autocapitalize="characters" maxlength="12"></label></div><div class="btns" style="margin-top:10px"><button class="ghost small" id="jopen">Open job</button></div></div>`;
+ }else{
+  h+=`<div class="panel"><div class="sec-head"><div><h3>${esc(studio.name)}</h3><div class="hint">Studio code</div><div class="codebox">${esc(studio.code)}</div></div></div>
+  <p class="hint">Write this code down somewhere safe. It is the key to every job, so only share it with people you sew with.</p>
+  <div class="btns"><button class="go" id="newjob">Start a new job</button><button class="ghost small" id="share">Invite someone</button><button class="ghost small" id="mylink">My own link</button></div>
+  ${studios.length>1?`<p class="hint" style="margin-top:10px">Switch studio:</p><div class="btns">${studios.filter(x=>x.code!==studio.code).map(x=>`<button class="ghost small" data-open-st="${esc(x.code)}">${esc(x.name)}</button>`).join('')}</div>`:''}</div>
+  <h2>Jobs</h2><label class="sr" style="display:block;margin:0 0 10px">Search jobs<input id="jsearch" type="search" placeholder="Type a name, job code or section, e.g. harry" autocomplete="off"></label><div class="joblist" id="jobs"><p class="empty">Loading jobs...</p></div>
+  <div class="panel" id="paidbox" style="margin-top:14px"><h3>Your averages and price sheet</h3><p class="hint" id="paidhint">See what each kind of job really takes you, then turn it into a price sheet.</p><div class="btns" style="margin-top:8px"><button class="go small" id="avgbtn">Averages and price sheet</button><button class="ghost small" id="csvall">Download all times</button><button class="ghost small" id="impbtn">Add past jobs</button></div></div>
+  <div class="btns" style="margin-top:6px"><button class="link small" id="leave">Add or join another studio</button></div>`;
+ }
+ h+=`<details class="card" id="sugbox" style="margin-top:18px"><summary><b>Suggestion box</b></summary><p class="hint" style="margin-top:8px">Something you wish the stopwatch did, or something that bugs you? Tell Rachel here. Your email app opens with it ready to send.</p><label>Your idea<textarea id="sugtext" rows="4" maxlength="1500" placeholder="e.g. I'd love to..."></textarea></label><div class="btns" style="margin-top:8px"><button class="go small" id="sugsend">Send suggestion</button></div></details>`;
+ if(old.length)h+=`<h2>Saved on this phone before</h2><p class="hint">${old.length} job${old.length>1?'s':''} from the old version of the stopwatch.</p><div class="btns" style="margin-top:8px"><button class="ghost small" id="oldcsv">Download them (spreadsheet)</button></div>`;
+ app.innerHTML=h;
+ $('chname').onclick=()=>viewName();
+ $('sugsend').onclick=()=>{const t=$('sugtext').value.trim();if(!t){toast('Type your idea first');return}
+  const body=t+'\n\nFrom '+me+(studio?' ('+studio.name+')':'')+'\nPage: '+location.href;
+  location.href='mailto:rachel@customsewing.au?subject='+encodeURIComponent('Stopwatch suggestion')+'&body='+encodeURIComponent(body);
+  $('sugtext').value='';toast('Thank you! Send it from your email app.')};
+ if(!studio){
+  $('stnew').onclick=async()=>{const b=$('stnew');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to make a brand new studio';return}
+   const n=$('stname').value.trim()||(me+"'s studio");b.disabled=true;
+   try{const s=await api('POST','/studios',{name:n});studio={code:s.code,name:s.name};store.set('studio',studio);keepStudio(studio);viewHome()}
+   catch(e){$('stnew').disabled=false;toast('Could not reach the cloud. Check your signal and try again.')}};
+  $('stjoin').onclick=()=>{const c=$('stcode').value.trim();if(c)joinStudio(c)};
+  $('jopen').onclick=()=>{const c=$('jcode').value.trim().toUpperCase();if(c)go('#/job/'+c)};
+  findRecentStudios();
+ }else{
+  $('newjob').onclick=()=>go('#/new');
+  $('share').onclick=()=>shareLink(base()+'#/studio/'+studio.code,'Join '+studio.name+' on the sewing stopwatch','Studio link copied');
+  $('csvall').onclick=()=>paid(csvStudio);
+  $('impbtn').onclick=()=>paid(()=>go('#/import'));
+  $('avgbtn').onclick=()=>paid(()=>{location.href='/tools/stopwatch-averages-q4t9wz/'});
+  $('leave').onclick=()=>{studio=null;store.set('studio',null);viewHome()};
+  $('mylink').onclick=()=>shareLink(base()+'#/me/'+studio.code+'/'+encodeURIComponent(me),'My sewing stopwatch','Your own link is copied. Bookmark it or save it in your notes. It opens '+studio.name+' as '+me+' on any phone.');
+  $('jsearch').oninput=renderJobs;
+  loadStudio();
+ }
+ app.querySelectorAll('[data-open-st]').forEach(b=>b.onclick=()=>{const x=studios.find(y=>y.code===b.dataset.openSt);if(x){studio=x;store.set('studio',studio);keepStudio(studio);viewHome()}});
+ if(old.length)$('oldcsv').onclick=()=>csvOld(old);
+ homeWarn()}
+async function homeWarn(){const c=store.get('activeJob','');if(!c)return;try{const j=await api('GET','/jobs/'+c);const a=j.entries.find(e=>e.end==null&&e.person===me);if(!a){store.set('activeJob','');return}if(now()-a.start<FORGOT_MS||job)return;const d=document.createElement('div');d.className='warn';d.innerHTML=`<h3>You have a timer still running</h3><p style="margin:6px 0 10px">On <b>${esc(j.data.client||c)}</b>, running for <b>${fmt(now()-a.start)}</b>. Forgot to stop it?</p><div class="btns"><button class="go small">Open the job</button></div>`;d.querySelector('button').onclick=()=>go('#/job/'+c);app.insertBefore(d,app.children[2]||null)}catch(e){}}
+
+async function loadStudio(){
+ try{studioData=await api('GET','/studios/'+studio.code);setSync(true,queue.length?queue.length+' waiting to save':'Saved')}
+ catch(e){if(e.status===404){$('jobs').innerHTML='<p class="err">This studio code was not found.</p>';return}
+  setSync(false,'Offline');$('jobs').innerHTML='<p class="empty">Could not load jobs. Check your signal.</p>';return}
+ if(studio.name!==studioData.name){studio.name=studioData.name;store.set('studio',studio)}
+ paidLook();
+ const el=$('jobs');if(!el)return;
+ if(!studioData.jobs.length){el.innerHTML='<p class="empty">No jobs yet. Tap <b>Start a new job</b> to set one up.</p>';return}
+ renderJobs()}
+function renderJobs(){
+ const el=$('jobs');if(!el||!studioData||!studioData.jobs.length)return;
+ const q=(($('jsearch')||{}).value||'').trim().toLowerCase();
+ const list=q?studioData.jobs.filter(j=>[j.client,j.code,...j.items.map(s=>SERVICES[s]?SERVICES[s].label:s)].join(' ').toLowerCase().includes(q)):studioData.jobs;
+ if(!list.length){el.innerHTML='<p class="empty">No jobs match "'+esc(q)+'". Try part of the name, or the job code.</p>';return}
+ el.innerHTML=list.map(j=>`<div class="card ${j.done?'done':''}" data-c="${esc(j.code)}"><div><h3>${j.running?'<span class="live-dot"></span>':''}${esc(j.client||'No client name')}</h3>
+ <div class="meta">${j.items.some(s=>SERVICES[s]&&SERVICES[s].grp)?'<span class="tag" style="font-size:11px">Suit</span> ':''}${esc(j.items.map(s=>SERVICES[s]?SERVICES[s].label:s).join(', ')||'No sections yet')}${j.done?' · Done':''}</div><div class="meta">${new Date(j.created).toLocaleDateString()}</div></div>
+ <div class="tot">${fmt(j.ms)}</div></div>`).join('');
+ el.querySelectorAll('.card').forEach(c=>c.onclick=()=>go('#/job/'+c.dataset.c))}
+
+const UNLOCK_URL='https://rachelscustomsewing.gumroad.com/l/stopwatch-averages';
+function paidLook(){const b=$('paidbox');if(!b||!studioData)return;const on=!!studioData.unlocked;
+ b.querySelectorAll('button').forEach(x=>{x.textContent=x.textContent.replace(/^🔒 /,'');if(!on)x.textContent='🔒 '+x.textContent});
+ $('paidhint').innerHTML=on?'Unlocked for everyone in '+esc(studio.name)+'.':'See what each kind of job really takes you, then turn it into a price sheet. <b>US$9 once</b> unlocks it for your whole studio.'}
+function paid(fn){if(studioData&&studioData.unlocked)fn();else go('#/unlock')}
+function viewUnlock(after){
+ job=null;nowbar();
+ app.innerHTML=`<p style="margin:16px 0 0"><button class="link" onclick="go('#/')">&larr; Back</button></p>
+ <h1>Unlock your averages</h1><p class="sub">US$9, once. Everyone in ${esc(studio?studio.name:'your studio')} gets it.</p>
+ <div class="panel"><h3>What you get</h3><p class="hint">Average times for every section, layer and fitting across all your jobs. A price sheet built from your own hourly rate, ready to print. Every time you've recorded as a spreadsheet. Old jobs added from a spreadsheet so your averages start full.</p>
+ <div class="btns" style="margin-top:10px"><button class="go" onclick="window.open(UNLOCK_URL,'_blank','noopener')">Get your key (US$9)</button></div></div>
+ <div class="panel"><h3>Already bought it?</h3><p class="hint">Your key is on your Gumroad receipt email. Paste it here once.</p>
+ <label>Key<input id="ukey" autocapitalize="characters" autocomplete="off" placeholder="e.g. A1B2C3D4-E5F6A7B8-..."></label>
+ <div class="btns" style="margin-top:8px"><button class="go" id="ugo">Unlock</button></div><p class="err" id="uerr"></p></div>`;
+ if(!studio){$('ugo').disabled=true;$('uerr').textContent='Open your studio first, then come back here.';return}
+ $('ugo').onclick=async()=>{const k=$('ukey').value.trim();if(!k){$('ukey').focus();return}$('ugo').disabled=true;$('uerr').textContent='';
+  try{await api('POST','/studios/'+studio.code+'/unlock',{key:k});if(studioData)studioData.unlocked=true;toast('Unlocked. Thank you!');if(after)after();else go('#/')}
+  catch(e){$('ugo').disabled=false;$('uerr').textContent=(e&&e.message&&!/^(Error \d|Server error)|fetch/i.test(e.message))?e.message:'Could not reach the cloud. Check your signal and try again.'}}}
+function shareLink(url,title,done){
+ if(navigator.share){navigator.share({title,url}).catch(()=>{})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast(done),()=>prompt('Copy this link',url))}
+ else prompt('Copy this link',url)}
+
+// ---------- new / edit job ----------
+function viewPick(){
+ job=null;nowbar();
+ app.innerHTML=`<p style="margin:16px 0 0"><button class="link" onclick="go('#/')">&larr; All jobs</button></p>
+ <h1>What are you altering?</h1><p class="sub">Pick one and you only see the sections that go with it.</p>
+ ${Object.keys(GARMENTS).map(g=>`<button class="pickg" data-g="${g}"><b>${esc(GARMENTS[g].label)}</b> <span class="tag">${esc(GARMENTS[g].short)}</span><small>${esc(GARMENTS[g].hint)}</small></button>`).join('')}`;
+ app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{editing.garment=b.dataset.g;store.set('lastGarment',b.dataset.g);viewEdit(null)})}
+
+function sectionChips(g){
+ const keys=servicesFor(g),groups=[];
+ keys.forEach(k=>{const gr=groupOf(k,g);let x=groups.find(y=>y.n===gr);if(!x){x={n:gr,k:[]};groups.push(x)}x.k.push(k)});
+ const order=['Jacket','Pants','Waistcoat and shirt','',ANY_GROUP];groups.sort((a,b)=>order.indexOf(a.n)-order.indexOf(b.n));
+ return groups.map(x=>`${x.n?`<div class="hint" style="margin:12px 0 6px;font-weight:600;color:var(--plum)">${esc(x.n)}</div>`:''}<div class="chips"${x.n?'':' style="margin-top:10px"'}>${x.k.map(k=>`<button class="chip" data-add="${k}">${esc(SERVICES[k].label)}</button>`).join('')}</div>`).join('')}
+
+function viewEdit(code){
+ const d=editing;
+ if(!code&&!d.garment){viewPick();return}
+ if(!d.garment)d.garment=garmentOf(d);
+ job=code?job:null;nowbar();
+ let h=`<h1>${code?'Edit job':'New job'}</h1><p class="sub">${code?'Changes show on everyone\'s phone.':'Split the job into sections. Each person picks a section and times their part.'}</p>
+ <div class="panel"><div class="sec-head"><div><div class="hint">Altering</div><h3>${esc(GARMENTS[d.garment].label)} <span class="tag">${esc(GARMENTS[d.garment].short)}</span></h3></div><button class="link small" id="chg">Change</button></div>
+ <div class="chips" id="gpick" hidden>${Object.keys(GARMENTS).map(g=>`<button class="chip ${g===d.garment?'on':''}" data-gar="${g}">${esc(GARMENTS[g].label)}</button>`).join('')}</div>
+ <label>Client<input id="client" maxlength="60" placeholder="e.g. Sarah Jones" value="${esc(d.client)}"></label>
+ <label class="chk"><input type="checkbox" id="fits" ${d.fittings!==false?'checked':''}>Time fittings on this job (initial, interim and final)</label></div>
+ <h2>Sections</h2><div id="items"></div>
+ <div class="card"><h3>Add a section</h3>${sectionChips(d.garment)}</div>
+ <p class="err" id="editerr"></p>
+ <div class="btns"><button class="go" id="save">${code?'Save changes':'Create job'}</button><button class="ghost" id="cancel">Cancel</button></div>`;
+ app.innerHTML=h;
+ drawItems();
+ $('chg').onclick=()=>{$('gpick').hidden=!$('gpick').hidden};
+ app.querySelectorAll('[data-gar]').forEach(b=>b.onclick=()=>{readItems();d.client=$('client').value.trim();d.fittings=$('fits').checked;d.garment=b.dataset.gar;viewEdit(code)});
+ app.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{readItems();const S=SERVICES[b.dataset.add];const nw={id:rid(8),service:b.dataset.add,parts:1,stages:S.stages.slice(),options:Object.assign({},S.def||{}),notes:''};if(S.layered)nw.layers=[{name:S.layered.first||'',finish:(S.layered.second&&S.layered.second.def)||''}];d.items.push(nw);drawItems();
+  const cards=$('items').querySelectorAll('.card');cards[cards.length-1].scrollIntoView({behavior:'smooth',block:'center'})});
+ $('cancel').onclick=()=>history.back();
+ $('save').onclick=async()=>{readItems();d.client=$('client').value.trim();d.fittings=$('fits').checked;
+  if(!d.items.length&&!d.fittings){$('editerr').textContent='Add at least one section first.';return}
+  for(const it of d.items){if(!it.stages.length){$('editerr').textContent='Each section needs at least one stage ticked.';return}}
+  $('save').disabled=true;
+  try{
+   if(code){await api('PUT','/jobs/'+code,{data:d});job.data=d;history.back()}
+   else{const r=await api('POST','/jobs',{studio:studio?studio.code:null,data:d});remember(r.code);history.replaceState(null,'',base()+'#/job/'+r.code);route()}
+  }catch(e){$('save').disabled=false;$('editerr').textContent='Could not save to the cloud. Check your signal and try again.'}}}
+
+function drawItems(){
+ const d=editing,el=$('items');
+ if(!d.items.length){el.innerHTML='<p class="empty">No sections yet. Pick one below.</p>';return}
+ el.innerHTML=d.items.map((it,i)=>{const S=SERVICES[it.service]||SERVICES.Other;
+  const used=entriesFor(it.id).length;
+  return `<div class="card" data-i="${i}"><div class="sec-head"><h3>${S.label}</h3>${used?'<span class="hint">Has times</span>':`<button class="link small" data-rm="${i}">Remove</button>`}</div>
+  ${S.hint?`<p class="hint" style="margin-top:6px">${esc(S.hint)}</p>`:''}<div class="row" style="margin-top:10px">${S.fields.map(f=>f.o?(()=>{const v=it.options[f.k]||'',cu=v&&!f.o.includes(v);return `<label>${f.l}<select data-k="${f.k}"><option value="">Choose</option>${f.o.map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}<option value="__own" ${cu?'selected':''}>Type your own</option></select><input data-own="${f.k}" maxlength="60" placeholder="Type it here" value="${cu?esc(v):''}" style="margin-top:6px;${cu?'':'display:none'}"></label>`})()
+   :`<label>${f.l}<input data-k="${f.k}" ${f.t==='number'?'type="number" inputmode="numeric" min="0"':''} placeholder="${esc(f.ph||'')}" value="${esc(it.options[f.k]||'')}" maxlength="60"></label>`).join('')}
+  ${S.layered?'':`<label>How many ${S.parts.toLowerCase()}s?<select data-parts>${Array.from({length:12},(_,n)=>`<option ${it.parts===n+1?'selected':''}>${n+1}</option>`).join('')}</select></label>`}</div>
+  ${S.layered?layerRows(it,i):''}
+  <div style="margin-top:10px"><div class="hint" style="margin-bottom:6px">Stages to time</div><div class="stagebox">${STAGES.concat(it.stages.filter(s=>!STAGES.includes(s))).map(s=>`<label class="chk"><input type="checkbox" data-st="${esc(s)}" ${it.stages.includes(s)?'checked':''}>${esc(s)}</label>`).join('')}</div>
+  <div class="row" style="margin-top:6px;align-items:flex-end"><label>Add your own stage<input data-newst maxlength="30" placeholder="e.g. Hand sew, Unpick"></label><button class="ghost small" type="button" data-addst="${i}" style="flex:0 0 auto">Add stage</button></div></div>
+  <label style="margin-top:10px">Notes<textarea data-notes maxlength="600" placeholder="Anything the next person should know">${esc(it.notes||'')}</textarea></label></div>`}).join('');
+ el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{readItems();d.items.splice(+b.dataset.rm,1);drawItems()});
+ el.querySelectorAll('[data-addl]').forEach(b=>b.onclick=()=>{readItems();const it=d.items[+b.dataset.addl];if(it.layers.length>=12){toast('12 layers is the most');return}const sec=SERVICES[it.service].layered.second;it.layers.push({name:'',finish:(sec&&sec.def)||''});it.parts=it.layers.length;drawItems()});
+ el.querySelectorAll('[data-rml]').forEach(b=>b.onclick=()=>{readItems();const [i,j]=b.dataset.rml.split('|').map(Number),it=d.items[i];it.layers.splice(j,1);it.parts=it.layers.length;drawItems()});
+ el.querySelectorAll('select[data-k],select[data-ln],select[data-lf]').forEach(x=>x.onchange=()=>{const o=x.parentNode.querySelector('[data-own]');if(o){o.style.display=x.value==='__own'?'':'none';if(x.value==='__own')o.focus()}});
+ el.querySelectorAll('[data-addst]').forEach(b=>b.onclick=()=>{readItems();const c=b.closest('.card'),v=c.querySelector('[data-newst]').value.trim().slice(0,30),it=d.items[+b.dataset.addst];
+  if(v&&!it.stages.some(s=>s.toLowerCase()===v.toLowerCase()))it.stages.push(v);drawItems()})}
+
+function layerRows(it,i){
+ const Y=SERVICES[it.service].layered,sec=Y.second;
+ if(!Array.isArray(it.layers)){
+  // a job saved before layers had names: keep the same number of rows so its times stay put
+  it.layers=Array.from({length:it.parts||1},()=>({name:'',finish:''}));
+  if(it.options&&it.options.layer){const v=it.options.layer;it.layers[0].name=LAYER_ALIAS[v]||v;delete it.options.layer}
+  if(it.options&&it.options.style){it.layers[0].finish=it.options.style;delete it.options.style}}
+ return `<div style="margin-top:12px"><div class="hint" style="margin-bottom:6px">Layers, outside to inside.${Y.mainUsesAbove?' The main layer uses the hem details above. Name each layer under it and say how it is finished.':' Name each one so the times make sense later.'}</div>
+ ${it.layers.map((L,j)=>`<div class="lrow" data-l="${j}" style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><div class="row" style="align-items:flex-end">
+  <label>Layer ${j+1}${ownSel('data-ln',LAYER_TYPES,L.name||'')}</label>
+  ${!sec?'':j===0&&Y.mainUsesAbove?'<p class="hint" style="flex:1 1 150px;margin:0 0 12px">Finish: the hem type above</p>':`<label>${esc(sec.l)}${ownSel('data-lf',sec.o,L.finish||'')}</label>`}
+  ${it.layers.length>1&&!layerLocked(it,j)?`<button class="link small" type="button" data-rml="${i}|${j}" style="flex:0 0 auto;margin-bottom:10px">Remove</button>`:''}</div></div>`).join('')}
+ <div class="btns" style="margin-top:8px"><button class="ghost small" type="button" data-addl="${i}">Add a layer</button></div></div>`}
+
+function readItems(){
+ const d=editing;$('items').querySelectorAll('.card[data-i]').forEach(c=>{const it=d.items[+c.dataset.i];
+  c.querySelectorAll('[data-k]').forEach(x=>{let v=x.value.trim();if(v==='__own'){const o=x.parentNode.querySelector('[data-own]');v=o?o.value.trim():''}if(v)it.options[x.dataset.k]=v;else delete it.options[x.dataset.k]});
+  const ps=c.querySelector('[data-parts]');
+  if(ps)it.parts=+ps.value;
+  else{it.layers=[...c.querySelectorAll('.lrow')].map(r=>{const n=r.querySelector('[data-ln]'),f=r.querySelector('[data-lf]');return {name:n?ownVal(n):'',finish:f?ownVal(f):''}});if(!it.layers.length)it.layers=[{name:'',finish:''}];it.parts=it.layers.length}
+  it.stages=[...c.querySelectorAll('[data-st]')].filter(x=>x.checked).map(x=>x.dataset.st);
+  const nv=c.querySelector('[data-newst]').value.trim().slice(0,30);if(nv&&!it.stages.some(s=>s.toLowerCase()===nv.toLowerCase()))it.stages.push(nv);
+  it.notes=c.querySelector('[data-notes]').value.trim()})}
+
+// ---------- job ----------
+function remember(c){recent=[c,...recent.filter(x=>x!==c)].slice(0,30);store.set('recent',recent)}
+function entriesFor(item){return job?job.entries.filter(e=>e.item===item):[]}
+// layers timed together share one id pattern: g<group>n<count>x<random>. The time is split evenly between them.
+const grpN=e=>{const m=/^g[a-z0-9]{6}n(\d+)x/.exec(e.id||'');return m?Math.max(1,+m[1]):1};
+const grpId=e=>{const m=/^(g[a-z0-9]{6})n\d+x/.exec(e.id||'');return m?m[1]:''};
+function dur(e){return e.end==null?(now()-e.start)/grpN(e):e.end-e.start}
+function myActive(){return job?job.entries.find(e=>e.end==null&&e.person===me):null}
+function myActives(){return job?job.entries.filter(e=>e.end==null&&e.person===me):[]}
+function iAmOn(it,p,s){return myActives().some(a=>a.kind!=='fitting'&&a.item===it.id&&a.part===p&&a.stage===s)}
+
+async function adoptStudio(code){
+ // a job always knows its studio: use it to put this phone back in the right studio
+ if(!code||(studio&&studio.code===code&&studios.some(x=>x.code===code)))return;
+ let name=(studios.find(x=>x.code===code)||{}).name;
+ if(!name){try{name=(await api('GET','/studios/'+code)).name}catch(e){return}}
+ const s={code,name};keepStudio(s);
+ if(!studio){studio=s;store.set('studio',studio);toast('Back in '+name)}}
+async function openJob(c){
+ if(!job||job.code!==c){app.innerHTML='<p class="empty" style="margin-top:30px">Opening job...</p>'}
+ try{job=await api('GET','/jobs/'+c);applyQueue();remember(c);adoptStudio(job.studio);setSync(true,queue.length?queue.length+' waiting to save':'Saved')}
+ catch(e){job=null;nowbar();app.innerHTML=`<h1>Job not found</h1><p class="sub">${e.status===404?'Check the job code and try again.':'Could not reach the cloud. Check your signal.'}</p><button class="ghost" onclick="go('#/')">Back to jobs</button>`;if(e.status!==404)setSync(false,'Offline');return}
+ viewJob();
+ pollT=setInterval(refresh,6000)}
+
+function applyQueue(){
+ // keep this phone's unsent changes on screen until they reach the cloud
+ queue.forEach(q=>{const m=q.path.match(/^\/jobs\/([A-Z0-9]+)\/entries\/([\w-]+)$/);if(!m||m[1]!==job.code)return;
+  const i=job.entries.findIndex(e=>e.id===m[2]);
+  if(q.method==='DELETE'){if(i>=0)job.entries.splice(i,1)}
+  else{const e={id:m[2],...q.body};if(i>=0)job.entries[i]=e;else job.entries.push(e)}})}
+
+async function refresh(){
+ if(document.hidden||!job)return;
+ try{const j=await api('GET','/jobs/'+job.code);const sameShape=JSON.stringify(j.data)===JSON.stringify(job.data)&&j.done===job.done;job=j;applyQueue();
+  setSync(!queue.length,queue.length?queue.length+' waiting to save':'Saved');
+  if(sameShape&&!document.activeElement.matches('input,textarea,select'))drawSections();else if(!sameShape)viewJob()}
+ catch(e){setSync(false,'Offline')}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){flush();refresh()}});
+
+function viewJob(){
+ const d=job.data;
+ let h=`<p style="margin:16px 0 0"><button class="link" onclick="go('#/')">&larr; All jobs</button></p>
+ <h1>${esc(d.client||'No client name')} <span class="tag">${esc(GARMENTS[garmentOf(d)].short)}</span></h1>
+ <p class="sub">Job code <b>${esc(job.code)}</b>${job.done?' · Marked done':''} · Timing as <b>${esc(me)}</b> <button class="link" id="chname">change</button></p>
+ <div class="btns" style="margin-bottom:14px"><button class="ghost small" id="share">Share this job</button><button class="ghost small" id="edit">Edit sections</button><button class="ghost small" id="csv">Download times</button></div>
+ <div id="warn"></div><div id="people"></div>
+ <div class="card"><h3>Which sew are you on?</h3><p class="hint">Pick this when you start. Every time you record on this job goes against it, across all sections, until you change it.</p><div class="chips" id="rounds" style="margin-top:10px"></div></div>
+ ${d.fittings!==false?`<div class="card"><h3>Fittings</h3><p class="hint">Tap the fitting you are doing to start timing it. Tap again to stop.</p><div class="fit" id="fits" style="margin-top:10px"></div></div>`:''}
+ <div id="sections"></div>
+ <div class="btns" style="margin-top:10px"><button class="${job.done?'ghost':'pink'}" id="done">${job.done?'Reopen job':'Mark job done'}</button></div>`;
+ app.innerHTML=h;
+ $('chname').onclick=()=>{const v=prompt('Your first name',me);if(v&&v.trim()){me=v.trim();store.set('me',me);viewJob()}};
+ $('share').onclick=()=>shareLink(base()+'#/job/'+job.code,'Sewing job: '+(d.client||job.code),'Job link copied');
+ $('edit').onclick=()=>go('#/edit');
+ $('csv').onclick=()=>csvJobs([job],'sewing-times-'+(d.client||job.code));
+ $('done').onclick=async()=>{const want=!job.done;const a=myActive();if(want&&a)stopMine();job.done=want;
+  try{await api('PUT','/jobs/'+job.code,{done:want})}catch(e){enqueue('PUT','/jobs/'+job.code,{done:want})}
+  if(want){toast('Job marked done');go('#/')}else viewJob()};
+ drawSections()}
+
+function cellMs(it,p,s,r){r=r===undefined?curRound():r;let t=0;job.entries.forEach(e=>{if(e.kind!=='fitting'&&e.item===it.id&&e.stage===s&&(e.part===p||e.part===-1)&&(r===null||rnd(e)===r)){t+=e.part===-1?dur(e)/it.parts:dur(e)}});return t}
+function batchMs(it,s){return job.entries.filter(e=>e.kind!=='fitting'&&e.item===it.id&&e.stage===s&&e.part===-1).reduce((n,e)=>n+dur(e),0)}
+function runningAt(it,p,s){return job.entries.filter(e=>e.end==null&&e.kind!=='fitting'&&e.item===it.id&&e.stage===s&&e.part===p&&rnd(e)===curRound())}
+
+function drawSections(){
+ if(!job||!$('sections'))return;
+ const d=job.data,a=myActive();
+ drawPeople();
+ drawRounds();
+ drawWarn();
+ // fittings
+ if($('fits'))$('fits').innerHTML=FITS.map(f=>{const t=job.entries.filter(e=>e.kind==='fitting'&&e.stage===f).reduce((n,e)=>n+dur(e),0);const on=a&&a.kind==='fitting'&&a.stage===f;
+  return `<button class="${on?'on':''}" data-fit="${f}">${f}<small data-fitt="${f}">${fmt(t)}</small></button>`}).join('');
+ // sections
+ const mine=mineOnly[job.code];
+ $('sections').innerHTML=d.items.length?d.items.map(it=>{
+  const isMine=mine===it.id,hide=(mine&&!isMine)||it.done;
+  const opt=optSummary(it);
+  let g='';
+  if(!hide){
+   g+='<div class="gridwrap"><table class="grid"><tr><th></th>'+it.stages.map(s=>`<th>${esc(s)}</th>`).join('')+'<th>Total</th></tr>';
+   if(it.parts>1)g+='<tr><th></th>'+it.stages.map(s=>{const on=a&&a.item===it.id&&a.part===-1&&a.stage===s;return `<td><button class="batch ${on?'on':''}" data-it="${it.id}" data-p="-1" data-s="${esc(s)}">All at once</button></td>`}).join('')+'<td></td></tr>';
+   for(let p=0;p<it.parts;p++){
+    g+=`<tr><th class="layer">${partHead(it,p)}</th>`+it.stages.map(s=>{const on=iAmOn(it,p,s);const oth=runningAt(it,p,s).filter(e=>e.person!==me);
+     return `<td><button class="cell ${on?'on':''} ${oth.length&&!on?'other':''}" data-it="${it.id}" data-p="${p}" data-s="${esc(s)}"><span data-ms>${fmt(cellMs(it,p,s))}</span>${oth.length?`<small>${esc(oth.map(e=>e.person).join(', '))}</small>`:''}</button></td>`}).join('')+
+     `<td class="tot" data-row="${it.id}|${p}">${fmt(it.stages.reduce((n,s)=>n+cellMs(it,p,s),0))}</td></tr>`}
+   if(it.parts>1)g+=`<tr><th class="layer">All ${(SERVICES[it.service]||SERVICES.Other).parts.toLowerCase()}s</th>`+it.stages.map(s=>`<td class="tot">${fmt(Array.from({length:it.parts},(_,p)=>cellMs(it,p,s)).reduce((x,y)=>x+y,0))}</td>`).join('')+`<td class="tot">${fmt(secMs(it,curRound()))}</td></tr>`;
+   g+='</table></div>';
+   const es=entriesFor(it.id).slice().sort((x,y)=>y.start-x.start);
+   g+=`<div class="btns" style="margin-top:8px">${it.parts>1?`<button class="ghost small" data-together="${it.id}">Time layers together</button>`:''}<button class="ghost small" data-addtime="${it.id}">Add a time</button></div>`;
+   if(es.length)g+=`<details><summary>Who did what (${es.length})</summary><table class="log"><tr><th>Who</th><th>What</th><th class="r">Time</th><th></th></tr>${es.map(e=>`<tr><td>${esc(e.person)}</td><td>${esc(RL(rnd(e)))}: ${esc(partName(it,e.part))}, ${esc(e.stage)}<div class="hint">${new Date(e.start).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'})}</div></td><td class="r">${e.end==null?'<span class="live-dot"></span>':''}${fmt(dur(e))}</td><td class="r"><button class="link small" data-edit="${e.id}">Edit</button> <button class="link small" data-del="${e.id}">Delete</button></td></tr>`).join('')}</table></details>`;
+  }
+  return `<div class="card"><div class="sec-head"><div><h3>${esc(itemName(it))}${isMine?'<span class="mine-tag">My section</span>':''}${it.done?'<span class="mine-tag" style="background:var(--ok)">Done</span>':''}</h3>
+  <div class="meta">${it.parts>1?it.parts+' '+(SERVICES[it.service]||SERVICES.Other).parts.toLowerCase()+'s':'1 '+(SERVICES[it.service]||SERVICES.Other).parts.toLowerCase()}${opt?' · '+esc(opt):''}</div>${roundLine(it)?`<div class="meta" style="color:var(--plum)">${roundLine(it)}</div>`:''}</div>
+  <div style="text-align:right"><div class="tot">${fmt(secMs(it))}</div>${it.done?'':`<button class="link small" data-mine="${it.id}">${isMine?'Show all sections':hide?'Switch to this one':'This is my section'}</button><br>`}<button class="link small" data-secdone="${it.id}">${it.done?'Reopen section':'Mark section done'}</button></div></div>
+  ${it.notes&&!hide?`<div class="notes">${esc(it.notes)}</div>`:''}${g}</div>`}).join(''):'<p class="empty">No sections on this job yet. Tap <b>Edit sections</b> to add some.</p>';
+ app.querySelectorAll('[data-fit]').forEach(b=>b.onclick=()=>toggle({kind:'fitting',item:'',part:-1,stage:b.dataset.fit}));
+ app.querySelectorAll('.cell,.batch').forEach(b=>b.onclick=()=>toggle({kind:'work',item:b.dataset.it,part:+b.dataset.p,stage:b.dataset.s}));
+ app.querySelectorAll('[data-mine]').forEach(b=>b.onclick=()=>{const id=b.dataset.mine;mineOnly[job.code]=mineOnly[job.code]===id?null:id;store.set('mine',mineOnly);drawSections()});
+ app.querySelectorAll('[data-secdone]').forEach(b=>b.onclick=()=>secDone(b.dataset.secdone));
+ app.querySelectorAll('[data-together]').forEach(b=>b.onclick=()=>togetherForm(job.data.items.find(i=>i.id===b.dataset.together)));
+ app.querySelectorAll('[data-addtime]').forEach(b=>b.onclick=()=>addTimeForm(job.data.items.find(i=>i.id===b.dataset.addtime)));
+ app.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editForm(job.entries.find(e=>e.id===b.dataset.edit)));
+ app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sure?';return}delEntry(b.dataset.del)});
+ nowbar()}
+async function secDone(id){
+ const it=job.data.items.find(i=>i.id===id);if(!it)return;
+ const a=myActive();if(!it.done&&a&&a.item===id)stopMine();
+ if(it.done)delete it.done;else it.done=1;
+ if(it.done&&mineOnly[job.code]===id){mineOnly[job.code]=null;store.set('mine',mineOnly)}
+ drawSections();
+ try{const j=await api('GET','/jobs/'+job.code);const f=j.data.items.find(i=>i.id===id);if(f){if(it.done)f.done=1;else delete f.done}await api('PUT','/jobs/'+job.code,{data:j.data});job.data=j.data}
+ catch(e){enqueue('PUT','/jobs/'+job.code,{data:job.data})}
+ toast(it.done?'Section marked done':'Section reopened')}
+function drawPeople(){
+ const d=job.data;
+ const per={};job.entries.forEach(e=>{per[e.person||'Someone']=(per[e.person||'Someone']||0)+dur(e)});
+ const total=Object.values(per).reduce((n,v)=>n+v,0);
+ const running=job.entries.filter(e=>e.end==null&&e.person!==me);
+ $('people').innerHTML=`<div class="card"><div class="sec-head"><h3>Job total</h3><div class="tot" style="font-size:18px">${fmt(total)}</div></div>
+ ${Object.keys(per).length?`<div class="people" style="margin-top:6px">${Object.entries(per).map(([n,v])=>`<span>${esc(n)} <b>${fmt(v)}</b></span>`).join('')}</div>`:'<p class="hint" style="margin-top:4px">No times yet.</p>'}
+ ${running.length?`<p class="hint" style="margin-top:6px"><span class="live-dot"></span>${running.map(e=>esc(e.person)+' on '+esc(e.kind==='fitting'?e.stage+' fitting':itemName(d.items.find(i=>i.id===e.item))+', '+RL(rnd(e)).toLowerCase()+', '+e.stage)).join(', ')}</p>`:''}</div>`;
+}
+function secMs(it,r){r=r===undefined?null:r;let t=0;for(let p=0;p<it.parts;p++)it.stages.forEach(s=>t+=cellMs(it,p,s,r));return t}
+function roundLine(it){const b=ROUND_ORDER.map(r=>[r,secMs(it,r)]).filter(x=>x[1]>0);return b.length?b.map(([r,v])=>esc(RL(r))+' '+fmt(v)).join(' · '):''}
+function drawRounds(){const el=$('rounds');if(!el)return;const c=curRound();el.innerHTML=ROUND_ORDER.map(r=>`<button class="chip ${r===c?'on':''}" data-round="${esc(r)}">${esc(RL(r))}</button>`).join('');el.querySelectorAll('[data-round]').forEach(b=>b.onclick=()=>{rounds[job.code]=b.dataset.round;store.set('rounds',rounds);drawSections()})}
+
+// ---------- timing ----------
+function putEntry(e){const {id,...b}=e;enqueue('PUT','/jobs/'+job.code+'/entries/'+id,b)}
+function stopMine(){const all=myActives();if(!all.length)return null;const t=now();all.forEach(a=>{a.end=Math.max(a.start+1,Math.round(a.start+(t-a.start)/grpN(a)));putEntry(a)});return all[0]}
+function togetherForm(it){
+ if(job.done){toast('This job is marked done. Reopen it to keep timing.');return}
+ const S=SERVICES[it.service]||SERVICES.Other;
+ openModal(`<h3>Time ${esc(S.parts.toLowerCase())}s together</h3><p class="hint">Tick the ${esc(S.parts.toLowerCase())}s you are doing at the same time. One timer runs and the time is shared evenly between them.</p>
+ <div style="display:flex;flex-direction:column;gap:8px">${Array.from({length:it.parts},(_,p)=>`<label class="chk"><input type="checkbox" data-tp="${p}">${esc(partName(it,p))}</label>`).join('')}</div>
+ <label>Stage<select id="m-stage">${it.stages.map(s=>`<option>${esc(s)}</option>`).join('')}</select></label>
+ <p class="hint">Round: ${esc(RL(curRound()))}</p>`,()=>{
+  const ps=[...document.querySelectorAll('[data-tp]')].filter(x=>x.checked).map(x=>+x.dataset.tp);
+  if(ps.length<2)return 'Tick at least two.';
+  stopMine();
+  const g='g'+rid(6),st=now(),stage=$('m-stage').value;
+  ps.forEach(p=>{const e={id:g+'n'+ps.length+'x'+rid(8),kind:'work',item:it.id,part:p,stage,round:curRound(),person:me,start:st,end:null};job.entries.push(e);putEntry(e)});
+  store.set('activeJob',job.code);toast('Timing '+ps.length+' together');return ''});
+ $('msave').textContent='Start timing'}
+function toggle(t){
+ if(job.done){toast('This job is marked done. Reopen it to keep timing.');return}
+ const a=myActive();
+ const same=myActives().some(a=>a.kind===t.kind&&a.item===t.item&&a.part===t.part&&a.stage===t.stage&&(t.kind==='fitting'||rnd(a)===curRound()));
+ stopMine();
+ if(!same){store.set('activeJob',job.code);const e={id:rid(),kind:t.kind,item:t.item,part:t.part,stage:t.stage,round:t.kind==='fitting'?'':curRound(),person:me,start:now(),end:null};job.entries.push(e);putEntry(e)}
+ drawSections()}
+function nextPart(){
+ const a=myActive();if(!a||a.kind==='fitting'||a.part<0)return;const it=job.data.items.find(i=>i.id===a.item);if(!it)return;
+ stopMine();if(a.part+1<it.parts){const e={id:rid(),kind:'work',item:a.item,part:a.part+1,stage:a.stage,round:a.round||'',person:me,start:now(),end:null};job.entries.push(e);putEntry(e)}
+ drawSections()}
+const FORGOT_MS=2*60*60*1000;
+let warned=store.get('warned',{});
+function pad(n){return String(n).padStart(2,'0')}
+function localDT(ms){const d=new Date(ms);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+function closeModal(){$('modal').hidden=true;$('modalbox').innerHTML=''}
+$('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+function openModal(html,onSave){$('modalbox').innerHTML=html+'<p class="err" id="merr"></p><div class="btns"><button class="go" id="msave">Save</button><button class="ghost" id="mcancel">Cancel</button></div>';$('modal').hidden=false;wireWho();$('mcancel').onclick=closeModal;$('msave').onclick=()=>{const m=onSave();if(m){$('merr').textContent=m;return}closeModal();drawSections()}}
+function whatLabel(e){if(e.kind==='fitting')return e.stage+' fitting';const it=job.data.items.find(i=>i.id===e.item);return itemName(it)+' · '+RL(rnd(e))+' · '+(it?partName(it,e.part):'')+' · '+e.stage}
+function jobPeople(){const set=new Set();if(me)set.add(me);(job?job.entries:[]).forEach(e=>{if(e.person)set.add(e.person)});store.get('people',[]).forEach(n=>set.add(n));return [...set]}
+function whoField(val){const ps=jobPeople();if(val&&!ps.includes(val))ps.push(val);
+ return `<label>Who did it<select id="m-whosel">${ps.map(n=>`<option ${n===val?'selected':''}>${esc(n)}</option>`).join('')}<option value="__other">Someone else...</option></select><input id="m-who" maxlength="30" placeholder="Their name" style="margin-top:6px" hidden></label>`}
+function wireWho(){const sel=$('m-whosel');if(!sel)return;sel.onchange=()=>{const o=sel.value==='__other';$('m-who').hidden=!o;if(o)$('m-who').focus()}}
+function whoVal(){const sel=$('m-whosel');if(!sel)return me;if(sel.value!=='__other')return sel.value;const v=$('m-who').value.trim();if(v){const l=store.get('people',[]);if(!l.includes(v)){l.push(v);store.set('people',l.slice(-20))}}return v||me}
+function addTimeForm(it){
+ const S=SERVICES[it.service]||SERVICES.Other;
+ const parts=Array.from({length:it.parts},(_,p)=>`<option value="${p}">${esc(partName(it,p))}</option>`).join('')+(it.parts>1?`<option value="-1">${esc(partName(it,-1))}</option>`:'');
+ openModal(`<h3>Add a time to ${esc(itemName(it))}</h3><p class="hint">For work someone forgot to time. Pick who did it, so it counts as their time.</p>
+ <div class="row"><label>${esc(S.parts)}<select id="m-part">${parts}</select></label><label>Stage<select id="m-stage">${it.stages.map(s=>`<option>${esc(s)}</option>`).join('')}</select></label></div>
+ <div class="row"><label>Round<select id="m-round">${ROUND_ORDER.map(r=>`<option value="${esc(r)}" ${r===curRound()?'selected':''}>${esc(RL(r))}</option>`).join('')}</select></label>${whoField(me)}</div>
+ <div class="row"><label>Minutes<input id="m-min" type="number" inputmode="decimal" min="1" step="1" placeholder="e.g. 25"></label><label>When it finished<input id="m-end" type="datetime-local" value="${localDT(now())}"></label></div>`,()=>{
+  const m=parseFloat($('m-min').value);if(!(m>0))return 'Type how many minutes it took.';
+  const end=new Date($('m-end').value).getTime();if(!end)return 'Pick when it finished.';
+  if(end>now()+60000)return 'That finish time is in the future.';
+  const e={id:rid(),kind:'work',item:it.id,part:+$('m-part').value,stage:$('m-stage').value,round:$('m-round').value,person:whoVal(),start:Math.round(end-m*60000),end:end,manual:1};
+  job.entries.push(e);putEntry(e);toast('Time added');return ''})}
+function editForm(e){
+ if(!e)return;const running=e.end==null;
+ if(running){
+ openModal(`<h3>Stop this timer at the right time</h3><p class="hint">${esc(e.person)}: ${esc(whatLabel(e))}<br>Started ${esc(new Date(e.start).toLocaleString([], {weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}</p>
+ <label>When did you actually stop?<input id="m-end" type="datetime-local" value="${localDT(now())}"></label><p class="hint">Or type the minutes it really took:</p>
+ <label>Minutes<input id="m-min" type="number" inputmode="decimal" min="1" step="1" placeholder="e.g. 25"></label>`,()=>{
+  const m=parseFloat($('m-min').value);let end;
+  if(m>0)end=e.start+Math.round(m*60000);
+  else{end=new Date($('m-end').value).getTime();if(!end)return 'Pick a stop time or type the minutes.'}
+  if(end<=e.start)return 'That is before the timer started.';
+  if(end>now()+60000)return 'That is in the future.';
+  e.end=end;putEntry(e);toast('Time fixed');return ''});return}
+ const fit=e.kind==='fitting';const it=fit?null:job.data.items.find(i=>i.id===e.item);
+ let what='';
+ if(fit)what=`<div class="row"><label>Fitting<select id="m-stage">${FITS.map(f=>`<option ${f===e.stage?'selected':''}>${esc(f)}</option>`).join('')}</select></label></div>`;
+ else if(it){const S=SERVICES[it.service]||SERVICES.Other;
+  const parts=Array.from({length:it.parts},(_,p)=>`<option value="${p}" ${p===e.part?'selected':''}>${esc(partName(it,p))}</option>`).join('')+(it.parts>1||e.part===-1?`<option value="-1" ${e.part===-1?'selected':''}>${esc(partName(it,-1))}</option>`:'');
+  const stages=it.stages.includes(e.stage)?it.stages:[...it.stages,e.stage];
+  what=`<div class="row"><label>${esc(S.parts)}<select id="m-part">${parts}</select></label><label>Stage<select id="m-stage">${stages.map(s=>`<option ${s===e.stage?'selected':''}>${esc(s)}</option>`).join('')}</select></label></div>
+  <div class="row"><label>Round<select id="m-round">${ROUND_ORDER.map(r=>`<option value="${esc(r)}" ${r===rnd(e)?'selected':''}>${esc(RL(r))}</option>`).join('')}</select></label></div>`}
+ openModal(`<h3>Fix this time</h3><p class="hint">${esc(fit?e.stage+' fitting':itemName(it))}, started ${esc(new Date(e.start).toLocaleString([], {weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}. Change anything that was picked wrong.</p>
+ ${what}<div class="row">${whoField(e.person||me)}<label>Minutes<input id="m-min" type="number" inputmode="decimal" min="1" step="1" value="${Math.max(1,Math.round(dur(e)/60000))}"></label></div>`,()=>{
+  const m=parseFloat($('m-min').value);if(!(m>0))return 'Type how many minutes it took.';
+  const end=e.start+Math.round(m*60000);if(end>now()+60000)return 'That is in the future. Check the minutes.';
+  e.end=end;e.person=whoVal();if($('m-stage'))e.stage=$('m-stage').value;
+  if($('m-part'))e.part=+$('m-part').value;if($('m-round'))e.round=$('m-round').value;
+  putEntry(e);toast('Time fixed');return ''})}
+function drawWarn(){
+ const el=$('warn');if(!el)return;const a=myActive();
+ if(!a||dur(a)<FORGOT_MS||warned[a.id]){el.innerHTML='';return}
+ el.innerHTML=`<div class="warn"><h3>Is this timer still going?</h3><p style="margin:6px 0 10px">Your timer on <b>${esc(whatLabel(a))}</b> has been running for <b>${fmt(dur(a))}</b>. If you forgot to stop it, set the real finish time.</p><div class="btns"><button class="go small" id="wfix">Fix the time</button><button class="ghost small" id="wkeep">Yes, still going</button></div></div>`;
+ $('wfix').onclick=()=>editForm(a);
+ $('wkeep').onclick=()=>{warned[a.id]=1;store.set('warned',warned);drawWarn()}}
+function delEntry(id){const i=job.entries.findIndex(e=>e.id===id);if(i<0)return;job.entries.splice(i,1);enqueue('DELETE','/jobs/'+job.code+'/entries/'+id);drawSections()}
+$('nowstop').onclick=()=>{stopMine();drawSections()};
+$('nownext').onclick=nextPart;
+
+function nowbar(){
+ const a=job&&myActive();
+ $('nowbar').hidden=!a;if(!a)return;
+ const it=a.kind==='fitting'?null:job.data.items.find(i=>i.id===a.item);
+ const grp=grpId(a)?myActives().filter(x=>grpId(x)===grpId(a)):[a];
+ $('nowwhat').textContent=a.kind==='fitting'?a.stage+' fitting':itemName(it)+' · '+RL(rnd(a))+' · '+(it?grp.map(x=>partName(it,x.part)).join(' + '):'')+' · '+a.stage;
+ $('nowclock').textContent=fmt(dur(a));
+ $('nownext').hidden=!(it&&a.part>=0&&a.part+1<it.parts&&grp.length===1)}
+
+function tick(){
+ if(!job||!$('sections'))return;
+ const a=myActive();if(a)$('nowclock').textContent=fmt(now()-a.start);
+ if(!job.entries.some(e=>e.end==null))return;
+ drawPeople();
+ if($('warn')&&!$('warn').innerHTML&&a&&dur(a)>=FORGOT_MS)drawWarn();
+ if(!$('warn').innerHTML)drawWarn();
+ app.querySelectorAll('.cell').forEach(b=>{const it=job.data.items.find(i=>i.id===b.dataset.it);if(it)b.querySelector('[data-ms]').textContent=fmt(cellMs(it,+b.dataset.p,b.dataset.s))});
+ app.querySelectorAll('[data-fitt]').forEach(s=>{const f=s.dataset.fitt;s.textContent=fmt(job.entries.filter(e=>e.kind==='fitting'&&e.stage===f).reduce((n,e)=>n+dur(e),0))});
+ app.querySelectorAll('[data-row]').forEach(td=>{const [id,p]=td.dataset.row.split('|');const it=job.data.items.find(i=>i.id===id);if(it)td.textContent=fmt(it.stages.reduce((n,s)=>n+cellMs(it,+p,s),0))})}
+setInterval(tick,500);
+
+// ---------- spreadsheets ----------
+function q(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
+function download(name,lines){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));a.download=name.replace(/[^\w-]+/g,'-')+'.csv';document.body.appendChild(a);a.click();a.remove()}
+function csvLines(jobs){
+ const L=['Date,Job code,Client,Section,Details,Notes,Round,Layer or piece,Stage,Who,Minutes,Started'];
+ jobs.forEach(j=>{const d=j.data||{};j.entries.slice().sort((x,y)=>x.start-y.start).forEach(e=>{
+  const it=(d.items||[]).find(i=>i.id===e.item);const fit=e.kind==='fitting';
+  L.push([new Date(e.start).toISOString().slice(0,10),j.code,d.client,fit?'Fitting':itemName(it),fit?'':it?optSummary(it):'',fit?'':it?it.notes:'',fit?'Fitting':RL(rnd(e)),fit?'':it?partName(it,e.part):'',e.stage,e.person,mins(dur(e)),new Date(e.start).toLocaleString()].map(q).join(','))})});
+ return L}
+function csvJobs(jobs,name){download(name,csvLines(jobs))}
+async function csvStudio(){try{const r=await api('GET','/studios/'+studio.code+'/export');csvJobs(r.jobs,'sewing-times-'+r.name)}catch(e){toast('Could not reach the cloud. Try again in a moment.')}}
+
+// ---------- jobs saved by the old (phone only) version ----------
+function oldLocal(){try{return (JSON.parse(localStorage.getItem('bsr-stopwatch-v2')||'{}').history)||[]}catch(e){return[]}}
+function csvOld(old){const L=['Date,Client,Job,Layer,Stage,Minutes'];
+ old.forEach(j=>j.rows.forEach(r=>j.stages.forEach((s,i)=>L.push([j.date,j.client,j.title,r.name,s,r.stages[i]].map(q).join(',')))));
+ download('sewing-times-saved-on-this-phone',L)}
+
+route();flush();
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+</script>
+</body>
+</html>
