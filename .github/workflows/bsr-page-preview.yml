@@ -1,0 +1,17 @@
+name: Deploy BSR page preview
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['previews/bsr-get-a-website/**', '.github/workflows/bsr-page-preview.yml']
+  workflow_dispatch:
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          npx --yes wrangler@3 pages project create bsr-website-page-preview --production-branch main 2>&1 | tail -3
+          npx --yes wrangler@3 pages deploy previews/bsr-get-a-website --project-name bsr-website-page-preview --branch main --commit-dirty=true 2>&1 | tail -6
