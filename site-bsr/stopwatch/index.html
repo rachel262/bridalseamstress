@@ -220,8 +220,7 @@ function route(){
  if(h[0]==='studio'&&h[1]){joinStudio(h[1]);return}
  if(!me){viewName();return}
  if(h[0]==='job'&&h[1]){openJob(h[1].toUpperCase());return}
- if(h[0]==='import'){if(studio&&studioData&&!studioData.unlocked){viewUnlock(()=>go('#/import'));return}viewImport();return}
- if(h[0]==='unlock'){viewUnlock();return}
+ if(h[0]==='import'){viewImport();return}
  if(h[0]==='new'){editing={client:'',fittings:true,items:[]};viewEdit(null);return}
  if(h[0]==='edit'&&job){editing=JSON.parse(JSON.stringify(job.data));viewEdit(job.code);return}
  viewHome()}
@@ -276,18 +275,12 @@ function viewHome(){
   <p class="hint">Write this code down somewhere safe. It is the key to every job, so only share it with people you sew with.</p>
   <div class="btns"><button class="go" id="newjob">Start a new job</button><button class="ghost small" id="share">Invite someone</button><button class="ghost small" id="mylink">My own link</button></div>
   ${studios.length>1?`<p class="hint" style="margin-top:10px">Switch studio:</p><div class="btns">${studios.filter(x=>x.code!==studio.code).map(x=>`<button class="ghost small" data-open-st="${esc(x.code)}">${esc(x.name)}</button>`).join('')}</div>`:''}</div>
-  <h2>Jobs</h2><label class="sr" style="display:block;margin:0 0 10px">Search jobs<input id="jsearch" type="search" placeholder="Type a name, job code or section, e.g. harry" autocomplete="off"></label><div class="joblist" id="jobs"><p class="empty">Loading jobs...</p></div>
-  <div class="panel" id="paidbox" style="margin-top:14px"><h3>Your averages and price sheet</h3><p class="hint" id="paidhint">See what each kind of job really takes you, then turn it into a price sheet.</p><div class="btns" style="margin-top:8px"><button class="go small" id="avgbtn">Averages and price sheet</button><button class="ghost small" id="csvall">Download all times</button><button class="ghost small" id="impbtn">Add past jobs</button></div></div>
-  <div class="btns" style="margin-top:6px"><button class="link small" id="leave">Add or join another studio</button></div>`;
+  <h2>Jobs</h2><div class="joblist" id="jobs"><p class="empty">Loading jobs...</p></div>
+  <div class="btns" style="margin-top:6px"><button class="ghost small" id="impbtn">Add past jobs from a spreadsheet</button><button class="ghost small" id="csvall">Download all times (spreadsheet)</button><button class="link small" id="leave">Add or join another studio</button></div>`;
  }
- h+=`<details class="card" id="sugbox" style="margin-top:18px"><summary><b>Suggestion box</b></summary><p class="hint" style="margin-top:8px">Something you wish the stopwatch did, or something that bugs you? Tell Rachel here. Your email app opens with it ready to send.</p><label>Your idea<textarea id="sugtext" rows="4" maxlength="1500" placeholder="e.g. I'd love to..."></textarea></label><div class="btns" style="margin-top:8px"><button class="go small" id="sugsend">Send suggestion</button></div></details>`;
  if(old.length)h+=`<h2>Saved on this phone before</h2><p class="hint">${old.length} job${old.length>1?'s':''} from the old version of the stopwatch.</p><div class="btns" style="margin-top:8px"><button class="ghost small" id="oldcsv">Download them (spreadsheet)</button></div>`;
  app.innerHTML=h;
  $('chname').onclick=()=>viewName();
- $('sugsend').onclick=()=>{const t=$('sugtext').value.trim();if(!t){toast('Type your idea first');return}
-  const body=t+'\n\nFrom '+me+(studio?' ('+studio.name+')':'')+'\nPage: '+location.href;
-  location.href='mailto:rachel@customsewing.au?subject='+encodeURIComponent('Stopwatch suggestion')+'&body='+encodeURIComponent(body);
-  $('sugtext').value='';toast('Thank you! Send it from your email app.')};
  if(!studio){
   $('stnew').onclick=async()=>{const b=$('stnew');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to make a brand new studio';return}
    const n=$('stname').value.trim()||(me+"'s studio");b.disabled=true;
@@ -299,12 +292,10 @@ function viewHome(){
  }else{
   $('newjob').onclick=()=>go('#/new');
   $('share').onclick=()=>shareLink(base()+'#/studio/'+studio.code,'Join '+studio.name+' on the sewing stopwatch','Studio link copied');
-  $('csvall').onclick=()=>paid(csvStudio);
-  $('impbtn').onclick=()=>paid(()=>go('#/import'));
-  $('avgbtn').onclick=()=>paid(()=>{location.href='/tools/stopwatch-averages-q4t9wz/'});
+  $('csvall').onclick=csvStudio;
+  $('impbtn').onclick=()=>go('#/import');
   $('leave').onclick=()=>{studio=null;store.set('studio',null);viewHome()};
   $('mylink').onclick=()=>shareLink(base()+'#/me/'+studio.code+'/'+encodeURIComponent(me),'My sewing stopwatch','Your own link is copied. Bookmark it or save it in your notes. It opens '+studio.name+' as '+me+' on any phone.');
-  $('jsearch').oninput=renderJobs;
   loadStudio();
  }
  app.querySelectorAll('[data-open-st]').forEach(b=>b.onclick=()=>{const x=studios.find(y=>y.code===b.dataset.openSt);if(x){studio=x;store.set('studio',studio);keepStudio(studio);viewHome()}});
@@ -317,38 +308,13 @@ async function loadStudio(){
  catch(e){if(e.status===404){$('jobs').innerHTML='<p class="err">This studio code was not found.</p>';return}
   setSync(false,'Offline');$('jobs').innerHTML='<p class="empty">Could not load jobs. Check your signal.</p>';return}
  if(studio.name!==studioData.name){studio.name=studioData.name;store.set('studio',studio)}
- paidLook();
  const el=$('jobs');if(!el)return;
  if(!studioData.jobs.length){el.innerHTML='<p class="empty">No jobs yet. Tap <b>Start a new job</b> to set one up.</p>';return}
- renderJobs()}
-function renderJobs(){
- const el=$('jobs');if(!el||!studioData||!studioData.jobs.length)return;
- const q=(($('jsearch')||{}).value||'').trim().toLowerCase();
- const list=q?studioData.jobs.filter(j=>[j.client,j.code,...j.items.map(s=>SERVICES[s]?SERVICES[s].label:s)].join(' ').toLowerCase().includes(q)):studioData.jobs;
- if(!list.length){el.innerHTML='<p class="empty">No jobs match "'+esc(q)+'". Try part of the name, or the job code.</p>';return}
- el.innerHTML=list.map(j=>`<div class="card ${j.done?'done':''}" data-c="${esc(j.code)}"><div><h3>${j.running?'<span class="live-dot"></span>':''}${esc(j.client||'No client name')}</h3>
+ el.innerHTML=studioData.jobs.map(j=>`<div class="card ${j.done?'done':''}" data-c="${esc(j.code)}"><div><h3>${j.running?'<span class="live-dot"></span>':''}${esc(j.client||'No client name')}</h3>
  <div class="meta">${j.items.some(s=>SERVICES[s]&&SERVICES[s].grp)?'<span class="tag" style="font-size:11px">Suit</span> ':''}${esc(j.items.map(s=>SERVICES[s]?SERVICES[s].label:s).join(', ')||'No sections yet')}${j.done?' · Done':''}</div><div class="meta">${new Date(j.created).toLocaleDateString()}</div></div>
  <div class="tot">${fmt(j.ms)}</div></div>`).join('');
  el.querySelectorAll('.card').forEach(c=>c.onclick=()=>go('#/job/'+c.dataset.c))}
 
-const UNLOCK_URL='https://rachelscustomsewing.gumroad.com/l/stopwatch-averages';
-function paidLook(){const b=$('paidbox');if(!b||!studioData)return;const on=!!studioData.unlocked;
- b.querySelectorAll('button').forEach(x=>{x.textContent=x.textContent.replace(/^🔒 /,'');if(!on)x.textContent='🔒 '+x.textContent});
- $('paidhint').innerHTML=on?'Unlocked for everyone in '+esc(studio.name)+'.':'See what each kind of job really takes you, then turn it into a price sheet. <b>US$9 once</b> unlocks it for your whole studio.'}
-function paid(fn){if(studioData&&studioData.unlocked)fn();else go('#/unlock')}
-function viewUnlock(after){
- job=null;nowbar();
- app.innerHTML=`<p style="margin:16px 0 0"><button class="link" onclick="go('#/')">&larr; Back</button></p>
- <h1>Unlock your averages</h1><p class="sub">US$9, once. Everyone in ${esc(studio?studio.name:'your studio')} gets it.</p>
- <div class="panel"><h3>What you get</h3><p class="hint">Average times for every section, layer and fitting across all your jobs. A price sheet built from your own hourly rate, ready to print. Every time you've recorded as a spreadsheet. Old jobs added from a spreadsheet so your averages start full.</p>
- <div class="btns" style="margin-top:10px"><button class="go" onclick="window.open(UNLOCK_URL,'_blank','noopener')">Get your key (US$9)</button></div></div>
- <div class="panel"><h3>Already bought it?</h3><p class="hint">Your key is on your Gumroad receipt email. Paste it here once.</p>
- <label>Key<input id="ukey" autocapitalize="characters" autocomplete="off" placeholder="e.g. A1B2C3D4-E5F6A7B8-..."></label>
- <div class="btns" style="margin-top:8px"><button class="go" id="ugo">Unlock</button></div><p class="err" id="uerr"></p></div>`;
- if(!studio){$('ugo').disabled=true;$('uerr').textContent='Open your studio first, then come back here.';return}
- $('ugo').onclick=async()=>{const k=$('ukey').value.trim();if(!k){$('ukey').focus();return}$('ugo').disabled=true;$('uerr').textContent='';
-  try{await api('POST','/studios/'+studio.code+'/unlock',{key:k});if(studioData)studioData.unlocked=true;toast('Unlocked. Thank you!');if(after)after();else go('#/')}
-  catch(e){$('ugo').disabled=false;$('uerr').textContent=(e&&e.message&&!/^(Error \d|Server error)|fetch/i.test(e.message))?e.message:'Could not reach the cloud. Check your signal and try again.'}}}
 function shareLink(url,title,done){
  if(navigator.share){navigator.share({title,url}).catch(()=>{})}
  else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast(done),()=>prompt('Copy this link',url))}

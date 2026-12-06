@@ -1,0 +1,18 @@
+name: Deploy BSR site live (thebridalsewingroom.com)
+on:
+  push:
+    branches: ['claude/project-thread-w2r5ib']
+    paths: ['site-bsr/**', '.github/workflows/bsr-live-deploy.yml']
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: npx --yes wrangler@3 pages deploy site-bsr --project-name bridalsewingroom --branch main --commit-dirty=true 2>&1 | tail -6
+      - run: |
+          sleep 20
+          curl -s https://thebridalsewingroom.com/shop/get-a-website/ | grep -o "Founding offer for the first two seamstresses\|Yes, mock one up for me\|bsr-stopwatch-v[0-9]*"
+          curl -s https://thebridalsewingroom.com/stopwatch/sw.js | grep -o "bsr-stopwatch-v[0-9]*"
