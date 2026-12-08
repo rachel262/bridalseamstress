@@ -26,7 +26,9 @@ So a little preparation goes a long way. Here's what to bring to each fitting, a
 
 ### Your dress, if your seamstress isn't storing it
 
-It sounds obvious, but it happens. If the dress is still at home or at the shop, bring it in its bag, along with any spare fabric, lace or buttons that came with it.
+It sounds obvious, but it happens. If the dress is still at home or at the shop, bring it in its bag, along with any spare fabric or buttons that came with it.
+
+[Photo: dress-into-bag.jpg | alt: Seamstress easing a full satin wedding gown into its garment bag | caption: Photo: Rachel's Custom Sewing, Toowoomba]
 
 ### Your wedding shoes
 

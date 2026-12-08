@@ -33,6 +33,8 @@ A general alterations shop that shortens jeans and replaces zips may be brillian
 
 Look for someone who does bridal work every week, not once a season. Every seamstress in this directory does bridal alterations, so [choosing your city](/#cities) is a good place to start.
 
+[Photo: hand-sewing-gown.jpg | alt: Bridal seamstress hand sewing a white wedding gown at her workstation | caption: Photo: Rachel's Custom Sewing, Toowoomba]
+
 ## Check her website and reviews
 
 A few minutes of looking will tell you a lot:

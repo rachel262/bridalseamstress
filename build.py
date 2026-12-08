@@ -680,6 +680,8 @@ BLOG_PHOTOS = {  # marker file name in the draft -> (photo in data/photos, alt o
     '1. Richelle Joliffe - hem close up.png': ('blog-richelle-hem-restoration.jpg', 'Wedding dress hem before and after a tulle repair and restoration clean'),
     'Emmalee English - black gown tulle split b-a.png': ('blog-emmalee-black-gown.jpg', None),
     '3. Grace Halligan - bustle down up.png': ('blog-grace-bustle-down-up.jpg', None),
+    'hand-sewing-gown.jpg': ('blog-hand-sewing-gown.jpg', None),
+    'dress-into-bag.jpg': ('blog-dress-into-bag.jpg', None),
 }
 
 
