@@ -90,6 +90,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .bar{height:8px;background:var(--linen);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--rose)}
 .bar.full i{background:var(--rose-dk)}
+.shot{width:100%;height:auto;border:1px solid var(--sand);border-radius:6px}
 .panel .note{font-size:13px;color:var(--muted);margin:14px 0 0}
 
 /* trust strip */
@@ -241,7 +242,7 @@ footer a:hover{color:var(--rose-dk)}
 
 <div class="window">
 <div class="window-top">
-<p class="title">Inside the Toolkit (sample numbers)</p>
+<p class="title">Inside the Toolkit</p>
 <div class="tabs" role="tablist">
 <button role="tab" aria-selected="true" aria-controls="tab-pricing" id="t-pricing">Pricing Estimator</button>
 <button role="tab" aria-selected="false" aria-controls="tab-timeline" id="t-timeline">Fitting Timeline</button>
@@ -250,35 +251,16 @@ footer a:hover{color:var(--rose-dk)}
 </div>
 
 <div class="panel" id="tab-pricing" role="tabpanel" aria-labelledby="t-pricing">
-<div class="panel-head"><div><p class="small">Sample quote</p><p class="big">A-line lace and tulle gown</p></div><span class="chip">Rate: $85/hr</span></div>
-<div class="rows">
-<div><span>Alteration</span><span>Hours</span><span>Quote</span></div>
-<div><span>Three layer hem with horsehair</span><span>3.5</span><span>$297.50</span></div>
-<div><span>Take in bodice side seams</span><span>2.0</span><span>$170.00</span></div>
-<div><span>Five point French bustle</span><span>1.5</span><span>$127.50</span></div>
-<div class="total"><span>Total quote</span><span>7.0</span><span>$595.00</span></div>
+<img class="shot" src="/img/kit-estimator.jpg" alt="The Pricing Estimator sheet with a list of bridal alterations and default hours" width="483" height="405">
+<p class="note">Tick the alterations on the dress and set your rate once. Common bridal jobs come with starting hours you can change to your own.</p>
 </div>
-<p class="note">Set your hourly rate once and every bride gets priced the same way.</p>
-</div>
-
 <div class="panel" id="tab-timeline" role="tabpanel" aria-labelledby="t-timeline" hidden>
-<div class="panel-head"><div><p class="small">Wedding date</p><p class="big">Saturday 14 November</p></div><span class="chip">Worked out for you</span></div>
-<div class="dates">
-<div><p style="margin:0"><b>First fitting</b><small>8 to 10 weeks before</small></p><span>5 Sept</span></div>
-<div><p style="margin:0"><b>Second fitting, hem and bustle</b><small>4 weeks before</small></p><span>17 Oct</span></div>
-<div><p style="margin:0"><b>Final try-on and pick-up</b><small>10 days before</small></p><span>4 Nov</span></div>
+<img class="shot" src="/img/kit-timeline.jpg" alt="The Fitting Timeline Calculator sheet with wedding date, dress arrival date and fitting schedule" width="544" height="448" loading="lazy">
+<p class="note">Put in the wedding date and the date the dress arrives, and it fills in each fitting date, with a warning when it's a rush.</p>
 </div>
-<p class="note">Type the wedding date in once. No more counting weeks on a calendar while the bride waits.</p>
-</div>
-
 <div class="panel" id="tab-capacity" role="tabpanel" aria-labelledby="t-capacity" hidden>
-<div class="panel-head"><div><p class="small">Busy season</p><p class="big">Sewing hours booked</p></div><span class="chip">Limit: 24 hrs a week</span></div>
-<div class="bars">
-<div><p><span>September, 4 brides</span><span>18 of 24 hrs</span></p><div class="bar"><i style="width:75%"></i></div></div>
-<div><p><span>October, 6 brides</span><span>Full, stop booking</span></p><div class="bar full"><i style="width:100%"></i></div></div>
-<div><p><span>November, 3 brides</span><span>14 of 24 hrs</span></p><div class="bar"><i style="width:58%"></i></div></div>
-</div>
-<p class="note">See when a month is full, so you can say you're booked out before you burn out.</p>
+<img class="shot" src="/img/kit-capacity.jpg" alt="The Studio Capacity Planner sheet with fitting slots and a capacity summary" width="481" height="376" loading="lazy">
+<p class="note">Put in your fitting slots and how many brides you have now, and see how many more you can take before busy season.</p>
 </div>
 </div>
 </div></section>
@@ -297,7 +279,7 @@ footer a:hover{color:var(--rose-dk)}
 </div>
 <div class="why-list">
 <article><h3>Quote every bride the same way</h3><p>No more pulling a number out of the air while a bride watches you in the mirror. Know your real hourly rate and price hems, bustles and lace work without second guessing.</p></article>
-<article><h3>Keep your busy-season weekends</h3><p>Stop saying yes to one more dress and then sewing at 11pm on a Sunday. See your real sewing hours for each month, so you know when to close your books.</p></article>
+<article><h3>Keep your busy-season weekends</h3><p>Stop saying yes to one more dress and then sewing at 11pm on a Sunday. See how many fitting slots you have left before busy season, so you know when to close your books.</p></article>
 <article><h3>Walk into every fitting ready</h3><p>Fitting dates, measurements, bustle sketches and follow-up notes, kept where you can find them, so every appointment starts calm.</p></article>
 </div>
 </div></section>
