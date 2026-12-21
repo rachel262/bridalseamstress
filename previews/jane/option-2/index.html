@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seams Possible by Jane | Bridal alterations and t-shirt quilts, Eau Claire WI</title>
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--teal:#1c6b7a;--teal-deep:#124a55;--sky:#6fadb3;--rust:#c44a1c;--ink:#1f2d31;--linen:#f4efe6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Karla,system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:#fff}
+  img{display:block;max-width:100%;height:auto}
+  h1,h2,h3{font-family:"Josefin Sans",sans-serif;line-height:1.15;margin:0 0 .45em}
+  a{color:var(--rust)}
+  .banner{background:#222;color:#fff;font-size:14px;text-align:center;padding:8px 12px}
+  .banner a{color:#ffd2bf}
+
+  /* stitched line, like a running stitch */
+  .stitch{border:0;height:0;border-top:3px dashed var(--rust);opacity:.85;margin:0}
+
+  /* hero: teal patchwork with the badge */
+  .hero{background:
+      linear-gradient(45deg, rgba(255,255,255,.05) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.05) 75%),
+      linear-gradient(45deg, rgba(255,255,255,.05) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.05) 75%),
+      var(--teal);
+    background-size:64px 64px;background-position:0 0,32px 32px;
+    color:#fff;padding:5vh 5vw 7vh;position:relative}
+  .hero .in{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:5vw;align-items:center}
+  .hero .badge{filter:drop-shadow(0 10px 18px rgba(0,0,0,.25));transform:rotate(-4deg)}
+  .hero h1{font-size:clamp(30px,4.2vw,52px);margin-bottom:.35em}
+  .hero p{font-size:20px;max-width:34em;margin:0 0 26px;color:#e8f3f4}
+  .hero .call{display:inline-block;background:var(--rust);color:#fff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:2px;box-shadow:0 0 0 3px var(--teal),0 0 0 5px #fff3;outline:2px dashed #fff8;outline-offset:-7px}
+  .hero .where{margin-top:18px;font-size:16px;color:#cfe6e8}
+  .hero .where a{color:#fff}
+
+  /* measuring tape */
+  .tape{height:34px;background:
+      repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 48px),
+      repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 12px),
+      #f2c94c;
+    background-size:auto 16px,auto 9px,auto;background-repeat:repeat-x;background-position:0 0,0 0,0 0;border-top:2px solid #d9a92a;border-bottom:2px solid #d9a92a}
+
+  /* pinned photo wall */
+  .wall{padding:9vh 4vw 6vh;background:var(--linen)}
+  .wall .in{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:28px 34px}
+  .pin{background:#fff;padding:10px 10px 14px;box-shadow:0 6px 16px rgba(0,0,0,.14);position:relative}
+  .pin::before{content:"";position:absolute;top:-9px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--rust);box-shadow:inset -3px -3px 0 rgba(0,0,0,.2)}
+  .pin img{outline:2px dashed var(--sky);outline-offset:-8px}
+  .pin span{display:block;font-size:15px;margin-top:8px;text-align:center;color:#555}
+  .pin.a{width:290px;transform:rotate(-3deg);margin-top:22px}
+  .pin.b{width:360px;transform:rotate(1.5deg)}
+  .pin.c{width:270px;transform:rotate(3deg);margin-top:40px}
+  .pin.d{width:400px;transform:rotate(-1.5deg);margin-top:6px}
+
+  /* bridal: text beside a tall photo, prices as a tape-measured list */
+  .bridal{max-width:1150px;margin:0 auto;padding:10vh 5vw;display:grid;grid-template-columns:1.25fr 1fr;gap:6vw;align-items:start}
+  .bridal h2{font-size:clamp(28px,3vw,38px);color:var(--teal-deep)}
+  .rows{margin:26px 0;border-top:3px dashed var(--rust)}
+  .row{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:3px dashed var(--rust)}
+  .row b{font-family:"Josefin Sans",sans-serif;font-size:20px;color:var(--teal)}
+  .row em{font-style:normal;font-weight:600;white-space:nowrap}
+  .heads{background:var(--teal-deep);color:#fff;padding:20px 22px;margin-top:8px;outline:2px dashed #ffffff70;outline-offset:-8px}
+  .heads strong{color:#ffd2bf}
+  .bridal .tall{transform:rotate(1deg);box-shadow:0 8px 20px rgba(0,0,0,.15);border:10px solid #fff}
+
+  /* quilt with a sewn-in label */
+  .quilt{position:relative;min-height:88vh;background:url(../p4-tshirt-quilt.jpg) center/cover no-repeat;display:flex;align-items:flex-end;justify-content:flex-end;padding:6vh 5vw}
+  .label{background:#fff;max-width:470px;padding:30px 32px;position:relative;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+  .label::after{content:"";position:absolute;inset:8px;border:2px dashed var(--rust);pointer-events:none}
+  .label h2{color:var(--rust);font-size:30px}
+  .label p{margin:0 0 .8em}
+  .label small{display:block;color:#555;font-size:15px}
+
+  /* about Jane */
+  .jane{max-width:1100px;margin:0 auto;padding:10vh 5vw;display:grid;grid-template-columns:1fr 1.3fr;gap:6vw;align-items:center}
+  .jane img{border-radius:50% 50% 4px 4px;border:6px solid var(--sky)}
+  .jane h2{font-size:34px;color:var(--teal-deep)}
+  .jane blockquote{margin:24px 0 0;padding-left:18px;border-left:4px solid var(--rust);font-size:19px}
+  .jane cite{display:block;font-style:normal;color:#666;font-size:15px;margin-top:6px}
+
+  /* footer contact */
+  .foot{background:var(--teal-deep);color:#fff;padding:8vh 5vw 4vh;text-align:center}
+  .foot h2{font-size:clamp(26px,3vw,36px)}
+  .foot .big{font-family:"Josefin Sans",sans-serif;font-size:clamp(24px,3vw,34px);margin:10px 0}
+  .foot .big a{color:#fff;text-decoration:none;border-bottom:3px dashed var(--rust)}
+  .foot p{color:#cfe6e8}
+  .foot .small{font-size:14px;margin-top:6vh;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center}
+  .foot .small a{color:#cfe6e8}
+
+  @media (max-width:820px){
+    body{font-size:17px}
+    .hero .in,.bridal,.jane{grid-template-columns:1fr}
+    .hero .badge{max-width:230px;margin:0 auto}
+    .hero{text-align:center}
+    .pin.a,.pin.b,.pin.c,.pin.d{width:80%;margin-top:0}
+    .row{grid-template-columns:80px 1fr}
+    .row em{grid-column:2}
+    .quilt{min-height:auto;padding:46vh 4vw 4vw}
+    .jane img{max-width:300px;margin:0 auto}
+  }
+</style>
+</head>
+<body>
+<div class="banner">Design 2 of 2, made for Jane by The Bridal Sewing Room. <a href="../">See design 1</a></div>
+
+<section class="hero">
+  <div class="in">
+    <img class="badge" src="../badge.png" alt="Seams Possible by Jane logo" width="700" height="700">
+    <div>
+      <h1>Taking your sewing needs from impossible to possible</h1>
+      <p>Wedding dress alterations, everyday mending and t-shirt quilts from Jane, with 27 years at the sewing machine.</p>
+      <a class="call" href="tel:+17154974760">Call or text 715-497-4760</a>
+      <div class="where">Eau Claire, Wisconsin. Or email <a href="mailto:seamspossiblebyjane@gmail.com">seamspossiblebyjane@gmail.com</a></div>
+    </div>
+  </div>
+</section>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="wall" aria-label="Some of Jane's brides">
+  <div class="in">
+    <figure class="pin a" style="margin:0"><img src="../heather.jpg" alt="Bride in a fitted lace gown in a garden" width="595" height="881" loading="lazy"><span>A garden wedding</span></figure>
+    <figure class="pin b" style="margin:0"><img src="../back-fit.jpg" alt="Bride looking back in a fitted mermaid gown" width="934" height="1400" loading="lazy"><span>A summer wedding</span></figure>
+    <figure class="pin c" style="margin:0"><img src="../lace-ballgown.jpg" alt="Bride sitting in a lace and tulle ball gown" width="661" height="881" loading="lazy"><span>All that tulle, hemmed</span></figure>
+    <figure class="pin d" style="margin:0"><img src="../winter.jpg" alt="Bride and groom in the snow" width="991" height="609" loading="lazy"><span>A Wisconsin winter wedding</span></figure>
+  </div>
+</section>
+
+<section class="bridal">
+  <div>
+    <h2>You found the dress. Now let's make it fit like it was made for you.</h2>
+    <p>It might be something simple like a bustle, or more detailed work like redesigning part of the gown so it's uniquely yours. Your fittings are included in the price.</p>
+    <div class="rows">
+      <div class="row"><b>Hems</b><span>Depends on the layers and how full the skirt is</span><em>$40 to $225</em></div>
+      <div class="row"><b>Fit</b><span>Where it needs changing and whether it needs support</span><em>$35 to $500</em></div>
+      <div class="row"><b>Bustles</b><span>Lifts the train and suits the back of your dress</span><em>$35 to $175</em></div>
+    </div>
+    <div class="heads"><strong>Plan ahead:</strong> from March to December, bridal alterations usually need 10 weeks or more. Short on time? Call anyway and I'll see if I can fit you in.</div>
+  </div>
+  <img class="tall" src="../bridal-party.jpg" alt="Bride with her bridesmaids in emerald velvet and the groomsmen" width="1325" height="881" loading="lazy">
+</section>
+
+<section class="quilt" aria-label="T-shirt quilt">
+  <div class="label">
+    <h2>T-shirt quilts</h2>
+    <p>Team shirts, camp shirts and the tees you can't let go of, turned into a quilt you'll actually use. Every one is planned shirt by shirt.</p>
+    <p>$18 per shirt. A small throw takes 12 to 15 shirts and a king takes 50 to 60.</p>
+    <small>Making your own? I'll coach you through it, and my long-arm machine is available to rent.</small>
+  </div>
+</section>
+
+<section class="jane">
+  <img src="../fitting.jpg" alt="A bride trying on her lace gown at a fitting" width="1050" height="1400" loading="lazy">
+  <div>
+    <h2>Hi, I'm Jane</h2>
+    <p>I've been sewing for 27 years. These days that means brides, everyday alterations and a lot of quilts. Every fitting gets the same care, so your dress feels comfortable and looks right on the day.</p>
+    <p>Everyday alterations usually take about six weeks.</p>
+    <blockquote>"Jane is my neighbor and just an all around good egg. She has helped my family and I out several times."<cite>Margie K., on Facebook</cite></blockquote>
+  </div>
+</section>
+
+<footer class="foot">
+  <h2>Let's get your dress booked in</h2>
+  <p>Call or text me, or email your wedding date and a photo of your dress.</p>
+  <div class="big"><a href="tel:+17154974760">715-497-4760</a></div>
+  <div class="big"><a href="mailto:seamspossiblebyjane@gmail.com">seamspossiblebyjane@gmail.com</a></div>
+  <div class="small">
+    <span>&copy; 2026 Seams Possible by Jane, Eau Claire WI</span>
+    <a href="https://www.facebook.com/seamspossiblebyJane6">Facebook</a>
+    <span>Website by <a href="https://thebridalsewingroom.com/shop/get-a-website/">The Bridal Sewing Room</a></span>
+  </div>
+</footer>
+</body>
+</html>
