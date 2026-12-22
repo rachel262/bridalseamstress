@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A website for your sewing business | The Bridal Sewing Room</title>
+<meta name="description" content="Rachel, a bridal seamstress in Toowoomba, builds websites for other seamstresses from your own photos, with regular check-ins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#6E3B4D;--pink:#CF8A9B;--linen:#F1ECE6;--ink:#2B2226;--muted:#6B5F64;--line:#E4DCD6;--blush:#F6E3E8}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+a{color:var(--plum)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.narrow{}
+header{border-bottom:3px solid var(--pink)}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+.logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;color:var(--plum);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:22px;font-size:15px;align-items:center}
+nav a{color:var(--ink);text-decoration:none}
+.btn{display:inline-block;background:var(--plum);color:#fff;text-decoration:none;padding:12px 22px;border-radius:6px;font-weight:500}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.12;margin:0;color:var(--plum)}
+h1{font-size:clamp(36px,5.2vw,52px)}
+h2{font-size:34px;margin-bottom:14px}
+h3{font-size:23px}
+p{margin:0 0 14px}
+
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:start;padding-top:56px;padding-bottom:48px}
+.intro p{font-size:18px;color:#4A3E43;max-width:600px}
+.intro h1{margin-bottom:22px}
+.intro .aside{font-size:15px;color:var(--muted);margin-top:14px}
+figure{margin:0}
+.me img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:14px 14px 0 var(--blush)}
+.me figcaption{font-size:14px;color:var(--muted);margin-top:22px}
+
+/* founding offer */
+.offer{background:var(--linen);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.offer .wrap{padding-top:40px;padding-bottom:40px}
+.offer .box{border-left:4px solid var(--pink);padding-left:24px;max-width:760px}
+.offer p{font-size:17px;color:#4A3E43}
+.offer .small{font-size:15px;color:var(--muted);margin:0}
+
+section{padding:56px 0}
+
+/* what's on it */
+.on-it{display:grid;grid-template-columns:1fr 1fr;gap:8px 48px;max-width:900px;margin-top:10px}
+.on-it div{padding:16px 0;border-top:1px solid var(--line)}
+.on-it h3{font-size:21px;margin-bottom:4px}
+.on-it p{margin:0;color:#4A3E43;font-size:16px}
+
+/* timeline */
+.timeline{position:relative;margin:28px 0 0;padding:0;list-style:none;max-width:720px}
+.timeline:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--blush)}
+.timeline li{position:relative;padding:0 0 26px 40px}
+.timeline li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--pink)}
+.timeline .when{font-weight:600;color:var(--plum);font-size:16px;display:block;margin-bottom:2px}
+.timeline p{margin:0;color:#4A3E43}
+.lead{color:var(--muted);max-width:640px}
+
+/* prices */
+.prices{max-width:860px;margin-top:20px;border-collapse:collapse;width:100%}
+.prices td{padding:18px 16px 18px 0;border-top:1px solid var(--line);vertical-align:top}
+.prices tr.founding td{background:#FBF0F3;border-top:2px solid var(--pink)}
+.prices tr.founding td:first-child{padding-left:16px}
+.prices .group td{border-top:none;padding:28px 0 4px;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:600;color:var(--plum)}
+.prices .name{font-weight:600;width:24%}
+.prices .amt{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;color:var(--plum);line-height:1.15;width:30%}
+.prices .what{color:#4A3E43;font-size:15px}
+.note{font-size:15px;color:var(--muted);margin-top:18px;max-width:860px}
+.paybox{margin-top:28px;padding:22px 24px;border-left:4px solid var(--pink);background:var(--linen);max-width:760px}
+.paybox p{margin:0 0 14px;font-size:16px}
+
+/* compare */
+.compare{background:var(--linen)}
+.compare table{width:100%;max-width:860px;border-collapse:collapse;font-size:15px}
+.compare th,.compare td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid #D9CEC6}
+.compare th{color:var(--plum);font-weight:600}
+.compare tr.me td{background:var(--plum);color:#fff;font-weight:600;font-size:18px;padding:18px 16px 18px 0;border-bottom:none}
+.compare tr.me td:first-child{padding-left:16px}
+.compare tr.me td small{display:block;font-weight:400;font-size:14px;color:#F6E3E8;margin-top:2px}
+.compare th:first-child,.compare td:first-child{padding-left:16px}
+
+/* Jane's review */
+.said{background:var(--blush);padding:44px 0}
+.said blockquote{margin:0;max-width:820px}
+.said p{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(23px,2.6vw,29px);line-height:1.35;color:var(--plum);font-weight:600;margin:0 0 12px}
+.said footer,.full footer{border:0;padding:0;font-size:16px;color:#4A3E43}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end;margin:28px 0 20px}
+.ba img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px}
+.ba figcaption{font-size:15px;color:#4A3E43;margin-bottom:8px;font-weight:500}
+.full{margin:36px 0 0;max-width:720px;border-left:4px solid var(--pink);padding-left:26px}
+.full p{color:#4A3E43}
+
+.faq details{max-width:720px;border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600;color:var(--plum);font-size:17px}
+.faq details p{margin:10px 0 0;color:#4A3E43}
+
+.cta{background:var(--blush);border-top:3px solid var(--pink);padding:64px 0}
+.cta h2{font-size:40px}
+.cta p{color:#4A3E43;max-width:600px;font-size:18px}
+.cta .btn{font-size:18px;padding:16px 30px;margin-top:8px}
+.cta .small{font-size:15px;color:var(--muted);margin-top:16px}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media (max-width:820px){
+  .intro .wrap{grid-template-columns:1fr;gap:32px;padding-top:40px}
+  .me{max-width:320px}
+  .on-it,.ba{grid-template-columns:1fr}
+  .full{padding-left:18px}
+  .prices td{display:block;width:auto!important;padding:4px 12px}
+  .prices tr td:first-child{padding-top:16px}
+  .prices tr td:last-child{padding-bottom:16px}
+  .prices td+td{border-top:none}
+  .prices tr.founding td{border-top:none}
+  .prices tr.founding td:first-child{border-top:2px solid var(--pink)}
+  .compare table{font-size:14px}
+}
+</style>
+<link rel="canonical" href="https://thebridalsewingroom.com/shop/get-a-website/">
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<div style="background:#2B2226;color:#fff;text-align:center;padding:10px 16px;font-size:15px">Preview for Rachel. This page isn't live yet.</div>
+
+<header><div class="wrap">
+<a class="logo" href="https://thebridalsewingroom.com/">The Bridal Sewing Room</a>
+<nav><a href="https://thebridalsewingroom.com/#shop">Shop</a><a href="https://thebridalsewingroom.com/#online">Free tools</a><a href="https://thebridalsewingroom.com/shop/get-a-website/">Websites</a><a href="https://thebridalsewingroom.com/blog/">Blog</a><a href="https://thebridalsewingroom.com/#about">About</a><a class="btn" href="https://rachelscustomsewing.gumroad.com/">All on Gumroad</a></nav>
+</div></header>
+
+<div class="intro"><div class="wrap">
+<div>
+<h1>A website for your sewing business, built by another seamstress</h1>
+<p>I'm Rachel. I run a bridal alterations studio in Toowoomba, Queensland, and I also run <a href="https://bridalseamstress.com.au/">Bridal Seamstress</a>, the directory of bridal seamstresses around Australia.</p>
+<p>Most seamstresses I talk to have hundreds of beautiful photos on their phone and a Facebook page doing all the work. I turn those photos into a proper website that brides can find on Google, and you don't have to touch a thing.</p>
+<a class="btn" href="#start">Ask me about yours</a>
+<p class="aside">Already got a preview link from me? Just reply to my email.</p>
+</div>
+<figure class="me">
+<img src="/rachel-sb.jpg" alt="Rachel smiling in her bridal studio in Toowoomba" width="547" height="822">
+<figcaption>Rachel, Rachel's Custom Sewing in Toowoomba</figcaption>
+</figure>
+</div></div>
+
+<div class="said"><div class="wrap"><blockquote>
+<p>"If you've been thinking about creating a website or, like me, have been putting it off because you don't know where to start, REACH OUT TO RACHEL! Outside of my sewing machines, this is hands down one of the best investments I've made in my business!"</p>
+<footer>Jane Jaenke, Seams Possible by Jane, Eau Claire, Wisconsin. <a href="#jane">See Jane's website</a></footer>
+</blockquote></div></div>
+
+<section><div class="wrap">
+<h2>What's on your site</h2>
+<p class="lead">Start with one page that shows off your work and makes it easy for a bride to get in touch. If you want more room, I can build out a full price list, an About page and the rest.</p>
+<div class="on-it">
+<div><h3>Your photos up front</h3><p>A gallery of your favourite gowns, picked from the photos you already have.</p></div>
+<div><h3>Your services and where you work</h3><p>Written the way you'd explain it to a bride at her first fitting.</p></div>
+<div><h3>An easy way to get in touch</h3><p>Brides tap to call or email you straight from their phone. There are no forms for you to manage.</p></div>
+<div><h3>Made for phones first</h3><p>About 80% of brides will see it on their phone, so that's where I design it first.</p></div>
+<div><h3>Your directory badge</h3><p>The footer links to your free listing on Bridal Seamstress, so the two help each other on Google.</p></div>
+</div>
+</div></section>
+
+<section id="jane" style="padding-top:0"><div class="wrap">
+<h2>Jane's website, before and after</h2>
+<p class="lead">Jane alters wedding dresses and makes t-shirt quilts in Wisconsin. She'd started a site herself and got stuck, so I rebuilt it around her logo and her brides' photos.</p>
+<div class="ba">
+<figure><figcaption>Before</figcaption><img src="/img/jane-before.jpg" alt="Jane's old home page, with her logo and a few lines of text on a pale blue background" width="1100" height="783" loading="lazy"></figure>
+<figure><figcaption>After</figcaption><img src="/img/jane-after.jpg" alt="Jane's new home page, with a large photo of a bride and groom, a call or text button and her logo on teal" width="1100" height="783" loading="lazy"></figure>
+</div>
+<p><a href="https://seamspossiblebyjane.com" target="_blank" rel="noopener">Visit Jane's site</a></p>
+<blockquote class="full">
+<p>I knew the next step in growing my alterations business was creating a website. The problem? I had a million ideas swirling around in my head and never enough time to sit down and figure out how to bring them to life!</p>
+<p>Enter Rachel! She took my very amateur website mockup, photos of my beautiful brides, and several wonderful client reviews and quickly created TWO amazing website designs for me to choose from. Honestly, I loved them both! She captured exactly what I had envisioned, even when I struggled to put it into words.</p>
+<p>And she didn't stop there! Rachel provided incredibly simple, step-by-step instructions to help me finally put my business email address and domain to use. Yes, the same domain I've been paying for at least SIX YEARS but never managed to launch!</p>
+<p>Not only is Rachel an incredibly talented sewist, but she also has a remarkable gift for creating beautiful, professional websites for fellow sewists.</p>
+<p>If you've been thinking about creating a website or, like me, have been putting it off because you don't know where to start, REACH OUT TO RACHEL!</p>
+<p>Outside of my sewing machines, this is hands down one of the best investments I've made in my business!</p>
+<footer>Jane Jaenke, Seams Possible by Jane, Eau Claire, Wisconsin</footer>
+</blockquote>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>How it works once you say yes</h2>
+<p class="lead">You won't need to remember to update anything. I come to you.</p>
+<ul class="timeline">
+<li><span class="when">To start</span><p>Send me your photos and any links you'd like on there, like your Instagram or Facebook. Tell me how your bookings work and what you want brides to know. I build it, then you tell me what needs changing.</p></li>
+<li><span class="when">Going live</span><p>You buy your web address. It takes about five minutes, costs about $15 a year and it's registered in your name. I'll send you step by step instructions and help you choose one. If you'd rather not deal with it, I can buy it for you and add it to your first bill, still registered in your name. Then I connect it and your site is live.</p></li>
+<li><span class="when">After a month</span><p>I check in to see how it's going and whether brides are finding you.</p></li>
+<li><span class="when">Months two to six</span><p>I check in once a month. Each time I'll bring one idea for getting found more on Google.</p></li>
+<li><span class="when">After six months</span><p>We move to a check-in every six months, in your quiet time so you have room to think. For most of us that's December and June, but you pick what suits you.</p></li>
+<li><span class="when">Any time in between</span><p>If something is urgent, like a holiday closure or a price change, just message me.</p></li>
+</ul>
+</div></section>
+
+<section id="pricing" style="padding-top:0"><div class="wrap">
+<h2>Prices</h2>
+<p class="lead">In Australian dollars, so if you're in the US your card converts it when you pay. I'm keeping these low while I build up examples, and they'll go up a little after each new site.</p>
+<table class="prices">
+<tr><td class="name">Monthly</td><td class="amt">$69 a month for 12 months</td><td class="what">Nothing upfront for a one-page site with up to 15 photos. Hosting and small changes are included. After 12 payments the site is yours, and hosting carries on at $19 a month with small changes $19 each.</td></tr>
+<tr><td class="name">Pay once</td><td class="amt">$690</td><td class="what">You save $138 against paying monthly. The site is yours from day one, and your first year of hosting is included. After that, hosting is $19 a month. Small changes are $19 each when you ask for them.</td></tr>
+<tr><td class="name">Extra pages</td><td class="amt">$150 a page</td><td class="what">Add a full price list, a gallery, a page for bridesmaids or anything else you want brides to see. Each one has room for up to 10 photos.</td></tr>
+<tr><td class="name">Full five-page site</td><td class="amt">$1,090, or $109 a month for 12 months</td><td class="what">Home, About, Services, Prices and Bookings, each on its own page, with your first year of hosting included. Room for up to 40 photos. On the monthly plan small changes are included too, and the site is yours after 12 payments. After the first year, hosting is $19 a month and small changes are $19 each.</td></tr>
+</table>
+<p class="note">Your web address is about $15 a year and always registered in your name. Prices are final and include GST for Australian businesses. If you're outside Australia there's no GST to pay. There's no lock-in either: once your site is paid off, stay on hosting or take your files elsewhere. <a href="https://thebridalsewingroom.com/website-terms/">Read the website terms</a>.</p>
+</div></section>
+
+<section class="compare"><div class="wrap">
+<h2>What websites usually cost</h2>
+<p class="lead">So you can compare. These are published prices from Australian web businesses, checked in November and December 2026.</p>
+<table>
+<thead><tr><th>Who</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td>Web designer or agency (<a href="https://ventraip.com.au/blog/how-much-does-a-website-cost/">VentraIP guide</a>)</td><td>$2,500 to $10,000 or more</td></tr>
+<tr><td>Freelancer, small business site (<a href="https://whatsthedamage.com.au/web-design-cost/">cost guide</a>)</td><td>$1,490 to $6,000</td></tr>
+<tr><td>Pay-monthly website company (<a href="https://a1local.com.au/pricing/">A1 Local</a>)</td><td>$79 + GST a month, 12 months</td></tr>
+<tr><td>Yellow Pages websites (<a href="https://www.yellow.com.au/product/yellow-websites/">Yellow</a>)</td><td>$999 setup + $59 a month</td></tr>
+<tr class="me"><td>The Bridal Sewing Room<small>built by a bridal seamstress</small></td><td>$69 a month, or $690 once</td></tr>
+</tbody>
+</table>
+</div></section>
+
+<section><div class="wrap narrow faq">
+<h2>Questions</h2>
+<details><summary>Who owns the website?</summary><p>Your web address is always in your name, so nobody can ever take it from you. If you pay upfront, the site is yours from day one. On the monthly plan it's yours once you've made the 12 payments, and then hosting is $19 a month.</p></details>
+<details><summary>How long does it take?</summary><p>Within a week, once I have your photos and details.</p></details>
+<details><summary>What counts as a small change?</summary><p>A quick update that takes me about 15 minutes, like new photos, a price change, new hours or a new review. On a monthly plan they're included for the 12 months, up to two a month. Otherwise they're $19 each. A new page, a redesign or a booking system is quoted upfront.</p></details>
+<details><summary>How many photos can I have?</summary><p>Up to 15 on a one-page site, 40 on a five-page site and 10 on each extra page. Once your site is live you get one round of photo changes in the first 14 days, in case you find better ones. After that, swapping or adding up to five photos counts as one small change.</p></details>
+<details><summary>It's nearly Christmas. Can we start in January?</summary><p>Of course. December is flat out for most of us, so we can sort out your photos and booking details in January if that suits you better.</p></details>
+<details><summary>I'm in the US. Can you build mine?</summary><p>Yes. I work with seamstresses outside Australia too. Payments go through Stripe in Australian dollars and your card or bank converts them, so the amount in US dollars can shift a little each month. I can set up a .com web address for you too.</p></details>
+<details><summary>Do I have to buy the web address myself?</summary><p>No. You can buy it yourself in about five minutes with my instructions, or I can buy it for you and add it to your first bill. Either way it's registered in your name, so it's always yours. If you already own one, I'll connect it to your new site.</p></details>
+<details><summary>What happens after the first 12 months?</summary><p>The site is yours. Hosting carries on at $19 a month with no lock-in, and you can ask for your site files any time if you'd like to move.</p></details>
+<details><summary>I'm not good with tech. Is that a problem?</summary><p>Not at all. You send photos and tell me how you work. I do the rest, and when it's time to buy your web address I'll walk you through it.</p></details>
+<details><summary>Why is it cheaper than a web designer?</summary><p>Because I only build websites for seamstresses. I already know what brides look for, so there's no long back and forth working out what your business needs.</p></details>
+<details><summary>Will it show up on Google?</summary><p>Yes. It's set up so Google can read it, and it links to your free listing on <a href="https://bridalseamstress.com.au/">Bridal Seamstress</a>. Ranking takes time for any new site, but having one at all puts you ahead of seamstresses who only use Facebook.</p></details>
+</div></section>
+
+<section id="start" class="cta"><div class="wrap">
+<h2>Want to see what your site could look like?</h2>
+<p>If you're interested, simply tap the button and send me your business name and a link to your Instagram, Facebook or a few favourite photos. I'll mock you up a quick one for free, and you only decide once you've seen it.</p>
+<a class="btn" href="mailto:rachel@customsewing.au?subject=Please%20mock%20up%20a%20website%20for%20me&amp;body=Hi%20Rachel%2C%0A%0AMy%20business%20name%3A%20%0AWhere%20you%20can%20see%20my%20work%20(Instagram%2C%20Facebook%20or%20a%20photo%20folder)%3A%20%0A%0AThanks%21">Yes, mock one up for me</a>
+<p class="small">If I've already sent you a preview, just reply to that email.</p>
+</div></section>
+
+<footer><div class="wrap">
+<span>The Bridal Sewing Room</span>
+<span>Made by <a href="https://www.rachelscustomsewing.com.au/">Rachel's Custom Sewing</a> · Find a bridal seamstress near you at <a href="https://bridalseamstress.com.au/">Bridal Seamstress</a></span>
+</div></footer>
+
+</body>
+</html>
