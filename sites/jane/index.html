@@ -47,8 +47,9 @@
       var(--teal);
     background-size:64px 64px;background-position:0 0,32px 32px;
     color:#fff;padding:5vh 5vw 7vh;position:relative}
-  .hero .in{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:5vw;align-items:center}
-  .hero .badge{filter:drop-shadow(0 10px 18px rgba(0,0,0,.25));transform:rotate(-4deg)}
+  .hero .in{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;align-items:center}
+  .hero .field{border:10px solid #fff;box-shadow:0 12px 28px rgba(0,0,0,.3);transform:rotate(1.5deg);max-height:78vh;width:auto;justify-self:center}
+  .hero .badge{filter:drop-shadow(0 10px 18px rgba(0,0,0,.25));transform:rotate(-4deg);width:190px;margin:0 0 22px}
   .hero h1{font-size:clamp(30px,4.2vw,52px);margin-bottom:.35em}
   .hero p{font-size:20px;max-width:34em;margin:0 0 26px;color:#e8f3f4}
   .hero .call{display:inline-block;background:var(--rust);color:#fff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:2px;box-shadow:0 0 0 3px var(--teal),0 0 0 5px #fff3;outline:2px dashed #fff8;outline-offset:-7px}
@@ -112,7 +113,8 @@
   @media (max-width:820px){
     body{font-size:17px}
     .hero .in,.bridal,.jane{grid-template-columns:1fr}
-    .hero .badge{max-width:230px;margin:0 auto}
+    .hero .badge{width:170px;margin:0 auto 18px}
+    .hero .field{max-height:none;width:86%;margin-top:10px}
     .hero{text-align:center}
     .pin.a,.pin.b,.pin.c,.pin.d{width:80%;margin-top:0}
     .row{grid-template-columns:80px 1fr}
@@ -212,13 +214,14 @@
 
 <section class="hero">
   <div class="in">
-    <img class="badge" src="badge.png" alt="Seams Possible by Jane logo" width="700" height="700">
     <div>
+      <img class="badge" src="badge.png" alt="Seams Possible by Jane logo" width="700" height="700">
       <h1>Taking your sewing needs from impossible to possible</h1>
       <p>Wedding dress alterations, everyday mending and t-shirt quilts from Jane, with 27 years at the sewing machine.</p>
       <a class="call" href="tel:+17154974760">Call or text 715-497-4760</a>
       <div class="where">Eau Claire, Wisconsin. Or email <a href="mailto:jane@seamspossiblebyjane.com">jane@seamspossiblebyjane.com</a></div>
     </div>
+    <img class="field" src="hero-field.jpg" alt="One of Jane's brides walking hand in hand with her groom across a field" width="934" height="1400">
   </div>
 </section>
 <div class="tape" aria-hidden="true"></div>
