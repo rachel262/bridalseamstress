@@ -1,0 +1,19 @@
+# Pages config for seamspossiblebyjane.com. Run wrangler from this folder.
+name = "seams-possible-by-jane"
+pages_build_output_dir = "../jane"
+compatibility_date = "2026-12-01"
+
+[vars]
+TO_ADDRESS = "seamspossiblebyjane@gmail.com"
+
+[[services]]
+binding = "MAILER"
+service = "jane-booking-mailer"
+
+# Preview deployments send to Rachel, so tests never reach Jane.
+[env.preview.vars]
+TO_ADDRESS = "rachel@rachelisoneill.name"
+
+[[env.preview.services]]
+binding = "MAILER"
+service = "jane-booking-mailer"
