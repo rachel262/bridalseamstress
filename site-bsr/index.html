@@ -131,7 +131,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .top3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .tool{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--white);border:1px solid var(--sand);border-radius:8px;overflow:hidden;transition:border-color .15s}
 .tool:hover{border-color:var(--rose)}
-.tool img{aspect-ratio:1/1;object-fit:cover;width:100%;background:var(--linen)}
+.tool img{aspect-ratio:1/1;object-fit:cover;width:100%;height:auto;background:var(--linen)}
 .tool .bd{padding:20px;display:flex;flex-direction:column;flex:1}
 .tool .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
 .tool .meta b{color:var(--ink);font-weight:600}
@@ -220,6 +220,14 @@ details.more[open] summary .when-closed,details.more:not([open]) summary .when-o
 .route-grid em{font-style:normal;font-weight:600;color:var(--rose-dk);font-size:14.5px}
 @media(max-width:820px){.route-grid{grid-template-columns:1fr}}
 /* shop */
+.feature-bundle{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;text-decoration:none;color:inherit;background:var(--white);border:2px solid var(--rose);border-radius:10px;padding:18px;margin:0 0 30px}
+.feature-bundle img{width:100%;height:auto;border-radius:6px;display:block}
+.feature-bundle h3{font-size:28px;margin:0 0 10px}
+.feature-bundle p{color:var(--muted);margin:0 0 10px;font-size:16px}
+.feature-bundle .fb-small{font-size:14.5px}
+.feature-bundle .fb-go{display:inline-block;margin-top:6px;background:var(--rose);color:#fff;font-weight:600;padding:11px 18px;border-radius:6px}
+.feature-bundle:hover{border-color:var(--rose-dk)}
+@media(max-width:600px){.feature-bundle{grid-template-columns:1fr;gap:14px}.feature-bundle img{max-width:260px}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
 .filters button{font:inherit;font-size:14.5px;border:1px solid var(--sand);background:var(--white);color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer}
 .filters button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -385,6 +393,15 @@ footer a:hover{color:var(--rose-dk)}
 <div><p class="label">The shop</p><h2>Find the tool for the job</h2></div>
 <p class="lead">All shop prices are in <strong>US dollars</strong>. You pay once through Gumroad, which shows the price in your own currency at checkout.</p>
 </div>
+<a class="feature-bundle" href="https://rachelscustomsewing.gumroad.com/l/complete-bundle">
+<img src="/img/cover-complete-bundle.jpg" alt="The Complete Bridal Studio Bundle preview" width="600" height="600" loading="lazy">
+<div class="fb-bd">
+<h3>The Complete Bridal Studio Bundle</h3>
+<p>Every paid tool in one download. That's 11 tools for US$69, where buying them one at a time comes to US$151.</p>
+<p class="fb-small">You get each new version free as I update them.</p>
+<span class="fb-go">Get all 11 tools for US$69 &rarr;</span>
+</div>
+</a>
 <div class="filters" role="tablist" aria-label="Filter the shop">
 <button role="tab" aria-selected="true" data-filter="all">All tools</button>
 <button role="tab" aria-selected="false" data-filter="bundle">Start here</button>
@@ -394,7 +411,6 @@ footer a:hover{color:var(--rose-dk)}
 </div>
 <div class="grid" id="shop-grid">
 <a class="tool bundle-tile" data-group="bundle" href="/shop/bridal-studio-toolkit/"><img src="/img/sq-bundle.jpg" alt="Bridal Studio Toolkit preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>3 spreadsheets</span><b>US$22</b></div><h3>Bridal Studio Toolkit</h3><p>The timeline calculator, pricing estimator and capacity planner together. US$45 on their own.</p><span class="go">See inside &rarr;</span></div></a>
-<a class="tool bundle-tile" data-group="bundle" href="https://rachelscustomsewing.gumroad.com/l/complete-bundle"><img src="/img/cover-complete-bundle.jpg" alt="The Complete Bridal Studio Bundle preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>All 11 paid tools</span><b>US$69</b></div><h3>The Complete Bridal Studio Bundle</h3><p>Every paid tool in one download, for less than half of US$151.</p><span class="go">Get the bundle &rarr;</span></div></a>
 <a class="tool" data-group="pricing" href="/shop/price-sheet-builder/"><img src="/img/cover-price-sheet-builder.jpg" alt="Price Sheet Builder preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Spreadsheet</span><b>US$15</b></div><h3>Price Sheet Builder</h3><p>Best for building your master price list from your own hourly rate.</p><span class="go">See inside &rarr;</span></div></a>
 <a class="tool" data-group="pricing" href="/shop/pricing-estimator/"><img src="/img/sq-estimator.jpg" alt="Bridal Alteration Pricing Estimator preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Spreadsheet</span><b>US$15</b></div><h3>Bridal Alteration Pricing Estimator</h3><p>Best for quoting each bride the same way at her pinning appointment.</p><span class="go">See inside &rarr;</span></div></a>
 <a class="tool" data-group="pricing" href="/shop/time-guide/"><img src="/img/cover-time-guide.jpg" alt="Bridal Alterations Time Guide preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>PDF guide</span><b>US$9</b></div><h3>Bridal Alterations Time Guide</h3><p>Best for checking how long common bridal jobs really take.</p><span class="go">See inside &rarr;</span></div></a>
