@@ -2,7 +2,7 @@ name: Jane live site
 on:
   push:
     branches: ['claude/project-thread-5if5yu']
-    paths: ['sites/jane/**', '.github/workflows/jane-live.yml', '.github/scripts/jane_live_setup.py']
+    paths: ['sites/jane/**', 'sites/jane-form/**', '.github/workflows/jane-live.yml']
   workflow_dispatch:
 jobs:
   run:
@@ -12,10 +12,12 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
+      - name: Booking email Worker
+        working-directory: sites/jane-form/mailer
+        run: npx --yes wrangler@4 deploy
       - name: Deploy
+        working-directory: sites/jane-form
         run: |
           set +e
-          npx --yes wrangler@3 pages project create seams-possible-by-jane --production-branch main 2>&1 | tail -3
-          npx --yes wrangler@3 pages deploy sites/jane --project-name seams-possible-by-jane --branch main --commit-dirty=true 2>&1 | tail -4
-      - name: Domain, DNS and email forward
-        run: python3 .github/scripts/jane_live_setup.py
+          npx --yes wrangler@4 pages project create seams-possible-by-jane --production-branch main 2>&1 | tail -3
+          npx --yes wrangler@4 pages deploy --project-name seams-possible-by-jane --branch main --commit-dirty=true 2>&1 | tail -4
