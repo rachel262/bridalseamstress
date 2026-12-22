@@ -252,6 +252,18 @@ details.more[open] summary .when-closed,details.more:not([open]) summary .when-o
 @media(max-width:880px){.sites-grid{grid-template-columns:1fr}}
 .mail-btn{background:var(--ink);border-color:var(--ink)}
 .mail-btn:hover{background:#000;border-color:#000}
+@media(max-width:600px){
+ .panel{padding:14px 14px 12px}
+ .shot-wrap{overflow:hidden;border:1px solid var(--sand);border-radius:6px}
+ .shot{width:170%;max-width:none;border:0;border-radius:0}
+ .grid{gap:12px}
+ .grid .tool{flex-direction:row;align-items:stretch}
+ .grid .tool img{width:104px;min-width:104px;height:auto;aspect-ratio:auto;object-fit:cover;object-position:left center}
+ .grid .tool .bd{padding:12px 14px}
+ .grid .tool h3{font-size:19px;margin-bottom:4px}
+ .grid .tool p{font-size:14px;margin-bottom:6px}
+ .why-photo{max-width:none}
+}
 /* footer */
 footer{border-top:1px solid var(--sand);padding:40px 0 48px;font-size:14.5px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
@@ -302,15 +314,15 @@ footer a:hover{color:var(--rose-dk)}
 </div>
 
 <div class="panel" id="tab-pricing" role="tabpanel" aria-labelledby="t-pricing">
-<img class="shot" src="/img/kit-estimator.jpg" alt="The Pricing Estimator sheet with a list of bridal alterations and default hours" width="483" height="405">
+<div class="shot-wrap"><img class="shot" src="/img/kit-estimator.jpg" alt="The Pricing Estimator sheet with a list of bridal alterations and default hours" width="483" height="405"></div>
 <p class="note">Tick the alterations on the dress and set your rate once. Common bridal jobs come with starting hours you can change to your own.</p>
 </div>
 <div class="panel" id="tab-timeline" role="tabpanel" aria-labelledby="t-timeline" hidden>
-<img class="shot" src="/img/kit-timeline.jpg" alt="The Fitting Timeline Calculator sheet with wedding date, dress arrival date and fitting schedule" width="544" height="448" loading="lazy">
+<div class="shot-wrap"><img class="shot" src="/img/kit-timeline.jpg" alt="The Fitting Timeline Calculator sheet with wedding date, dress arrival date and fitting schedule" width="544" height="448" loading="lazy"></div>
 <p class="note">Put in the wedding date and the date the dress arrives, and it fills in each fitting date, with a warning when it's a rush.</p>
 </div>
 <div class="panel" id="tab-capacity" role="tabpanel" aria-labelledby="t-capacity" hidden>
-<img class="shot" src="/img/kit-capacity.jpg" alt="The Studio Capacity Planner sheet with fitting slots and a capacity summary" width="481" height="376" loading="lazy">
+<div class="shot-wrap"><img class="shot" src="/img/kit-capacity.jpg" alt="The Studio Capacity Planner sheet with fitting slots and a capacity summary" width="481" height="376" loading="lazy"></div>
 <p class="note">Put in your fitting slots and how many brides you have now, and see how many more you can take before busy season.</p>
 </div>
 </div>
