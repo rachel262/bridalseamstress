@@ -21,6 +21,7 @@
 "areaServed":{"@type":"City","name":"Eau Claire, Wisconsin"},
 "sameAs":["https://www.facebook.com/seamspossiblebyJane6"]}
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should I bring to my first fitting?", "acceptedAnswer": {"@type": "Answer", "text": "Your wedding shoes and the undergarments you'll wear on the day. Bring any accessories you have questions about too, like your veil or removable sleeves."}}, {"@type": "Question", "name": "What shapewear should I get?", "acceptedAnswer": {"@type": "Answer", "text": "Bring what you're planning to wear if you have it. If you're not sure, ask me at your first fitting and I'll suggest what suits your dress."}}, {"@type": "Question", "name": "How many fittings will I need?", "acceptedAnswer": {"@type": "Answer", "text": "Usually one to three. If we're making bigger changes to the dress, it can take a few more."}}, {"@type": "Question", "name": "Do you take rush jobs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, depending on how busy I am and how detailed the work is. Rush jobs have an extra charge, which I'll work out with you based on your dress."}}, {"@type": "Question", "name": "When do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "Payment is at the end, when you pick up your dress. I take cash and checks, and Venmo too."}}, {"@type": "Question", "name": "Do you press the dress before pick-up?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, I steam and press every dress before you take it home. It will probably still need a quick touch-up at the venue after the trip."}}]}</script>
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="badge.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -182,6 +183,16 @@
     .stickycall.show{opacity:1;pointer-events:auto}
     body{padding-bottom:70px}
   }
+
+  .faq{background:var(--linen);padding:9vh 5vw}
+  .faq .in{max-width:780px;margin:0 auto}
+  .faq h2{font-size:clamp(26px,3vw,36px);color:var(--teal-deep);text-align:center}
+  .faq details{border-bottom:3px dashed var(--rust);padding:14px 0}
+  .faq summary{cursor:pointer;font-family:"Josefin Sans",sans-serif;font-weight:600;font-size:19px;color:var(--teal-deep);list-style:none;position:relative;padding-right:30px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:-2px;color:var(--rust);font-size:24px}
+  .faq details[open] summary::after{content:"\2013"}
+  .faq details p{margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -294,6 +305,18 @@
     <p>I've been sewing for 27 years. These days that means brides, everyday alterations and a lot of quilts. Every fitting gets the same care, so your dress feels comfortable and looks right on the day.</p>
     <p>Everyday alterations usually take about six weeks.</p>
     <blockquote>"Jane is my neighbor and just an all around good egg. She has helped my family and I out several times."<cite>Margie K., on Facebook</cite></blockquote>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="in">
+    <h2>Questions brides ask</h2>
+    <details><summary>What should I bring to my first fitting?</summary><p>Your wedding shoes and the undergarments you'll wear on the day. Bring any accessories you have questions about too, like your veil or removable sleeves.</p></details>
+    <details><summary>What shapewear should I get?</summary><p>Bring what you're planning to wear if you have it. If you're not sure, ask me at your first fitting and I'll suggest what suits your dress.</p></details>
+    <details><summary>How many fittings will I need?</summary><p>Usually one to three. If we're making bigger changes to the dress, it can take a few more.</p></details>
+    <details><summary>Do you take rush jobs?</summary><p>Yes, depending on how busy I am and how detailed the work is. Rush jobs have an extra charge, which I'll work out with you based on your dress.</p></details>
+    <details><summary>When do I pay?</summary><p>Payment is at the end, when you pick up your dress. I take cash and checks, and Venmo too.</p></details>
+    <details><summary>Do you press the dress before pick-up?</summary><p>Yes, I steam and press every dress before you take it home. It will probably still need a quick touch-up at the venue after the trip.</p></details>
   </div>
 </section>
 
