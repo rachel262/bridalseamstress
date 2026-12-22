@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sewing Job Stopwatch | The Bridal Sewing Room</title>
+<title>Bridal Alterations Stopwatch | The Bridal Sewing Room</title>
 <meta name="description" content="A free shared stopwatch for seamstresses. Split a job into sections, time each layer and stage from your own phone, and keep every time safe in the cloud.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6E3B4D">
@@ -230,7 +230,7 @@ function route(){
 // ---------- name ----------
 function viewName(){
  job=null;nowbar();
- app.innerHTML=`<h1>Sewing job stopwatch</h1><p class="sub">Time each section of a job from your own phone. Everyone's times land in the same place.</p>
+ app.innerHTML=`<h1>Bridal Alterations Stopwatch</h1><p class="sub">Time each section of a job from your own phone. Everyone's times land in the same place.</p>
  <div class="panel"><label>Your first name<input id="nm" autocomplete="given-name" placeholder="e.g. Rachel" maxlength="30"></label>
  <p class="hint">This goes next to every time you record, so the team can see who did what. No email or password needed.</p>
  <button class="go" id="nmgo">Carry on</button></div>`;
@@ -258,20 +258,20 @@ async function findRecentStudios(){
 function viewHome(){
  job=null;nowbar();
  const old=oldLocal();
- let h=`<h1>Sewing job stopwatch</h1><p class="sub">Timing as <b>${esc(me)}</b> <button class="link" id="chname">change</button></p>`;
+ let h=`<h1>Bridal Alterations Stopwatch</h1><p class="sub">Timing as <b>${esc(me)}</b> <button class="link" id="chname">change</button></p>`;
  if(!studio){
   const others=studios.filter(x=>x.code);
   if(others.length)h+=`<div class="panel"><h3>Your studios</h3><p class="hint">Studios this phone has used. Tap yours to open it.</p><div class="btns">${others.map(x=>`<button class="go small" data-open-st="${esc(x.code)}">${esc(x.name)}</button>`).join('')}</div></div>`;
-  h+=`<div class="panel"><h3>${others.length?'Joining a different studio?':'Already have a studio?'}</h3>
-  <p class="hint">If you or your workroom already use the stopwatch, type the studio code here. Ask whoever set it up, or open any job link they sent you.</p>
+  const newBox=`<div class="panel" id="newbox"><h3>${others.length?'Setting up a new business?':'New here? Start here'}</h3>
+  <p class="hint">${others.length?'Only make a new studio for a different business. Your workroom\'s jobs stay in the studio above.':'You don\'t need a code. Type your business name and tap the button. The stopwatch gives you a studio code, and you can start timing your first job straight away.'}</p>
+  <label>Your business name<input id="stname" placeholder="e.g. Ivy Lane Bridal" maxlength="60"></label>
+  <button class="go" id="stnew">Set up my studio</button></div>`;
+  const joinBox=`<details class="card"${others.length?' open':''}><summary><b>${others.length?'Joining a different studio?':'Joining someone else\'s studio?'}</b></summary>
+  <p class="hint" style="margin-top:8px">Only if the person you sew with already uses the stopwatch. Ask them for their studio code, or open the link they sent you.</p>
   <label>Studio code<input id="stcode" placeholder="e.g. K7M2QF8P" autocapitalize="characters" maxlength="12"></label>
-  <button class="go" id="stjoin">Open studio</button></div>
-  <div id="recentst"></div>
-  <details class="card"><summary><b>Brand new? Set up a studio</b></summary>
-  <p class="hint" style="margin-top:8px">Do this once for your business. Everyone you sew with then joins it with the code. Don't make a new one if your workroom already has one, or your jobs will be split up.</p>
-  <label>Studio name<input id="stname" placeholder="e.g. Rachel's Custom Sewing" maxlength="60"></label>
-  <button class="ghost" id="stnew">Create a new studio</button></details>
-  <div class="card"><h3>Got a job code instead?</h3><div class="row" style="margin-top:8px"><label>Job code<input id="jcode" autocapitalize="characters" maxlength="12"></label></div><div class="btns" style="margin-top:10px"><button class="ghost small" id="jopen">Open job</button></div></div>`;
+  <button class="go" id="stjoin">Open studio</button>
+  <div class="row" style="margin-top:12px"><label>Or a job code<input id="jcode" autocapitalize="characters" maxlength="12"></label></div><div class="btns" style="margin-top:10px"><button class="ghost small" id="jopen">Open job</button></div></details>`;
+  h+=others.length?joinBox+'<div id="recentst"></div>'+newBox:newBox+'<div id="recentst"></div>'+joinBox;
  }else{
   h+=`<div class="panel"><div class="sec-head"><div><h3>${esc(studio.name)}</h3><div class="hint">Studio code</div><div class="codebox">${esc(studio.code)}</div></div></div>
   <p class="hint">Write this code down somewhere safe. It is the key to every job, so only share it with people you sew with.</p>
@@ -291,7 +291,7 @@ function viewHome(){
   .catch(e=>toast(e.status===429||e.status===400?e.message:'Could not reach the cloud. Check your signal and try again.')).finally(()=>{b.disabled=false})};
  if($('sugsee')){$('sugsee').onclick=()=>go('#/ideas');sugCount()}
  if(!studio){
-  $('stnew').onclick=async()=>{const b=$('stnew');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to make a brand new studio';return}
+  $('stnew').onclick=async()=>{const b=$('stnew');if(studios.some(x=>x.code)&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to make a brand new studio';return}
    const n=$('stname').value.trim()||(me+"'s studio");b.disabled=true;
    try{const s=await api('POST','/studios',{name:n});studio={code:s.code,name:s.name};store.set('studio',studio);keepStudio(studio);viewHome()}
    catch(e){$('stnew').disabled=false;toast('Could not reach the cloud. Check your signal and try again.')}};
