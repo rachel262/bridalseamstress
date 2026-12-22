@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bridal Sewing Room | Studio tools for bridal seamstresses</title>
+<meta name="description" content="Pricing, fitting timeline and capacity spreadsheets for bridal seamstresses, built inside a working bridal alterations studio in Toowoomba, Australia and tested on more than 400 real brides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://thebridalsewingroom.com/">
+<script>if(location.hostname.endsWith(".pages.dev"))location.replace("https://thebridalsewingroom.com"+location.pathname+location.search+location.hash)</script>
+<style>
+:root{--ivory:#FAF8F5;--linen:#F3EFEA;--ink:#22201E;--muted:#5E5852;--rose:#A85D68;--rose-dk:#8E4B55;--rose-lt:#F7ECEE;--sand:#E6DFD7;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.65}
+a{color:var(--rose-dk)}
+img{max-width:100%;display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.12;margin:0;color:var(--ink)}
+h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:24px}
+p{margin:0 0 14px}
+.label{font-size:14px;font-weight:600;color:var(--rose-dk);margin:0 0 8px}
+.lead{color:var(--muted);max-width:620px}
+section{padding:72px 0}
+.btn{display:inline-block;background:var(--rose);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:6px;border:1px solid var(--rose);transition:background .15s}
+.btn:hover{background:var(--rose-dk);border-color:var(--rose-dk)}
+.link{font-weight:600;text-decoration:none;color:var(--rose-dk)}
+.link:hover{text-decoration:underline}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--sand)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:700}
+.logo svg{width:26px;height:26px;color:var(--rose)}
+.nav{display:flex;gap:26px;align-items:center;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none}
+.nav a:hover{color:var(--rose-dk)}
+.nav .btn{color:#fff;padding:10px 18px;font-size:14px}
+.menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer;color:var(--ink)}
+.menu-btn svg{width:26px;height:26px}
+@media(max-width:880px){
+ .menu-btn{display:block}
+ .nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:var(--ivory);border-bottom:1px solid var(--sand);padding:8px 20px 18px}
+ .nav.open{display:flex}
+ .nav a{padding:10px 0;width:100%}
+ .nav .btn{margin-top:8px;width:auto;padding:12px 20px}
+}
+
+/* hero */
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,62px);margin-bottom:20px}
+.hero .intro{font-size:18px;color:var(--muted);max-width:540px}
+.hero .intro strong{color:var(--ink)}
+.place{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-bottom:18px}
+.place:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rose)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin:26px 0 16px}
+.fine{font-size:13.5px;color:var(--muted)}
+@media(max-width:880px){.hero .wrap{grid-template-columns:1fr;gap:40px}.hero{padding:40px 0 56px}}
+
+/* toolkit preview window */
+.window{background:var(--white);border:1px solid var(--sand);border-radius:10px;box-shadow:0 18px 40px -18px rgba(34,32,30,.18);overflow:hidden}
+.window-top{background:var(--linen);border-bottom:1px solid var(--sand);padding:12px 14px}
+.window-top .title{font-size:13px;color:var(--muted);margin:0 0 10px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:13.5px;font-weight:500;border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:5px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.panel{padding:20px 20px 16px}
+.panel[hidden]{display:none}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.panel-head .small{font-size:12.5px;color:var(--muted);margin:0}
+.panel-head .big{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;margin:0}
+.chip{font-size:12.5px;background:var(--rose-lt);color:var(--rose-dk);padding:4px 9px;border-radius:4px;white-space:nowrap}
+.rows{border:1px solid var(--sand);border-radius:6px;font-size:14px}
+.rows div{display:grid;grid-template-columns:1fr auto auto;gap:14px;padding:9px 12px;border-top:1px solid var(--linen)}
+.rows div:first-child{border-top:0;color:var(--muted);font-size:12.5px;background:var(--ivory)}
+.rows div span:nth-child(2),.rows div span:nth-child(3){text-align:right;min-width:56px}
+.rows .total{font-weight:600;background:var(--rose-lt)}
+.dates div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--linen)}
+.dates div:first-child{border-top:0}
+.dates b{display:block;font-weight:600;font-size:14.5px}
+.dates small{color:var(--muted);font-size:12.5px}
+.dates span{font-weight:600;color:var(--rose-dk);white-space:nowrap}
+.bars div{margin-bottom:14px;font-size:13.5px}
+.bars p{display:flex;justify-content:space-between;gap:10px;margin:0 0 5px}
+.bars p span:last-child{color:var(--muted)}
+.bar{height:8px;background:var(--linen);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--rose)}
+.bar.full i{background:var(--rose-dk)}
+.shot{width:100%;height:auto;border:1px solid var(--sand);border-radius:6px}
+.panel .note{font-size:13px;color:var(--muted);margin:14px 0 0}
+
+/* trust strip */
+.strip{background:var(--white);border-top:1px solid var(--sand);border-bottom:1px solid var(--sand);padding:18px 0}
+.strip ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;font-size:14.5px;color:var(--muted)}
+.strip li:before{content:"\2726";color:var(--rose);margin-right:8px}
+
+/* why */
+.why .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:56px}
+.why-list{display:grid;gap:30px;align-content:start}
+.why-list h3{font-size:25px;margin-bottom:6px}
+.why-list p{color:var(--muted);margin:0}
+.why-list article{padding-left:22px;border-left:2px solid var(--rose)}
+@media(max-width:880px){.why .wrap{grid-template-columns:1fr;gap:32px}}
+
+/* toolkit spotlight */
+.spot{background:var(--linen)}
+.spot .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+.badge{display:inline-block;font-size:13.5px;font-weight:600;color:var(--rose-dk);background:var(--white);border:1px solid var(--sand);border-radius:4px;padding:5px 10px;margin-bottom:14px}
+.spot h2{margin-bottom:14px}
+.ticks{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:14px}
+.ticks li{display:flex;gap:12px}
+.ticks li:before{content:"\2713";color:var(--rose);font-weight:700;flex:none}
+.ticks span{color:var(--muted)}
+.save{font-size:14px;color:var(--muted);margin-left:16px}
+.receipt{background:var(--white);border:1px solid var(--sand);border-radius:10px;padding:26px}
+.receipt h4{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:12px}
+.receipt .line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--sand);font-size:15px}
+.receipt .line s{color:var(--muted)}
+.receipt .tot{display:flex;justify-content:space-between;padding:14px 0 6px;font-weight:600;font-size:17px}
+.receipt .tot span:last-child{color:var(--rose-dk)}
+.receipt p{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+@media(max-width:880px){.spot .wrap{grid-template-columns:1fr}}
+
+/* tools */
+.tools-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:34px}
+.tools-head .lead{margin:0}
+.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tool{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--white);border:1px solid var(--sand);border-radius:8px;overflow:hidden;transition:border-color .15s}
+.tool:hover{border-color:var(--rose)}
+.tool img{aspect-ratio:1/1;object-fit:cover;width:100%;background:var(--linen)}
+.tool .bd{padding:20px;display:flex;flex-direction:column;flex:1}
+.tool .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.tool .meta b{color:var(--ink);font-weight:600}
+.tool h3{margin-bottom:8px}
+.tool p{color:var(--muted);font-size:15px;flex:1}
+.tool .go{font-weight:600;color:var(--rose-dk);font-size:15px}
+@media(max-width:880px){.top3{grid-template-columns:1fr}}
+details.more{margin-top:30px}
+details.more summary{cursor:pointer;list-style:none;display:inline-block;font-weight:600;color:var(--rose-dk);border:1px solid var(--rose);border-radius:6px;padding:11px 20px}
+details.more summary::-webkit-details-marker{display:none}
+details.more[open] summary .when-closed,details.more:not([open]) summary .when-open{display:none}
+.all{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--sand)}
+.all li{border-bottom:1px solid var(--sand)}
+.all a{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:16px 4px;text-decoration:none;color:inherit}
+.all a:hover h4{color:var(--rose-dk)}
+.all h4{font-size:21px}
+.all span{font-weight:600;align-self:center}
+.all p{grid-column:1/-1;margin:0;color:var(--muted);font-size:14.5px}
+
+/* free tools */
+.free{background:var(--white);border-top:1px solid var(--sand);border-bottom:1px solid var(--sand)}
+.free-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;margin-top:34px}
+.free-card{border:1px solid var(--sand);border-radius:8px;padding:30px;background:var(--ivory)}
+.free-card.main{background:var(--rose-lt);border-color:#EBCFD4}
+.free-card h3{font-size:30px;margin:0 0 10px}
+.free-card p{color:var(--muted)}
+.free-card .tag{font-size:13.5px;font-weight:600;color:var(--rose-dk);margin-bottom:10px}
+@media(max-width:880px){.free-grid{grid-template-columns:1fr}}
+
+.why-photo{height:auto;margin-top:26px;border-radius:8px;width:100%;max-width:440px;aspect-ratio:4/3;object-fit:cover}
+.band{padding:0 0 8px}
+.band figure{margin:0;display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.band img{width:100%;height:100%;max-height:440px;object-fit:cover;border-radius:8px}
+.band figcaption{grid-column:1/-1;font-size:13.5px;color:var(--muted)}
+@media(max-width:700px){.band figure{grid-template-columns:1fr}.band img:nth-child(2){display:none}}
+/* about */
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.photo{position:relative}
+.photo img{border-radius:10px;width:100%;height:auto;max-width:460px;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
+.photo .note{position:absolute;right:0;bottom:-20px;background:var(--white);border:1px solid var(--sand);border-radius:8px;padding:12px 16px;box-shadow:0 10px 24px -12px rgba(0,0,0,.2)}
+.photo .note b{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;display:block;line-height:1.1}
+.photo .note span{font-size:13px;color:var(--muted)}
+.about p{color:var(--muted);font-size:17px}
+.about p strong{color:var(--ink)}
+.about h2{margin-bottom:18px}
+@media(max-width:880px){.about .wrap{grid-template-columns:1fr;gap:44px}.photo .note{right:12px}}
+
+/* blog */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.post{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-top:2px solid var(--rose);padding-top:18px}
+.post .topic{font-size:13px;font-weight:600;color:var(--rose-dk);margin-bottom:8px}
+.post h3{font-size:24px;margin-bottom:10px}
+.post:hover h3{color:var(--rose-dk)}
+.post p{color:var(--muted);font-size:15px;flex:1}
+.post .go{font-weight:600;color:var(--rose-dk);font-size:15px}
+@media(max-width:880px){.blog-grid{grid-template-columns:1fr}}
+
+/* email */
+.mail{background:var(--rose-dk);color:#fff;text-align:center}
+.mail h2{color:#fff;margin-bottom:12px}
+.mail p{color:#F3DCE0;max-width:560px;margin:0 auto 24px}
+.mail form{display:flex;gap:10px;max-width:480px;margin:0 auto}
+.mail input{flex:1;min-width:0;font:inherit;padding:13px 14px;border-radius:6px;border:1px solid transparent}
+.mail button{font:inherit;font-weight:600;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:13px 20px;cursor:pointer}
+.mail button:hover{background:#000}
+.mail small{display:block;margin-top:14px;color:#EBC9CF;font-size:13px}
+@media(max-width:520px){.mail form{flex-direction:column}}
+
+/* websites */
+.sites .box{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;border:1px solid var(--sand);border-radius:10px;padding:26px 30px;background:var(--white)}
+.sites img{width:120px;height:120px;object-fit:cover;border-radius:8px}
+.sites h2{font-size:32px;margin-bottom:6px}
+.sites p{color:var(--muted);margin:0}
+@media(max-width:760px){.sites .box{grid-template-columns:1fr;text-align:left}.sites img{width:100%;height:180px}}
+
+
+/* route */
+.route{padding:56px 0 8px}
+.route h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:20px}
+.route-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.route-grid a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--white);border:1px solid var(--sand);border-radius:8px;padding:20px 22px;transition:border-color .15s}
+.route-grid a:hover{border-color:var(--rose)}
+.route-grid b{font-family:'Cormorant Garamond',Georgia,serif;font-size:25px;font-weight:600}
+.route-grid span{color:var(--muted);font-size:15px;flex:1}
+.route-grid em{font-style:normal;font-weight:600;color:var(--rose-dk);font-size:14.5px}
+@media(max-width:820px){.route-grid{grid-template-columns:1fr}}
+/* shop */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.filters button{font:inherit;font-size:14.5px;border:1px solid var(--sand);background:var(--white);color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer}
+.filters button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grid .tool[hidden]{display:none}
+.grid .tool h3{font-size:21px}
+.grid .tool p{font-size:14.5px}
+.tool.bundle-tile{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}
+.tool.free-tile{background:var(--rose-lt);border-color:#EBCFD4}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.receipt .line.sub{border-bottom:0;font-weight:600}
+/* sites */
+.sites{background:var(--white);border-top:1px solid var(--sand)}
+.sites-head{margin-bottom:30px}
+.sites-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.sites h3{font-size:24px;margin:22px 0 10px}
+.sites h3:first-child{margin-top:0}
+.sites .ticks{margin:0}
+.qa{margin:0}
+.qa dt{font-weight:600;margin-top:10px}
+.qa dd{margin:2px 0 0;color:var(--muted)}
+.price-line{margin:24px 0 16px;font-size:17px}
+.example{margin:0}
+.example img{width:100%;height:auto;border-radius:8px;border:1px solid var(--sand)}
+.example figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.quote{margin:24px 0 0;padding:20px 22px;border-left:3px solid var(--rose);background:var(--ivory)}
+.quote p{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;line-height:1.3;margin:0 0 8px;color:var(--ink)}
+.quote cite{font-style:normal;font-size:14px;color:var(--muted)}
+.ph{outline:2px dashed #C9A13B;outline-offset:4px}
+@media(max-width:880px){.sites-grid{grid-template-columns:1fr}}
+/* footer */
+footer{border-top:1px solid var(--sand);padding:40px 0 48px;font-size:14.5px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer .name{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:700;color:var(--ink);margin:0 0 4px}
+footer nav{display:flex;flex-wrap:wrap;gap:22px}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--rose-dk)}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+<a class="logo" href="/"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 4.5l-15 15M16.5 4.5h3v3M6 12c0-3.314 2.686-6 6-6s6 2.686 6 6-2.686 6-6 6"/></svg>The Bridal Sewing Room</a>
+<button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<nav class="nav" id="nav">
+<a href="#shop">Shop</a>
+<a href="#free-tools">Free tools</a>
+<a href="/shop/get-a-website/">Websites</a>
+<a href="/blog/">Blog</a>
+<a href="#about">About</a>
+<a class="btn" href="/shop/bridal-studio-toolkit/">Get the Toolkit, US$22</a>
+</nav>
+</div></header>
+
+<main>
+
+<section class="hero"><div class="wrap">
+<div>
+<p class="place">Built inside a working Australian bridal studio</p>
+<h1>Stop undercharging and guessing your bridal alterations.</h1>
+<p class="intro">Pricing, fitting timeline and studio spreadsheets tested on <strong>more than 400 real wedding dresses</strong>, so you can quote with confidence, keep your weekends and get paid properly for your skill.</p>
+<div class="cta-row">
+<a class="btn" href="/shop/bridal-studio-toolkit/">Get the Bridal Studio Toolkit (US$22)</a>
+<a class="link" href="#free-tools">Try the free pricing calculator &rarr;</a>
+</div>
+<p class="fine">Instant download through Gumroad. Works in Google Sheets and Excel. Pay once and keep it.</p>
+</div>
+
+<div class="window">
+<div class="window-top">
+<p class="title">Inside the Toolkit</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" aria-controls="tab-pricing" id="t-pricing">Pricing Estimator</button>
+<button role="tab" aria-selected="false" aria-controls="tab-timeline" id="t-timeline">Fitting Timeline</button>
+<button role="tab" aria-selected="false" aria-controls="tab-capacity" id="t-capacity">Capacity Planner</button>
+</div>
+</div>
+
+<div class="panel" id="tab-pricing" role="tabpanel" aria-labelledby="t-pricing">
+<img class="shot" src="/img/kit-estimator.jpg" alt="The Pricing Estimator sheet with a list of bridal alterations and default hours" width="483" height="405">
+<p class="note">Tick the alterations on the dress and set your rate once. Common bridal jobs come with starting hours you can change to your own.</p>
+</div>
+<div class="panel" id="tab-timeline" role="tabpanel" aria-labelledby="t-timeline" hidden>
+<img class="shot" src="/img/kit-timeline.jpg" alt="The Fitting Timeline Calculator sheet with wedding date, dress arrival date and fitting schedule" width="544" height="448" loading="lazy">
+<p class="note">Put in the wedding date and the date the dress arrives, and it fills in each fitting date, with a warning when it's a rush.</p>
+</div>
+<div class="panel" id="tab-capacity" role="tabpanel" aria-labelledby="t-capacity" hidden>
+<img class="shot" src="/img/kit-capacity.jpg" alt="The Studio Capacity Planner sheet with fitting slots and a capacity summary" width="481" height="376" loading="lazy">
+<p class="note">Put in your fitting slots and how many brides you have now, and see how many more you can take before busy season.</p>
+</div>
+</div>
+</div></section>
+
+<div class="strip"><div class="wrap"><ul>
+<li>Nearly ten years in bridal alterations</li>
+<li>Tested on more than 400 real brides</li>
+<li>Instant download through Gumroad</li>
+</ul></div></div>
+
+<section class="why"><div class="wrap">
+<div>
+<p class="label">Why these tools exist</p>
+<h2>Why seamstresses use them</h2>
+<p class="lead" style="margin-top:14px">Most bridal studios run on sticky notes and gut feel. That works fine until busy season.</p>
+<img class="why-photo" src="/img/studio-pinning.jpg" alt="Pinning the back of a white gown at a fitting in the studio" width="976" height="762" loading="lazy">
+</div>
+<div class="why-list">
+<article><h3>Quote every bride the same way</h3><p>No more pulling a number out of the air while a bride watches you in the mirror. Know your real hourly rate and price hems, bustles and lace work without second guessing.</p></article>
+<article><h3>Keep your busy-season weekends</h3><p>Stop saying yes to one more dress and then sewing at 11pm on a Sunday. See how many fitting slots you have left before busy season, so you know when to close your books.</p></article>
+<article><h3>Walk into every fitting ready</h3><p>Fitting dates, measurements, bustle sketches and follow-up notes, kept where you can find them, so every appointment starts calm.</p></article>
+</div>
+</div></section>
+
+<section class="route" aria-labelledby="route-h"><div class="wrap">
+<h2 id="route-h">What's slowing you down most?</h2>
+<div class="route-grid">
+<a href="#shop" data-go="pricing"><b>My pricing</b><span>I'm not sure I'm charging enough, or I price every dress differently.</span><em>Pricing tools and the free calculator &rarr;</em></a>
+<a href="#shop" data-go="schedule"><b>My calendar</b><span>Fittings pile up and I say yes to more brides than I can sew for.</span><em>Scheduling and capacity tools &rarr;</em></a>
+<a href="#websites"><b>Getting found</b><span>Brides can't find me on Google, only on Facebook or Instagram.</span><em>A website built for you &rarr;</em></a>
+</div>
+</div></section>
+
+<section class="spot" id="toolkit"><div class="wrap">
+<div>
+<span class="badge">Best value, start here</span>
+<h2>The Bridal Studio Toolkit</h2>
+<p class="lead">The three spreadsheets I use every week in my own studio. If you only get one thing to sort out your pricing and your schedule before wedding season, make it this one.</p>
+<ul class="ticks">
+<li><p style="margin:0"><strong>Bridal Fitting Timeline Calculator.</strong> <span>Put in the wedding date and dress arrival date and get every fitting date, with a rush warning.</span></p></li>
+<li><p style="margin:0"><strong>Bridal Alteration Pricing Estimator.</strong> <span>Tick the alterations, set your rate once and get a quote with your rush fee and minimum charge built in.</span></p></li>
+<li><p style="margin:0"><strong>Studio Capacity Planner.</strong> <span>See how many new brides you can take before busy season fills up.</span></p></li>
+</ul>
+<a class="btn" href="/shop/bridal-studio-toolkit/">See inside the Toolkit, US$22</a><span class="save">US$45 if you buy the three on their own</span>
+</div>
+<div class="receipt">
+<h4>What's in the download</h4>
+<div class="line"><span>Bridal Fitting Timeline Calculator</span><s>US$15</s></div>
+<div class="line"><span>Bridal Alteration Pricing Estimator</span><s>US$15</s></div>
+<div class="line"><span>Studio Capacity Planner</span><s>US$15</s></div>
+<div class="line sub"><span>Bought on their own</span><span>US$45</span></div>
+<div class="tot"><span>All three in the Toolkit</span><span>US$22</span></div>
+<p>Each sheet has a settings tab you fill in once. Works in free Google Sheets or Microsoft Excel, and it's yours to keep.</p>
+</div>
+</div></section>
+
+<section class="shop" id="shop"><div class="wrap">
+<div class="tools-head">
+<div><p class="label">The shop</p><h2>Find the tool for the job</h2></div>
+<p class="lead">All shop prices are in <strong>US dollars</strong>. You pay once through Gumroad, which shows the price in your own currency at checkout.</p>
+</div>
+<div class="filters" role="tablist" aria-label="Filter the shop">
+<button role="tab" aria-selected="true" data-filter="all">All tools</button>
+<button role="tab" aria-selected="false" data-filter="bundle">Start here</button>
+<button role="tab" aria-selected="false" data-filter="pricing">Pricing and quoting</button>
+<button role="tab" aria-selected="false" data-filter="schedule">Scheduling and capacity</button>
+<button role="tab" aria-selected="false" data-filter="fitting">In the fitting and client messages</button>
+</div>
+<div class="grid" id="shop-grid">
+<a class="tool bundle-tile" data-group="bundle" href="/shop/bridal-studio-toolkit/"><img src="/img/sq-bundle.jpg" alt="Bridal Studio Toolkit preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>3 spreadsheets</span><b>US$22</b></div><h3>Bridal Studio Toolkit</h3><p>The timeline calculator, pricing estimator and capacity planner together. US$45 on their own.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="pricing" href="/shop/price-sheet-builder/"><img src="/img/cover-price-sheet-builder.jpg" alt="Price Sheet Builder preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Spreadsheet</span><b>US$15</b></div><h3>Price Sheet Builder</h3><p>Type in your hourly rate once and it fills in a full bridal alterations price sheet from real sewing times.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="pricing" href="/shop/pricing-estimator/"><img src="/img/sq-estimator.jpg" alt="Bridal Alteration Pricing Estimator preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Spreadsheet</span><b>US$15</b></div><h3>Bridal Alteration Pricing Estimator</h3><p>Build a quote from the work on the dress, so every bride gets priced the same way.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="pricing" href="/shop/time-guide/"><img src="/img/cover-time-guide.jpg" alt="Bridal Alterations Time Guide preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>PDF guide</span><b>US$9</b></div><h3>Bridal Alterations Time Guide</h3><p>How long common bridal alterations really take, and what pushes each job longer.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="pricing" href="/shop/website-price-list-maker/"><img src="/img/cover-website-price-list-maker.jpg" alt="Website Price List Maker preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Web page maker</span><b>US$15</b></div><h3>Website Price List Maker</h3><p>Put clear starting prices on your own website, split by sheath, A-line and ballgown.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="schedule" href="/shop/fitting-timeline-calculator/"><img src="/img/sq-timeline.jpg" alt="Bridal Fitting Timeline Calculator preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Spreadsheet</span><b>US$15</b></div><h3>Bridal Fitting Timeline Calculator</h3><p>Put in the wedding date and it works back to when each fitting should land.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="schedule" href="/shop/capacity-planner/"><img src="/img/sq-capacity.jpg" alt="Studio Capacity Planner preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Spreadsheet</span><b>US$15</b></div><h3>Studio Capacity Planner</h3><p>See how many fitting slots you have left before you say yes to another dress.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="fitting" href="/shop/bustle-sketch-stack/"><img src="/img/cover-bustle-sketch-stack.jpg" alt="Bustle Sketch Stack preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Printable PDF</span><b>US$9</b></div><h3>Bustle Sketch Stack</h3><p>Sketches of my own real brides' dresses, train down and bustled up, for mapping bustle points.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="fitting" href="/shop/measurements-tracker/"><img src="/img/sq-measurements.jpg" alt="Measurements and Fitting Notes Tracker preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Spreadsheet</span><b>US$15</b></div><h3>Measurements and Fitting Notes Tracker</h3><p>A printable intake form plus a tracker that flags when a measurement shifts between fittings.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="fitting" href="/shop/voice-note-to-fitting-report/"><img src="/img/sq-voicenote.jpg" alt="From Voice Note to Fitting Report preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>PDF guide</span><b>US$19</b></div><h3>From Voice Note to Fitting Report</h3><p>A two minute voice note after the fitting becomes a tidy report and a follow-up email for the bride.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="fitting" href="/shop/fitting-reminder-toolkit/"><img src="/img/sq-reminder.jpg" alt="Bridal Fitting Reminder Toolkit preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Email and text templates</span><b>US$15</b></div><h3>Bridal Fitting Reminder Toolkit</h3><p>Ready to send reminder emails and a text for fittings, with setup notes for Acuity and Square.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool free-tile" data-group="pricing" href="/shop/pricing-calculator/"><div class="bd"><div class="meta"><span>Free, in your browser</span><b>Free</b></div><h3>Alterations Pricing Calculator</h3><p>Work out your hourly rate from your costs, your real billable hours and what you want to take home.</p><span class="go">Get it free &rarr;</span></div></a>
+<a class="tool free-tile" data-group="schedule" href="/shop/stopwatch/"><div class="bd"><div class="meta"><span>Free, on your phone</span><b>Free</b></div><h3>Sewing Job Stopwatch</h3><p>Time each job by stage at your machine, so your prices match your real hours.</p><span class="go">Get it free &rarr;</span></div></a>
+</div>
+</div></section>
+
+<section class="free" id="free-tools"><div class="wrap">
+<p class="label">Try before you buy</p>
+<h2>Not ready to buy? Start free</h2>
+<p class="lead" style="margin-top:12px">Both run in your browser. Pop your email in on Gumroad and the link comes straight to your inbox.</p>
+<div class="free-grid">
+<div class="free-card main">
+<p class="tag">Start here, free</p>
+<h3>Alterations Pricing Calculator</h3>
+<p>Work out what you need to charge an hour once you count your costs, the hours you can't bill and what you want to take home.</p>
+<a class="btn" href="/shop/pricing-calculator/">Get the free calculator</a>
+</div>
+<div class="free-card">
+<p class="tag">Goes with it, free</p>
+<h3>Sewing Job Stopwatch</h3>
+<p>Time a real hem, bustle or bodice job at your machine, so you know how long jobs really take instead of guessing.</p>
+<a class="link" href="/shop/stopwatch/">Get the stopwatch &rarr;</a>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<figure><img src="/img/studio-room.jpg" alt="Rachel's fitting room in Toowoomba with pink curtains, a mannequin and a long mirror" width="1234" height="782" loading="lazy"><img src="/img/studio-machine.jpg" alt="An industrial sewing machine in the workroom with pins, scissors and a blue garment" width="616" height="822" loading="lazy">
+<figcaption>The studio in Toowoomba where every one of these tools gets used. Photos by Sarah Bradford Photography.</figcaption></figure>
+</div></section>
+
+<section class="about" id="about"><div class="wrap">
+<div class="photo">
+<img src="/rachel-sb.jpg" width="547" height="822" alt="Rachel smiling in her bridal studio in Toowoomba" loading="lazy">
+<div class="note"><b>Rachel</b><span>Toowoomba, QLD. 400+ brides</span></div>
+</div>
+<div>
+<p class="label">Behind the tools</p>
+<h2>Made inside a working bridal studio</h2>
+<p>Hi, I'm Rachel. I've been altering wedding dresses from my studio in Toowoomba, Australia for <strong>nearly ten years and more than 400 brides</strong>.</p>
+<p>None of these were made by a tech company or a business coach. Most of them started as a spreadsheet I built on a Tuesday afternoon because I needed it for my own brides.</p>
+<p>If it didn't hold up in a real busy season, I don't sell it here. And if something doesn't make sense for the way you work, <a href="mailto:rachel@customsewing.au">email me</a> and tell me.</p>
+</div>
+</div></section>
+
+<section id="blog" style="padding-top:24px"><div class="wrap">
+<div class="tools-head">
+<div><p class="label">From the studio blog</p><h2>Real numbers from the sewing room</h2></div>
+<a class="link" href="/blog/">Read all the posts &rarr;</a>
+</div>
+<div class="blog-grid">
+<a class="post" href="/blog/how-much-to-charge-for-alterations/"><span class="topic">Pricing</span><h3>How much to charge for alterations (and why your rate is probably too low)</h3><p>Work out an hourly rate that pays you properly once you count the hours you can't bill, with a worked example.</p><span class="go">Read it &rarr;</span></a>
+<a class="post" href="/blog/one-bridal-job-timed/"><span class="topic">One real job</span><h3>One wedding dress, timed start to finish</h3><p>We timed one big wedding dress job section by section with three seamstresses. See where the 14 hours went.</p><span class="go">Read it &rarr;</span></a>
+<a class="post" href="/blog/how-to-raise-alteration-prices/"><span class="topic">Business</span><h3>How to raise your alteration prices (without losing brides)</h3><p>When to put your prices up, how much to raise them, and what to say to brides who've already booked.</p><span class="go">Read it &rarr;</span></a>
+</div>
+</div></section>
+
+<section class="mail"><div class="wrap">
+<h2><!--LM-TITLE-->Want to know when a new tool comes out?</h2>
+<p><!--LM-TEXT-->Pop your email in and I'll let you know when there's something new for your studio. Nothing else.</p>
+<form action="https://app.gumroad.com/follow_from_embed_form" method="post" target="_blank">
+<input type="hidden" name="seller_id" value="8390356740787">
+<label for="sub-email" style="position:absolute;left:-9999px">Your email address</label>
+<input id="sub-email" type="email" name="email" placeholder="Your email address" required>
+<button type="submit"><!--LM-BTN-->Tell me</button>
+</form>
+<small>No spam. You can unsubscribe any time.</small>
+</div></section>
+
+<section class="sites" id="websites"><div class="wrap">
+<div class="sites-head">
+<p class="label">Done for you</p>
+<h2>Need brides to find you on Google?</h2>
+<p class="lead">I'm a bridal seamstress who builds simple websites for other seamstresses, using the photos you already have. Prices for websites are in <strong>Australian dollars</strong>.</p>
+</div>
+<div class="sites-grid">
+<div>
+<h3>What you get</h3>
+<ul class="ticks">
+<li><span>Your own photos up front, picked from the ones on your phone.</span></li>
+<li><span>Made for phones first, because that's where most brides will see it.</span></li>
+<li><span>Set up so Google can read it, and linked to your free listing on Bridal Seamstress.</span></li>
+<li><span>Brides tap to call or email you. There are no forms for you to manage.</span></li>
+</ul>
+<h3>How it works</h3>
+<p>Send me your photos and tell me how your bookings work. I build it, you tell me what to change, then it goes live on your own web address. After that I check in with you, monthly at first and then twice a year.</p>
+<h3>The questions people ask</h3>
+<dl class="qa">
+<dt>Who owns it?</dt><dd>Your web address is always registered in your name. Pay once and the site is yours from day one. On the monthly plan it's yours after 12 months.</dd>
+<dt>What if I stop the monthly plan?</dt><dd>After the 12 months you can keep going month to month or take your site with you.</dd>
+<dt>What about changes later?</dt><dd>Small changes like new photos or a price update are included on the monthly plan.</dd>
+</dl>
+<p class="price-line">From <strong>A$59 a month</strong> for 12 months, or <strong><!-- PAY-ONCE PRICE: change here --><span class="pay-once">A$690</span> once</strong>.</p>
+<a class="btn" href="/shop/get-a-website/">See prices and how it works</a>
+</div>
+<div class="sites-side">
+<figure class="example"><a href="https://sygn.au/" target="_blank" rel="noopener"><img src="/img/example-sygn.jpg" alt="Home page of Sincerely, Your Good Neighbour, a cleaning business website" width="900" height="514" loading="lazy"></a><figcaption>Sincerely, Your Good Neighbour, a small business site I built. <a href="https://sygn.au/" target="_blank" rel="noopener">See it live</a></figcaption></figure>
+<!--EXAMPLE2--><!--TESTIMONIAL-->
+</div>
+</div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+<div>
+<p class="name">The Bridal Sewing Room</p>
+<p style="margin:0">Made by <a href="https://www.rachelscustomsewing.com.au/">Rachel's Custom Sewing</a>, Toowoomba, Australia.<br>Find a bridal seamstress near you at <a href="https://bridalseamstress.com.au/">Bridal Seamstress</a>.</p>
+</div>
+<nav aria-label="Footer">
+<a href="#shop">Shop</a><a href="#free-tools">Free tools</a><a href="/shop/get-a-website/">Websites</a><a href="/blog/">Blog</a><a href="#about">About</a><a href="https://rachelscustomsewing.gumroad.com/">All on Gumroad</a>
+</nav>
+</div></footer>
+
+<script>
+(function(){
+ var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+ btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+ nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')})});
+ var tabs=document.querySelectorAll('[role=tab]');
+ tabs.forEach(function(t){t.addEventListener('click',function(){
+  tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);document.getElementById(x.getAttribute('aria-controls')).hidden=(x!==t)});
+ })});
+ var btns=document.querySelectorAll('.filters button'),tiles=document.querySelectorAll('#shop-grid .tool');
+ function filt(f){btns.forEach(function(b){b.setAttribute('aria-selected',b.dataset.filter===f)});tiles.forEach(function(t){t.hidden=!(f==='all'||t.dataset.group===f)})}
+ btns.forEach(function(b){b.addEventListener('click',function(){filt(b.dataset.filter)})});
+ document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(){filt(a.dataset.go)})});
+})();
+</script>
+</body>
+</html>

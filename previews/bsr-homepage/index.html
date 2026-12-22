@@ -170,7 +170,7 @@ details.more[open] summary .when-closed,details.more:not([open]) summary .when-o
 /* about */
 .about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
 .photo{position:relative}
-.photo img{border-radius:10px;width:100%;max-width:460px;aspect-ratio:4/5;object-fit:cover}
+.photo img{border-radius:10px;width:100%;height:auto;max-width:460px;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
 .photo .note{position:absolute;right:0;bottom:-20px;background:var(--white);border:1px solid var(--sand);border-radius:8px;padding:12px 16px;box-shadow:0 10px 24px -12px rgba(0,0,0,.2)}
 .photo .note b{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;display:block;line-height:1.1}
 .photo .note span{font-size:13px;color:var(--muted)}
@@ -207,6 +207,49 @@ details.more[open] summary .when-closed,details.more:not([open]) summary .when-o
 .sites p{color:var(--muted);margin:0}
 @media(max-width:760px){.sites .box{grid-template-columns:1fr;text-align:left}.sites img{width:100%;height:180px}}
 
+
+/* route */
+.route{padding:56px 0 8px}
+.route h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:20px}
+.route-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.route-grid a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--white);border:1px solid var(--sand);border-radius:8px;padding:20px 22px;transition:border-color .15s}
+.route-grid a:hover{border-color:var(--rose)}
+.route-grid b{font-family:'Cormorant Garamond',Georgia,serif;font-size:25px;font-weight:600}
+.route-grid span{color:var(--muted);font-size:15px;flex:1}
+.route-grid em{font-style:normal;font-weight:600;color:var(--rose-dk);font-size:14.5px}
+@media(max-width:820px){.route-grid{grid-template-columns:1fr}}
+/* shop */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.filters button{font:inherit;font-size:14.5px;border:1px solid var(--sand);background:var(--white);color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer}
+.filters button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grid .tool[hidden]{display:none}
+.grid .tool h3{font-size:21px}
+.grid .tool p{font-size:14.5px}
+.tool.bundle-tile{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}
+.tool.free-tile{background:var(--rose-lt);border-color:#EBCFD4}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.receipt .line.sub{border-bottom:0;font-weight:600}
+/* sites */
+.sites{background:var(--white);border-top:1px solid var(--sand)}
+.sites-head{margin-bottom:30px}
+.sites-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.sites h3{font-size:24px;margin:22px 0 10px}
+.sites h3:first-child{margin-top:0}
+.sites .ticks{margin:0}
+.qa{margin:0}
+.qa dt{font-weight:600;margin-top:10px}
+.qa dd{margin:2px 0 0;color:var(--muted)}
+.price-line{margin:24px 0 16px;font-size:17px}
+.example{margin:0}
+.example img{width:100%;height:auto;border-radius:8px;border:1px solid var(--sand)}
+.example figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.quote{margin:24px 0 0;padding:20px 22px;border-left:3px solid var(--rose);background:var(--ivory)}
+.quote p{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;line-height:1.3;margin:0 0 8px;color:var(--ink)}
+.quote cite{font-style:normal;font-size:14px;color:var(--muted)}
+.ph{outline:2px dashed #C9A13B;outline-offset:4px}
+@media(max-width:880px){.sites-grid{grid-template-columns:1fr}}
 /* footer */
 footer{border-top:1px solid var(--sand);padding:40px 0 48px;font-size:14.5px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
@@ -217,13 +260,13 @@ footer a:hover{color:var(--rose-dk)}
 </style>
 </head>
 <body>
-<div style="background:#22201E;color:#fff;text-align:center;font-size:14px;padding:8px 16px">Preview of the new homepage.</div>
+<div style="background:#22201E;color:#fff;text-align:center;font-size:14px;padding:8px 16px">Preview of homepage changes. Dashed yellow boxes are placeholders and won't go live empty.</div>
 
 <header><div class="wrap">
 <a class="logo" href="#"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 4.5l-15 15M16.5 4.5h3v3M6 12c0-3.314 2.686-6 6-6s6 2.686 6 6-2.686 6-6 6"/></svg>The Bridal Sewing Room</a>
 <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <nav class="nav" id="nav">
-<a href="#toolkit">Shop</a>
+<a href="#shop">Shop</a>
 <a href="#free-tools">Free tools</a>
 <a href="https://thebridalsewingroom.com/shop/get-a-website/">Websites</a>
 <a href="https://thebridalsewingroom.com/blog/">Blog</a>
@@ -291,52 +334,65 @@ footer a:hover{color:var(--rose-dk)}
 </div>
 </div></section>
 
+<section class="route" aria-labelledby="route-h"><div class="wrap">
+<h2 id="route-h">What's slowing you down most?</h2>
+<div class="route-grid">
+<a href="#shop" data-go="pricing"><b>My pricing</b><span>I'm not sure I'm charging enough, or I price every dress differently.</span><em>Pricing tools and the free calculator &rarr;</em></a>
+<a href="#shop" data-go="schedule"><b>My calendar</b><span>Fittings pile up and I say yes to more brides than I can sew for.</span><em>Scheduling and capacity tools &rarr;</em></a>
+<a href="#websites"><b>Getting found</b><span>Brides can't find me on Google, only on Facebook or Instagram.</span><em>A website built for you &rarr;</em></a>
+</div>
+</div></section>
+
 <section class="spot" id="toolkit"><div class="wrap">
 <div>
-<span class="badge">Most popular, start here</span>
+<span class="badge">Best value, start here</span>
 <h2>The Bridal Studio Toolkit</h2>
 <p class="lead">The three spreadsheets I use every week in my own studio. If you only get one thing to sort out your pricing and your schedule before wedding season, make it this one.</p>
 <ul class="ticks">
-<li><p style="margin:0"><strong>Fitting Timeline Calculator.</strong> <span>Put in the wedding date and dress arrival date and get every fitting date, with a rush warning.</span></p></li>
-<li><p style="margin:0"><strong>Pricing Estimator.</strong> <span>Tick the alterations, set your rate once and get a quote with your rush fee and minimum charge built in.</span></p></li>
+<li><p style="margin:0"><strong>Bridal Fitting Timeline Calculator.</strong> <span>Put in the wedding date and dress arrival date and get every fitting date, with a rush warning.</span></p></li>
+<li><p style="margin:0"><strong>Bridal Alteration Pricing Estimator.</strong> <span>Tick the alterations, set your rate once and get a quote with your rush fee and minimum charge built in.</span></p></li>
 <li><p style="margin:0"><strong>Studio Capacity Planner.</strong> <span>See how many new brides you can take before busy season fills up.</span></p></li>
 </ul>
-<a class="btn" href="https://thebridalsewingroom.com/shop/bridal-studio-toolkit/">See inside the Toolkit, US$22</a><span class="save">Save US$23 on buying the three on their own</span>
+<a class="btn" href="https://thebridalsewingroom.com/shop/bridal-studio-toolkit/">See inside the Toolkit, US$22</a><span class="save">US$45 if you buy the three on their own</span>
 </div>
 <div class="receipt">
 <h4>What's in the download</h4>
-<div class="line"><span>Fitting Timeline Calculator</span><s>US$15</s></div>
-<div class="line"><span>Pricing Estimator</span><s>US$15</s></div>
+<div class="line"><span>Bridal Fitting Timeline Calculator</span><s>US$15</s></div>
+<div class="line"><span>Bridal Alteration Pricing Estimator</span><s>US$15</s></div>
 <div class="line"><span>Studio Capacity Planner</span><s>US$15</s></div>
-<div class="tot"><span>All three together</span><span>US$22</span></div>
+<div class="line sub"><span>Bought on their own</span><span>US$45</span></div>
+<div class="tot"><span>All three in the Toolkit</span><span>US$22</span></div>
 <p>Each sheet has a settings tab you fill in once. Works in free Google Sheets or Microsoft Excel, and it's yours to keep.</p>
 </div>
 </div></section>
 
-<section><div class="wrap">
+<section class="shop" id="shop"><div class="wrap">
 <div class="tools-head">
-<div><p class="label">One tool at a time</p><h2>Popular studio tools</h2></div>
-<p class="lead">Only need to fix one part of how you work? Start with one of these.</p>
+<div><p class="label">The shop</p><h2>Find the tool for the job</h2></div>
+<p class="lead">All shop prices are in <strong>US dollars</strong>. You pay once through Gumroad, which shows the price in your own currency at checkout.</p>
 </div>
-<div class="top3">
-<a class="tool" href="https://thebridalsewingroom.com/shop/price-sheet-builder/"><img src="/img/cover-price-sheet-builder.jpg" alt="Price Sheet Builder preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Spreadsheet</span><b>US$15</b></div><h3>Price Sheet Builder</h3><p>Type in your hourly rate once and it fills in a full bridal alterations price sheet from real sewing times.</p><span class="go">See inside &rarr;</span></div></a>
-<a class="tool" href="https://thebridalsewingroom.com/shop/voice-note-to-fitting-report/"><img src="/img/sq-voicenote.jpg" alt="From Voice Note to Fitting Report preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>PDF guide</span><b>US$19</b></div><h3>From Voice Note to Fitting Report</h3><p>Stop typing up fitting notes at midnight. A two minute voice note after the bride leaves becomes a tidy report and a follow-up email, using a free AI chatbot.</p><span class="go">See inside &rarr;</span></div></a>
-<a class="tool" href="https://thebridalsewingroom.com/shop/bustle-sketch-stack/"><img src="/img/cover-bustle-sketch-stack.jpg" alt="Bustle Sketch Stack preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Printable PDF</span><b>US$9</b></div><h3>Bustle Sketch Stack</h3><p>Printable sketches of my own real brides' dresses, train down and bustled up, for mapping bustle points at the fitting.</p><span class="go">See inside &rarr;</span></div></a>
+<div class="filters" role="tablist" aria-label="Filter the shop">
+<button role="tab" aria-selected="true" data-filter="all">All tools</button>
+<button role="tab" aria-selected="false" data-filter="bundle">Start here</button>
+<button role="tab" aria-selected="false" data-filter="pricing">Pricing and quoting</button>
+<button role="tab" aria-selected="false" data-filter="schedule">Scheduling and capacity</button>
+<button role="tab" aria-selected="false" data-filter="fitting">In the fitting and client messages</button>
 </div>
-
-<details class="more">
-<summary><span class="when-closed">See all 11 tools in the shop</span><span class="when-open">Show fewer tools</span></summary>
-<ul class="all">
-<li><a href="https://thebridalsewingroom.com/shop/fitting-timeline-calculator/"><h4>Bridal Fitting Timeline Calculator</h4><span>US$15</span><p>Put in the wedding date and it works back to when each fitting should land.</p></a></li>
-<li><a href="https://thebridalsewingroom.com/shop/pricing-estimator/"><h4>Bridal Alteration Pricing Estimator</h4><span>US$15</span><p>Build a quote from the work on the dress so every bride gets priced the same way.</p></a></li>
-<li><a href="https://thebridalsewingroom.com/shop/capacity-planner/"><h4>Studio Capacity Planner</h4><span>US$15</span><p>See how full your weeks really are before you say yes to another dress.</p></a></li>
-<li><a href="https://thebridalsewingroom.com/shop/measurements-tracker/"><h4>Measurements and Fitting Notes Tracker</h4><span>US$15</span><p>A printable intake form plus a tracker that logs measurements across fittings and flags when something shifts.</p></a></li>
-<li><a href="https://thebridalsewingroom.com/shop/fitting-reminder-toolkit/"><h4>Bridal Fitting Reminder Toolkit</h4><span>US$15</span><p>Ready to send reminder emails and a text for fittings, with setup notes for Acuity and Square.</p></a></li>
-<li><a href="https://thebridalsewingroom.com/shop/website-price-list-maker/"><h4>Website Price List Maker</h4><span>US$15</span><p>Put clear starting prices on your own website, split by sheath, A-line and ballgown.</p></a></li>
-<li><a href="https://thebridalsewingroom.com/shop/time-guide/"><h4>Bridal Alterations Time Guide</h4><span>US$9</span><p>How long common bridal alterations really take, and what pushes each job longer.</p></a></li>
-<li><a href="https://thebridalsewingroom.com/shop/bridal-studio-toolkit/"><h4>Bridal Studio Toolkit</h4><span>US$22</span><p>The timeline calculator, pricing estimator and capacity planner in one download.</p></a></li>
-</ul>
-</details>
+<div class="grid" id="shop-grid">
+<a class="tool bundle-tile" data-group="bundle" href="https://thebridalsewingroom.com/shop/bridal-studio-toolkit/"><img src="/img/sq-bundle.jpg" alt="Bridal Studio Toolkit preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>3 spreadsheets</span><b>US$22</b></div><h3>Bridal Studio Toolkit</h3><p>The timeline calculator, pricing estimator and capacity planner together. US$45 on their own.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="pricing" href="https://thebridalsewingroom.com/shop/price-sheet-builder/"><img src="/img/cover-price-sheet-builder.jpg" alt="Price Sheet Builder preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Spreadsheet</span><b>US$15</b></div><h3>Price Sheet Builder</h3><p>Type in your hourly rate once and it fills in a full bridal alterations price sheet from real sewing times.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="pricing" href="https://thebridalsewingroom.com/shop/pricing-estimator/"><img src="/img/sq-estimator.jpg" alt="Bridal Alteration Pricing Estimator preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Spreadsheet</span><b>US$15</b></div><h3>Bridal Alteration Pricing Estimator</h3><p>Build a quote from the work on the dress, so every bride gets priced the same way.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="pricing" href="https://thebridalsewingroom.com/shop/time-guide/"><img src="/img/cover-time-guide.jpg" alt="Bridal Alterations Time Guide preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>PDF guide</span><b>US$9</b></div><h3>Bridal Alterations Time Guide</h3><p>How long common bridal alterations really take, and what pushes each job longer.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="pricing" href="https://thebridalsewingroom.com/shop/website-price-list-maker/"><img src="/img/cover-website-price-list-maker.jpg" alt="Website Price List Maker preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Web page maker</span><b>US$15</b></div><h3>Website Price List Maker</h3><p>Put clear starting prices on your own website, split by sheath, A-line and ballgown.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="schedule" href="https://thebridalsewingroom.com/shop/fitting-timeline-calculator/"><img src="/img/sq-timeline.jpg" alt="Bridal Fitting Timeline Calculator preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Spreadsheet</span><b>US$15</b></div><h3>Bridal Fitting Timeline Calculator</h3><p>Put in the wedding date and it works back to when each fitting should land.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="schedule" href="https://thebridalsewingroom.com/shop/capacity-planner/"><img src="/img/sq-capacity.jpg" alt="Studio Capacity Planner preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Spreadsheet</span><b>US$15</b></div><h3>Studio Capacity Planner</h3><p>See how many fitting slots you have left before you say yes to another dress.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="fitting" href="https://thebridalsewingroom.com/shop/bustle-sketch-stack/"><img src="/img/cover-bustle-sketch-stack.jpg" alt="Bustle Sketch Stack preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Printable PDF</span><b>US$9</b></div><h3>Bustle Sketch Stack</h3><p>Sketches of my own real brides' dresses, train down and bustled up, for mapping bustle points.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="fitting" href="https://thebridalsewingroom.com/shop/measurements-tracker/"><img src="/img/sq-measurements.jpg" alt="Measurements and Fitting Notes Tracker preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Spreadsheet</span><b>US$15</b></div><h3>Measurements and Fitting Notes Tracker</h3><p>A printable intake form plus a tracker that flags when a measurement shifts between fittings.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="fitting" href="https://thebridalsewingroom.com/shop/voice-note-to-fitting-report/"><img src="/img/sq-voicenote.jpg" alt="From Voice Note to Fitting Report preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>PDF guide</span><b>US$19</b></div><h3>From Voice Note to Fitting Report</h3><p>A two minute voice note after the fitting becomes a tidy report and a follow-up email for the bride.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool" data-group="fitting" href="https://thebridalsewingroom.com/shop/fitting-reminder-toolkit/"><img src="/img/sq-reminder.jpg" alt="Bridal Fitting Reminder Toolkit preview" loading="lazy" width="600" height="600"><div class="bd"><div class="meta"><span>Email and text templates</span><b>US$15</b></div><h3>Bridal Fitting Reminder Toolkit</h3><p>Ready to send reminder emails and a text for fittings, with setup notes for Acuity and Square.</p><span class="go">See inside &rarr;</span></div></a>
+<a class="tool free-tile" data-group="pricing" href="https://thebridalsewingroom.com/shop/pricing-calculator/"><div class="bd"><div class="meta"><span>Free, in your browser</span><b>Free</b></div><h3>Alterations Pricing Calculator</h3><p>Work out your hourly rate from your costs, your real billable hours and what you want to take home.</p><span class="go">Get it free &rarr;</span></div></a>
+<a class="tool free-tile" data-group="schedule" href="https://thebridalsewingroom.com/shop/stopwatch/"><div class="bd"><div class="meta"><span>Free, on your phone</span><b>Free</b></div><h3>Sewing Job Stopwatch</h3><p>Time each job by stage at your machine, so your prices match your real hours.</p><span class="go">Get it free &rarr;</span></div></a>
+</div>
 </div></section>
 
 <section class="free" id="free-tools"><div class="wrap">
@@ -366,7 +422,7 @@ footer a:hover{color:var(--rose-dk)}
 
 <section class="about" id="about"><div class="wrap">
 <div class="photo">
-<img src="/rachel.jpg" width="640" height="855" alt="Rachel in her bridal studio, holding reels of pink thread in front of the thread wall" loading="lazy">
+<img src="/rachel-sb.jpg" width="547" height="822" alt="Rachel smiling in her bridal studio in Toowoomba" loading="lazy">
 <div class="note"><b>Rachel</b><span>Toowoomba, QLD. 400+ brides</span></div>
 </div>
 <div>
@@ -391,22 +447,47 @@ footer a:hover{color:var(--rose-dk)}
 </div></section>
 
 <section class="mail"><div class="wrap">
-<h2>Want to know when a new tool comes out?</h2>
-<p>Pop your email in and I'll let you know when there's something new for your studio. Nothing else.</p>
+<h2><span class="ph">[Free resource name]</span>, free to your inbox</h2>
+<p><span class="ph">[One line on what the free resource is]</span> Plus a note when there's a new tool for your studio. Nothing else.</p>
 <form action="https://app.gumroad.com/follow_from_embed_form" method="post" target="_blank">
 <input type="hidden" name="seller_id" value="8390356740787">
 <label for="sub-email" style="position:absolute;left:-9999px">Your email address</label>
 <input id="sub-email" type="email" name="email" placeholder="Your email address" required>
-<button type="submit">Tell me</button>
+<button type="submit">Send it to me</button>
 </form>
 <small>No spam. You can unsubscribe any time.</small>
 </div></section>
 
 <section class="sites" id="websites"><div class="wrap">
-<div class="box">
-<img src="/img/cover-get-a-website.jpg" alt="A website for your sewing business" loading="lazy" width="600" height="600">
-<div><p class="label">Done for you</p><h2>Need a website for your sewing business?</h2><p>Built from your own photos, so brides can find you on Google. From A$59 a month, or A$690 upfront.</p></div>
-<a class="btn" href="https://thebridalsewingroom.com/shop/get-a-website/">See how it works</a>
+<div class="sites-head">
+<p class="label">Done for you</p>
+<h2>Need brides to find you on Google?</h2>
+<p class="lead">I'm a bridal seamstress who builds simple websites for other seamstresses, using the photos you already have. Prices for websites are in <strong>Australian dollars</strong>.</p>
+</div>
+<div class="sites-grid">
+<div>
+<h3>What you get</h3>
+<ul class="ticks">
+<li><span>Your own photos up front, picked from the ones on your phone.</span></li>
+<li><span>Made for phones first, because that's where most brides will see it.</span></li>
+<li><span>Set up so Google can read it, and linked to your free listing on Bridal Seamstress.</span></li>
+<li><span>Brides tap to call or email you. There are no forms for you to manage.</span></li>
+</ul>
+<h3>How it works</h3>
+<p>Send me your photos and tell me how your bookings work. I build it, you tell me what to change, then it goes live on your own web address. After that I check in with you, monthly at first and then twice a year.</p>
+<h3>The questions people ask</h3>
+<dl class="qa">
+<dt>Who owns it?</dt><dd>Your web address is always registered in your name. Pay once and the site is yours from day one. On the monthly plan it's yours after 12 months.</dd>
+<dt>What if I stop the monthly plan?</dt><dd>After the 12 months you can keep going month to month or take your site with you.</dd>
+<dt>What about changes later?</dt><dd>Small changes like new photos or a price update are included on the monthly plan.</dd>
+</dl>
+<p class="price-line">From <strong>A$59 a month</strong> for 12 months, or <strong><!-- PAY-ONCE PRICE: change here --><span class="pay-once">A$690</span> once</strong>.</p>
+<a class="btn" href="https://thebridalsewingroom.com/shop/get-a-website/">See prices and how it works</a>
+</div>
+<div class="sites-side">
+<figure class="example"><a href="https://sygn.au/" target="_blank" rel="noopener"><img src="/img/example-sygn.jpg" alt="Home page of Sincerely, Your Good Neighbour, a cleaning business website" width="900" height="514" loading="lazy"></a><figcaption>Sincerely, Your Good Neighbour, a small business site I built. <a href="https://sygn.au/" target="_blank" rel="noopener">See it live</a></figcaption></figure>
+<figure class="example ph" style="margin-top:22px;padding:30px;background:var(--linen);border-radius:8px;text-align:center;color:var(--muted)">Second example site goes here (a seamstress site, once she says yes to being shown).</figure><blockquote class="quote ph"><p>"A short quote from a seamstress whose site you built goes here."</p><cite>First name, business, town</cite></blockquote>
+</div>
 </div>
 </div></section>
 
@@ -418,7 +499,7 @@ footer a:hover{color:var(--rose-dk)}
 <p style="margin:0">Made by <a href="https://www.rachelscustomsewing.com.au/">Rachel's Custom Sewing</a>, Toowoomba, Australia.<br>Find a bridal seamstress near you at <a href="https://bridalseamstress.com.au/">Bridal Seamstress</a>.</p>
 </div>
 <nav aria-label="Footer">
-<a href="#toolkit">Shop</a><a href="#free-tools">Free tools</a><a href="https://thebridalsewingroom.com/shop/get-a-website/">Websites</a><a href="https://thebridalsewingroom.com/blog/">Blog</a><a href="#about">About</a><a href="https://rachelscustomsewing.gumroad.com/">All on Gumroad</a>
+<a href="#shop">Shop</a><a href="#free-tools">Free tools</a><a href="https://thebridalsewingroom.com/shop/get-a-website/">Websites</a><a href="https://thebridalsewingroom.com/blog/">Blog</a><a href="#about">About</a><a href="https://rachelscustomsewing.gumroad.com/">All on Gumroad</a>
 </nav>
 </div></footer>
 
@@ -431,6 +512,10 @@ footer a:hover{color:var(--rose-dk)}
  tabs.forEach(function(t){t.addEventListener('click',function(){
   tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);document.getElementById(x.getAttribute('aria-controls')).hidden=(x!==t)});
  })});
+ var btns=document.querySelectorAll('.filters button'),tiles=document.querySelectorAll('#shop-grid .tool');
+ function filt(f){btns.forEach(function(b){b.setAttribute('aria-selected',b.dataset.filter===f)});tiles.forEach(function(t){t.hidden=!(f==='all'||t.dataset.group===f)})}
+ btns.forEach(function(b){b.addEventListener('click',function(){filt(b.dataset.filter)})});
+ document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(){filt(a.dataset.go)})});
 })();
 </script>
 </body>
